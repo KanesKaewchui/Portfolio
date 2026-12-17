@@ -10,8 +10,7 @@ import Footer from "@/components/layout/Footer";
 ========================================================= */
 
 import HeroSection from "@/components/home/HeroSection";
-import SelectedWorkSection from "@/components/home/SelectedWorkSection";
-import MoreWorkSection from "@/components/home/MoreWorkSection";
+import RolePathsSection from "@/components/home/RolePathsSection";
 import AboutSection from "@/components/home/AboutSection";
 import ExperienceSection from "@/components/home/ExperienceSection";
 import CertificationsSection from "@/components/home/CertificationsSection";
@@ -28,10 +27,9 @@ export default function HomePage() {
 
       <main>
         <HeroSection />
-        <SelectedWorkSection />
-        <ExperienceSection />
-        <MoreWorkSection />
+        <RolePathsSection />
         <AboutSection />
+        <ExperienceSection />
         <CertificationsSection />
         <ContactSection />
       </main>

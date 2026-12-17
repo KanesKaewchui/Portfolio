@@ -1,14 +1,31 @@
 "use client";
 
+import Link from "next/link";
+
+import { tracks, type TrackId } from "@/data/tracks";
 import { messages } from "@/i18n";
-import { siteConfig } from "@/config/site";
 
 /* =========================================================
    HERO SECTION
 ========================================================= */
 
-export default function HeroSection() {
-  const t = messages.en.hero;
+type HeroSectionProps = {
+  /* Omit on the home page, which links to both role pages */
+  track?: TrackId;
+};
+
+export default function HeroSection({ track }: HeroSectionProps) {
+  const labels = messages.en.hero;
+
+  const t = track
+    ? tracks[track].hero
+    : {
+        ...labels,
+        actions: [
+          { label: labels.primaryCta, href: "/design" },
+          { label: labels.secondaryCta, href: "/frontend" },
+        ],
+      };
 
   return (
     <section className="hero-section site-shell">
@@ -49,19 +66,19 @@ export default function HeroSection() {
 
       <div className="hero-meta">
         <div className="hero-meta-item">
-          <span className="meta-label">{t.basedInLabel}</span>
+          <span className="meta-label">{labels.basedInLabel}</span>
 
-          <span>{t.basedIn}</span>
+          <span>{labels.basedIn}</span>
         </div>
 
         <div className="hero-meta-item">
-          <span className="meta-label">{t.focusLabel}</span>
+          <span className="meta-label">{labels.focusLabel}</span>
 
           <span>{t.focus}</span>
         </div>
 
         <div className="hero-meta-item">
-          <span className="meta-label">{t.backgroundLabel}</span>
+          <span className="meta-label">{labels.backgroundLabel}</span>
 
           <span>{t.background}</span>
         </div>
@@ -72,17 +89,20 @@ export default function HeroSection() {
       ===================================================== */}
 
       <div className="hero-actions">
-        <a href="#work" className="button button--primary">
-          {t.primaryCta}
-        </a>
+        {t.actions.map((action, index) => {
+          const isPage = action.href.startsWith("#") || /^\/\w+$/.test(action.href);
 
-        <a
-          href={siteConfig.social.github}
-          className="button button--ghost"
-          target="_blank"
-          rel="noreferrer">
-          {t.secondaryCta}
-        </a>
+          return (
+            <Link
+              key={action.label}
+              href={action.href}
+              className={`button ${index === 0 ? "button--primary" : "button--ghost"}`}
+              target={isPage ? undefined : "_blank"}
+              rel={isPage ? undefined : "noreferrer"}>
+              {action.label}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

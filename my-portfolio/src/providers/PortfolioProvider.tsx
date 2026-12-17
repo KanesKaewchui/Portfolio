@@ -10,6 +10,10 @@ import {
   type ReactNode,
 } from "react";
 
+import { usePathname } from "next/navigation";
+
+import { isTrackId, type TrackId } from "@/data/tracks";
+
 /* =========================================================
    TYPES
 ========================================================= */
@@ -20,6 +24,9 @@ type PortfolioContextValue = {
   theme: Theme;
 
   setTheme: (theme: Theme) => void;
+
+  /* Role page the visitor is on, or came from when reading a case study */
+  track: TrackId | null;
 };
 
 type PortfolioProviderProps = {
@@ -31,6 +38,8 @@ type PortfolioProviderProps = {
 ========================================================= */
 
 const THEME_STORAGE_KEY = "portfolio-theme";
+
+const TRACK_STORAGE_KEY = "portfolio-track";
 
 const DEFAULT_THEME: Theme = "light";
 
@@ -54,6 +63,42 @@ const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 export function PortfolioProvider({ children }: PortfolioProviderProps) {
   const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
+
+  const pathname = usePathname();
+
+  const pageTrack = pathname.slice(1);
+
+  const [lastTrack, setLastTrack] = useState<TrackId | null>(null);
+
+  const track = isTrackId(pageTrack)
+    ? pageTrack
+    : pathname.startsWith("/work/")
+      ? lastTrack
+      : null;
+
+  /* =======================================================
+     REMEMBER ROLE PAGE
+  ======================================================= */
+
+  useEffect(() => {
+    if (isTrackId(pageTrack)) {
+      sessionStorage.setItem(TRACK_STORAGE_KEY, pageTrack);
+      setLastTrack(pageTrack);
+
+      return;
+    }
+
+    if (pathname === "/") {
+      sessionStorage.removeItem(TRACK_STORAGE_KEY);
+      setLastTrack(null);
+
+      return;
+    }
+
+    const savedTrack = sessionStorage.getItem(TRACK_STORAGE_KEY);
+
+    setLastTrack(isTrackId(savedTrack) ? savedTrack : null);
+  }, [pathname, pageTrack]);
 
   /* =======================================================
      INITIAL SETTINGS
@@ -108,8 +153,9 @@ export function PortfolioProvider({ children }: PortfolioProviderProps) {
     () => ({
       theme,
       setTheme,
+      track,
     }),
-    [theme, setTheme],
+    [theme, setTheme, track],
   );
 
   /* =======================================================

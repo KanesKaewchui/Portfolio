@@ -6,16 +6,24 @@ import Link from "next/link";
 import ProjectMockup from "@/components/home/ProjectMockup";
 import Reveal from "@/components/ui/Reveal";
 
-import { getFeaturedWorks } from "@/data/work";
+import { getTrackProjects, type TrackId } from "@/data/tracks";
 import { messages } from "@/i18n";
+
+import type { LocalizedWorkProject } from "@/types/work";
 
 /* =========================================================
    SELECTED WORK SECTION
 ========================================================= */
 
-export default function SelectedWorkSection() {
+type SelectedWorkSectionProps = {
+  track: TrackId;
+};
+
+export default function SelectedWorkSection({
+  track,
+}: SelectedWorkSectionProps) {
   const t = messages.en.work;
-  const featuredWorks = getFeaturedWorks();
+  const featuredWorks = getTrackProjects(track);
 
   return (
     <section id="work" className="section site-shell">
@@ -54,10 +62,8 @@ export default function SelectedWorkSection() {
    TYPES
 ========================================================= */
 
-type FeaturedProjectData = ReturnType<typeof getFeaturedWorks>[number];
-
 type FeaturedProjectProps = {
-  project: FeaturedProjectData;
+  project: LocalizedWorkProject;
   index: number;
   exploreLabel: string;
 };
@@ -80,7 +86,7 @@ function FeaturedProject({
     (link) => link.type === "prototype" && link.href,
   );
   const websiteLink = project.links?.find(
-    (link) => link.type === "website" && link.href,
+    (link) => (link.type === "website" || link.type === "source") && link.href,
   );
   const projectHref = hasCaseStudy ? `/work/${slug}` : websiteLink?.href;
 
@@ -204,7 +210,7 @@ function FeaturedProject({
 ========================================================= */
 
 type ProjectVisualProps = {
-  project: FeaturedProjectData;
+  project: LocalizedWorkProject;
 };
 
 function ProjectVisual({ project }: ProjectVisualProps) {

@@ -2,7 +2,7 @@
    WORK LINKS
 ========================================================= */
 
-export type WorkLinkType = "website" | "prototype" | "behance" | "line";
+export type WorkLinkType = "website" | "prototype" | "source" | "behance" | "line";
 
 export type WorkLink = {
   label: string;
@@ -136,8 +136,6 @@ export type WorkProject = {
   slug: string;
 
   year?: string;
-
-  featured: boolean;
 
   /* -------------------------------------------------------
      VISUAL

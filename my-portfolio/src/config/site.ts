@@ -9,7 +9,7 @@ export const siteConfig = {
 
   name: "Kanes Kaewchui",
 
-  role: "Frontend Developer",
+  role: "UX/UI Designer & Frontend Developer",
 
   email: "kaneskaewchui1@gmail.com",
 
@@ -38,7 +38,11 @@ export const siteConfig = {
      DOCUMENTS
   ======================================================= */
 
-  resumePath: "/documents/CV - Kanes Kaewchui.pdf",
+  resumes: {
+    design: "/documents/CV-Kanes-Kaewchui-UX-UI-Designer.pdf",
+
+    frontend: "/documents/CV-Kanes-Kaewchui-Frontend-Developer.pdf",
+  },
 
   /* =======================================================
      SOCIAL LINKS

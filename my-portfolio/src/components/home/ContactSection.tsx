@@ -3,14 +3,20 @@
 import { useState } from "react";
 
 import { siteConfig } from "@/config/site";
+import { tracks, type TrackId } from "@/data/tracks";
 import { messages } from "@/i18n";
 
 /* =========================================================
    CONTACT SECTION
 ========================================================= */
 
-export default function ContactSection() {
+type ContactSectionProps = {
+  track?: TrackId;
+};
+
+export default function ContactSection({ track }: ContactSectionProps) {
   const t = messages.en.contact;
+  const contact = track ? tracks[track].contact : undefined;
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   const copyEmail = async () => {
@@ -54,7 +60,7 @@ export default function ContactSection() {
           <div className="contact-main">
             <h2
             className="contact-title">
-              {t.title.map((line) => (
+              {(contact?.title ?? t.title).map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </h2>
@@ -63,6 +69,8 @@ export default function ContactSection() {
               <span />
               <span />
             </div>
+
+            {contact && <p className="contact-note">{contact.note}</p>}
 
           </div>
 

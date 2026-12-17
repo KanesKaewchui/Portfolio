@@ -7,7 +7,6 @@ import type { LocalizedWorkProject, WorkProject } from "@/types/work";
 const solarPoleProject = {
   slug: "solarpole-plus",
   year: "2026",
-  featured: false,
 
   tone: "green",
   visualType: "solarpole",
@@ -132,7 +131,6 @@ const solarPoleProject = {
 const antiHumanTraffickingProject = {
   slug: "anti-human-trafficking-risk-platform",
   year: "2026",
-  featured: false,
 
   /* =========================================================
      VISUAL
@@ -300,7 +298,6 @@ const antiHumanTraffickingProject = {
 const kachenCorporateWebsiteProject = {
   slug: "kachen-corporate-website",
   year: "2026",
-  featured: true,
 
   /* =========================================================
      VISUAL
@@ -489,7 +486,6 @@ const kachenCorporateWebsiteProject = {
 const hardwareHouseLineCrmProject = {
   slug: "hardware-house-line-crm",
   year: "2024–2025",
-  featured: false,
 
   tone: "hardware",
   visualType: "hardware",
@@ -509,7 +505,6 @@ const hardwareHouseLineCrmProject = {
 
 const tsplusThailandProject = {
   slug: "tsplus-thailand",
-  featured: true,
   tone: "indigo",
   cover: "/images/work/more/tsplus-thailand.svg",
   links: [
@@ -533,7 +528,6 @@ const tsplusThailandProject = {
 
 const promptDesignProject = {
   slug: "prompt-design",
-  featured: true,
   tone: "blue",
   cover: "/images/work/more/promptdesign.svg",
   links: [
@@ -555,6 +549,29 @@ const promptDesignProject = {
   },
 } satisfies WorkProject;
 
+const portfolioProject = {
+  slug: "portfolio",
+  tone: "neutral",
+  cover: "/images/work/portfolio/cover.webp",
+  links: [
+    {
+      label: "View source",
+      href: "https://github.com/KanesKaewchui/Portfolio",
+      type: "source",
+    },
+  ],
+  content: {
+    en: {
+      title: "This Portfolio",
+      subtitle: "Personal Website",
+      summary: "A portfolio with one page for design work and one for frontend work.",
+      category: "Design and Development",
+      role: "Designer & Developer",
+      platform: "Website",
+    },
+  },
+} satisfies WorkProject;
+
 /* =========================================================
    WORK PROJECTS
 ========================================================= */
@@ -566,6 +583,7 @@ export const workProjects = [
   solarPoleProject,
   antiHumanTraffickingProject,
   hardwareHouseLineCrmProject,
+  portfolioProject,
 ] as const satisfies readonly WorkProject[];
 
 /* =========================================================
@@ -599,12 +617,6 @@ export function getWorkProjectContent(
   }
 
   return localizeProject(project);
-}
-
-export function getFeaturedWorks(): LocalizedWorkProject[] {
-  return workProjects
-    .filter((project) => project.featured)
-    .map((project) => localizeProject(project));
 }
 
 export function getWorkProjects(): LocalizedWorkProject[] {

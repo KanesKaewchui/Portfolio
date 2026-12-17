@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { messages } from "@/i18n";
+import { usePortfolio } from "@/providers/PortfolioProvider";
 
 import type { LocalizedWorkProject } from "@/types/work";
 
@@ -36,6 +37,8 @@ type CaseStudyCoverProps = {
 export default function CaseStudyHero({ project }: CaseStudyHeroProps) {
   const t = messages.en.caseStudy;
 
+  const { track } = usePortfolio();
+
   const description = project.overview ?? project.summary;
 
   return (
@@ -44,7 +47,7 @@ export default function CaseStudyHero({ project }: CaseStudyHeroProps) {
           BACK LINK
       ===================================================== */}
 
-      <Link href="/#work" className="case-back-link">
+      <Link href={track ? `/${track}#work` : "/#work"} className="case-back-link">
         <span aria-hidden="true">←</span>
 
         <span>{t.backToWork}</span>

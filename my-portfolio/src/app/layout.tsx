@@ -10,9 +10,9 @@ import "./globals.css";
 ========================================================= */
 
 export const metadata: Metadata = {
-  title: "Kanes Kaewchui - Frontend Developer",
+  title: "Kanes Kaewchui: UX/UI Designer & Frontend Developer",
   description:
-    "Frontend Developer building responsive web experiences with React, Next.js, and TypeScript.",
+    "UX/UI designer and frontend developer in Bangkok. See design case studies and frontend projects.",
 };
 
 /* =========================================================

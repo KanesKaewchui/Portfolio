@@ -8,6 +8,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 
 import { siteConfig } from "@/config/site";
 import { messages } from "@/i18n";
+import { usePortfolio } from "@/providers/PortfolioProvider";
 
 /* =========================================================
    HEADER
@@ -18,24 +19,26 @@ export default function Header() {
 
   const t = messages.en;
 
+  const { track } = usePortfolio();
+
+  const resumePath = track ? siteConfig.resumes[track] : undefined;
+
   /* =======================================================
      NAVIGATION DATA
   ======================================================= */
 
-  const navItems = [
-    {
-      label: t.nav.work,
-      href: "/#work",
-    },
-    {
-      label: t.nav.about,
-      href: "/#about",
-    },
-    {
-      label: t.nav.experience,
-      href: "/#experience",
-    },
-  ] as const;
+  const navItems = track
+    ? [
+        { label: t.nav.work, href: `/${track}#work` },
+        { label: t.nav.about, href: `/${track}#about` },
+        { label: t.nav.experience, href: `/${track}#experience` },
+      ]
+    : [
+        { label: t.nav.design, href: "/design" },
+        { label: t.nav.frontend, href: "/frontend" },
+        { label: t.nav.about, href: "/#about" },
+        { label: t.nav.experience, href: "/#experience" },
+      ];
 
   /* =======================================================
      HANDLERS
@@ -83,13 +86,15 @@ export default function Header() {
         <div className="header-actions">
           <ThemeToggle />
 
-          <a
-            className="resume-link"
-            href={siteConfig.resumePath}
-            target="_blank"
-            rel="noreferrer">
-            {t.nav.resume}
-          </a>
+          {resumePath && (
+            <a
+              className="resume-link"
+              href={resumePath}
+              target="_blank"
+              rel="noreferrer">
+              {t.nav.resume}
+            </a>
+          )}
 
           {/* ---------------------------------------------
               MOBILE MENU BUTTON
@@ -121,13 +126,15 @@ export default function Header() {
             </Link>
           ))}
 
-          <a
-            href={siteConfig.resumePath}
-            target="_blank"
-            rel="noreferrer"
-            onClick={closeMenu}>
-            {t.nav.resume}
-          </a>
+          {resumePath && (
+            <a
+              href={resumePath}
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMenu}>
+              {t.nav.resume}
+            </a>
+          )}
         </nav>
       )}
     </header>

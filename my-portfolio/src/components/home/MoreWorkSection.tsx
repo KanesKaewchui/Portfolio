@@ -4,15 +4,24 @@ import Image from "next/image";
 
 import Reveal from "@/components/ui/Reveal";
 
-import { moreWork } from "@/data/home";
+import {
+  tracks,
+  type MoreWorkProject,
+  type TrackId,
+} from "@/data/tracks";
 import { messages } from "@/i18n";
 
 /* =========================================================
    MORE WORK SECTION
 ========================================================= */
 
-export default function MoreWorkSection() {
+type MoreWorkSectionProps = {
+  track: TrackId;
+};
+
+export default function MoreWorkSection({ track }: MoreWorkSectionProps) {
   const t = messages.en.moreWork;
+  const { moreWork } = tracks[track];
 
   return (
     <section id="more-work" className="section site-shell">
@@ -33,7 +42,7 @@ export default function MoreWorkSection() {
           PROJECT GRID
       ===================================================== */}
 
-      <div className="more-work-grid">
+      <div className={`more-work-grid more-work-grid--${moreWork.length}`}>
         {moreWork.map((project, index) => (
           <div
             key={project.title}
@@ -51,8 +60,6 @@ export default function MoreWorkSection() {
 /* =========================================================
    TYPES
 ========================================================= */
-
-type MoreWorkProject = (typeof moreWork)[number];
 
 type MoreWorkItemProps = {
   project: MoreWorkProject;
@@ -99,7 +106,7 @@ function MoreWorkItem({ project }: MoreWorkItemProps) {
       <div className="more-work-info">
         <h3>{project.title}</h3>
 
-        <p>{project.type.en}</p>
+        <p>{project.type}</p>
       </div>
     </>
   );

@@ -6,14 +6,31 @@ import Reveal from "@/components/ui/Reveal";
 
 import { backgroundPath, strengths } from "@/data/home";
 
+import { tracks, type TrackId } from "@/data/tracks";
+
 import { messages } from "@/i18n";
 
 /* =========================================================
    ABOUT SECTION
 ========================================================= */
 
-export default function AboutSection() {
+type AboutSectionProps = {
+  /* Omit on the home page, which shows the full career path */
+  track?: TrackId;
+};
+
+export default function AboutSection({ track }: AboutSectionProps) {
   const t = messages.en.about;
+
+  const about = track ? tracks[track].about : undefined;
+
+  const strengthItems =
+    about?.strengths ??
+    strengths.map((item) => ({
+      number: item.number,
+      title: item.title.en,
+      body: item.body.en,
+    }));
 
   return (
     <section id="about" className="section site-shell">
@@ -30,12 +47,15 @@ export default function AboutSection() {
       <div className="about-layout">
         <Reveal>
           <div className="about-copy">
-            <h2 className="about-statement">
-              {t.statement.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </h2>
-
+            {about ? (
+              <h2 className="about-text">{about.text}</h2>
+            ) : (
+              <h2 className="about-statement">
+                {t.statement.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </h2>
+            )}
           </div>
         </Reveal>
 
@@ -44,15 +64,15 @@ export default function AboutSection() {
         ================================================= */}
 
         <div className="strength-list">
-          {strengths.map((item, index) => (
+          {strengthItems.map((item, index) => (
             <Reveal key={item.number} delay={index * 60}>
               <div className="strength-row">
                 <span className="strength-number">{item.number}</span>
 
                 <div className="strength-content">
-                  <b>{item.title.en}</b>
+                  <b>{item.title}</b>
 
-                  <p>{item.body.en}</p>
+                  <p>{item.body}</p>
                 </div>
               </div>
             </Reveal>
@@ -64,6 +84,7 @@ export default function AboutSection() {
           CAREER EVOLUTION
       ===================================================== */}
 
+      {!track && (
       <div className="background-path">
         {backgroundPath.map((item) => {
           const style = {
@@ -89,6 +110,7 @@ export default function AboutSection() {
           );
         })}
       </div>
+      )}
     </section>
   );
 }
