@@ -1,15 +1,19 @@
 "use client";
 
+import { useState, type PointerEvent } from "react";
+
 import Image from "next/image";
 import Link from "next/link";
 
 import ProjectMockup from "@/components/home/ProjectMockup";
 import Reveal from "@/components/ui/Reveal";
 
-import { getTrackProjects, type TrackId } from "@/data/tracks";
+import {
+  getTrackProjects,
+  type TrackId,
+  type TrackWorkProject,
+} from "@/data/tracks";
 import { messages } from "@/i18n";
-
-import type { LocalizedWorkProject } from "@/types/work";
 
 /* =========================================================
    SELECTED WORK SECTION
@@ -37,7 +41,6 @@ export default function SelectedWorkSection({
 
           <h2>{t.title}</h2>
         </div>
-
       </div>
 
       {/* =====================================================
@@ -50,6 +53,7 @@ export default function SelectedWorkSection({
             key={project.slug}
             project={project}
             index={index}
+            track={track}
             exploreLabel={t.exploreProject}
           />
         ))}
@@ -63,8 +67,9 @@ export default function SelectedWorkSection({
 ========================================================= */
 
 type FeaturedProjectProps = {
-  project: LocalizedWorkProject;
+  project: TrackWorkProject;
   index: number;
+  track: TrackId;
   exploreLabel: string;
 };
 
@@ -75,8 +80,11 @@ type FeaturedProjectProps = {
 function FeaturedProject({
   project,
   index,
+  track,
   exploreLabel,
 }: FeaturedProjectProps) {
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
+
   const { slug, title, subtitle, summary, category, year, tone } = project;
 
   const projectNumber = String(index + 1).padStart(2, "0");
@@ -91,12 +99,28 @@ function FeaturedProject({
   const projectHref = hasCaseStudy ? `/work/${slug}` : websiteLink?.href;
 
   if (!projectHref) {
-    throw new Error(`Featured project ${slug} needs a case study or website link`);
+    throw new Error(
+      `Featured project ${slug} needs a case study or website link`,
+    );
   }
 
   const primaryLabel = hasCaseStudy
     ? exploreLabel
-    : websiteLink?.label ?? "Visit live site";
+    : (websiteLink?.label ?? "Visit live site");
+
+  /* /frontend shows the visual in a browser frame with its address */
+  const browserAddress = websiteLink
+    ? websiteLink.href.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : `/work/${slug}`;
+
+  /* /design shows a "View case" label that follows the pointer */
+  const followCursor = (event: PointerEvent<HTMLAnchorElement>) => {
+    if (event.pointerType !== "mouse") return;
+
+    const box = event.currentTarget.getBoundingClientRect();
+
+    setCursor({ x: event.clientX - box.left, y: event.clientY - box.top });
+  };
 
   return (
     <Reveal delay={index * 60}>
@@ -139,6 +163,21 @@ function FeaturedProject({
             </ul>
           ) : null}
 
+          {track === "frontend" && project.snippet && (
+            <details className="project-snippet">
+              <summary>
+                <span>View code</span>
+                <span className="project-snippet-file">
+                  {project.snippet.file}
+                </span>
+              </summary>
+
+              <pre>
+                <code>{project.snippet.code}</code>
+              </pre>
+            </details>
+          )}
+
           {/* ---------------------------------------------
               PROJECT LINK
           --------------------------------------------- */}
@@ -176,9 +215,7 @@ function FeaturedProject({
                 target="_blank"
                 rel="noreferrer"
                 className="project-link">
-                <span className="project-link-label">
-                  {websiteLink.label}
-                </span>
+                <span className="project-link-label">{websiteLink.label}</span>
 
                 <span className="project-link-icon" aria-hidden="true">
                   ↗
@@ -197,8 +234,50 @@ function FeaturedProject({
           className={`project-visual project-visual--${tone}`}
           target={hasCaseStudy ? undefined : "_blank"}
           rel={hasCaseStudy ? undefined : "noreferrer"}
-          aria-label={`${primaryLabel} ${title}`}>
+          aria-label={`${primaryLabel} ${title}`}
+          onPointerMove={track === "design" ? followCursor : undefined}
+          onPointerLeave={
+            track === "design" ? () => setCursor(null) : undefined
+          }>
+          {track === "frontend" && (
+            <span className="project-browser-bar" aria-hidden="true">
+              <span className="project-browser-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+
+              <span className="project-browser-address">{browserAddress}</span>
+            </span>
+          )}
+
           <ProjectVisual project={project} />
+
+          {track === "design" && project.highlights?.length ? (
+            <span className="project-pins" aria-hidden="true">
+              {project.highlights.slice(0, 3).map((highlight, pinIndex) => (
+                <span
+                  key={highlight}
+                  className={`project-pin project-pin--${pinIndex + 1}`}>
+                  <b>{pinIndex + 1}</b>
+                  {highlight}
+                </span>
+              ))}
+            </span>
+          ) : null}
+
+          {track === "design" && (
+            <span
+              className={`project-cursor${cursor ? " is-visible" : ""}`}
+              style={
+                cursor
+                  ? { transform: `translate(${cursor.x}px, ${cursor.y}px)` }
+                  : undefined
+              }
+              aria-hidden="true">
+              {hasCaseStudy ? "View case" : "Visit site"} ↗
+            </span>
+          )}
         </Link>
       </article>
     </Reveal>
@@ -210,7 +289,7 @@ function FeaturedProject({
 ========================================================= */
 
 type ProjectVisualProps = {
-  project: LocalizedWorkProject;
+  project: TrackWorkProject;
 };
 
 function ProjectVisual({ project }: ProjectVisualProps) {

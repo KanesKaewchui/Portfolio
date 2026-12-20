@@ -14,7 +14,12 @@ export type TrackId = "design" | "frontend";
 type TrackProject = Pick<
   LocalizedWorkProject,
   "slug" | "subtitle" | "summary" | "category" | "highlights" | "cover"
->;
+> & {
+  /* /frontend: a real excerpt from the project's source, shown on demand */
+  snippet?: { file: string; code: string };
+};
+
+export type TrackWorkProject = LocalizedWorkProject & Pick<TrackProject, "snippet">;
 
 export type MoreWorkProject = {
   number: string;
@@ -40,6 +45,10 @@ export type Track = {
     focus: string;
     background: string;
     actions: readonly TrackAction[];
+    /* /design: the steps shown under the headline */
+    process?: readonly string[];
+    /* /frontend: the fields typed into the editor panel */
+    code?: readonly { key: string; value: string | readonly string[] }[];
   };
 
   projects: readonly TrackProject[];
@@ -76,6 +85,7 @@ const design: Track = {
       { label: "View case studies", href: "#work" },
       { label: "Download CV", href: siteConfig.resumes.design },
     ],
+    process: ["Research", "Information architecture", "User flow", "Interface", "Handoff"],
   },
 
   projects: [
@@ -185,6 +195,13 @@ const frontend: Track = {
       { label: "GitHub", href: siteConfig.social.github },
       { label: "Download CV", href: siteConfig.resumes.frontend },
     ],
+    code: [
+      { key: "role", value: "Frontend Developer" },
+      { key: "basedIn", value: "Bangkok, Thailand" },
+      { key: "stack", value: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+      { key: "alsoKnows", value: ["UX/UI Design", "PHP", "Node.js"] },
+      { key: "openTo", value: "Frontend and UI engineering roles" },
+    ],
   },
 
   projects: [
@@ -212,6 +229,20 @@ const frontend: Track = {
       summary:
         "Built with Next.js, React, and TypeScript. The theme follows your system setting and remembers your choice, case study pages are generated from typed data, and animations switch off for visitors who prefer reduced motion.",
       highlights: ["Next.js 15", "React 19", "TypeScript"],
+      snippet: {
+        file: "src/data/tracks.ts",
+        code: `export function getTrackProjects(id: TrackId): TrackWorkProject[] {
+  return tracks[id].projects.map((trackProject) => {
+    const project = getWorkProjectContent(trackProject.slug);
+
+    if (!project) {
+      throw new Error(\`Unknown project "\${trackProject.slug}" in \${id} track\`);
+    }
+
+    return { ...project, ...trackProject };
+  });
+}`,
+      },
     },
   ],
 
@@ -271,7 +302,7 @@ export function isTrackId(value: string | null): value is TrackId {
   return value === "design" || value === "frontend";
 }
 
-export function getTrackProjects(id: TrackId): LocalizedWorkProject[] {
+export function getTrackProjects(id: TrackId): TrackWorkProject[] {
   return tracks[id].projects.map((trackProject) => {
     const project = getWorkProjectContent(trackProject.slug);
 

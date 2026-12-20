@@ -22,7 +22,7 @@ type RolePageProps = {
 
 export default function RolePage({ track }: RolePageProps) {
   return (
-    <>
+    <div className={`track track--${track}`} data-track={track}>
       <Header />
 
       <main>
@@ -36,6 +36,6 @@ export default function RolePage({ track }: RolePageProps) {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }
