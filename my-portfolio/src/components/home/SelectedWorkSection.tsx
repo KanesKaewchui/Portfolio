@@ -84,6 +84,7 @@ function FeaturedProject({
   exploreLabel,
 }: FeaturedProjectProps) {
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
+  const [tilt, setTilt] = useState<{ x: number; y: number } | null>(null);
 
   const { slug, title, subtitle, summary, category, year, tone } = project;
 
@@ -114,12 +115,27 @@ function FeaturedProject({
     : `/work/${slug}`;
 
   /* /design shows a "View case" label that follows the pointer */
-  const followCursor = (event: PointerEvent<HTMLAnchorElement>) => {
+  /* /frontend tilts the browser frame toward the pointer */
+  const followPointer = (event: PointerEvent<HTMLAnchorElement>) => {
     if (event.pointerType !== "mouse") return;
 
     const box = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
 
-    setCursor({ x: event.clientX - box.left, y: event.clientY - box.top });
+    if (track === "design") {
+      setCursor({ x, y });
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    setTilt({ x: x / box.width - 0.5, y: y / box.height - 0.5 });
+  };
+
+  const resetPointer = () => {
+    setCursor(null);
+    setTilt(null);
   };
 
   return (
@@ -235,9 +251,14 @@ function FeaturedProject({
           target={hasCaseStudy ? undefined : "_blank"}
           rel={hasCaseStudy ? undefined : "noreferrer"}
           aria-label={`${primaryLabel} ${title}`}
-          onPointerMove={track === "design" ? followCursor : undefined}
-          onPointerLeave={
-            track === "design" ? () => setCursor(null) : undefined
+          onPointerMove={followPointer}
+          onPointerLeave={resetPointer}
+          style={
+            tilt
+              ? {
+                  transform: `perspective(1400px) rotateX(${(-tilt.y * 5).toFixed(2)}deg) rotateY(${(tilt.x * 6).toFixed(2)}deg)`,
+                }
+              : undefined
           }>
           {track === "frontend" && (
             <span className="project-browser-bar" aria-hidden="true">

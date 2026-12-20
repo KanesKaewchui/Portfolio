@@ -49,6 +49,8 @@ export type Track = {
     process?: readonly string[];
     /* /frontend: the fields typed into the editor panel */
     code?: readonly { key: string; value: string | readonly string[] }[];
+    /* /frontend: expressions the editor's Run button evaluates, in order */
+    codeRuns?: readonly { input: string; output: string }[];
   };
 
   projects: readonly TrackProject[];
@@ -201,6 +203,11 @@ const frontend: Track = {
       { key: "stack", value: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
       { key: "alsoKnows", value: ["UX/UI Design", "PHP", "Node.js"] },
       { key: "openTo", value: "Frontend and UI engineering roles" },
+    ],
+    codeRuns: [
+      { input: "kanes.stack.length", output: "4" },
+      { input: "kanes.stack.includes(\"TypeScript\")", output: "true" },
+      { input: "kanes.openTo", output: "\"Frontend and UI engineering roles\"" },
     ],
   },
 

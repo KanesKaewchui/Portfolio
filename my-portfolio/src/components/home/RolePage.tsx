@@ -9,6 +9,8 @@ import HeroSection from "@/components/home/HeroSection";
 import MoreWorkSection from "@/components/home/MoreWorkSection";
 import SelectedWorkSection from "@/components/home/SelectedWorkSection";
 
+import GridSpotlight from "@/components/track/GridSpotlight";
+
 import type { TrackId } from "@/data/tracks";
 
 /* =========================================================
@@ -23,6 +25,8 @@ type RolePageProps = {
 export default function RolePage({ track }: RolePageProps) {
   return (
     <div className={`track track--${track}`} data-track={track}>
+      {track === "frontend" && <GridSpotlight />}
+
       <Header />
 
       <main>

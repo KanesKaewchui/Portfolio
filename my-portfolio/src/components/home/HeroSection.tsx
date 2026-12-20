@@ -29,6 +29,7 @@ export default function HeroSection({ track }: HeroSectionProps) {
     actions: readonly { label: string; href: string }[];
     process?: readonly string[];
     code?: (typeof tracks)["frontend"]["hero"]["code"];
+    codeRuns?: (typeof tracks)["frontend"]["hero"]["codeRuns"];
   } = track
     ? tracks[track].hero
     : {
@@ -128,7 +129,12 @@ export default function HeroSection({ track }: HeroSectionProps) {
       </div>
 
       {t.code && (
-        <CodeWindow fileName="kanes.ts" variable="kanes" fields={t.code} />
+        <CodeWindow
+          fileName="kanes.ts"
+          variable="kanes"
+          fields={t.code}
+          runs={t.codeRuns}
+        />
       )}
     </section>
   );

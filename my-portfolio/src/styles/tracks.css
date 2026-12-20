@@ -23,38 +23,50 @@
 
 /* =========================================================
    01. DESIGN — TOKENS
+   Cream paper, deep ink, vermilion, and three pastel mats
+   (lilac, butter, mint) that sit behind each case study.
 ========================================================= */
 
 .track--design {
-  --background: #f4efe6;
-  --surface: #fbf8f2;
-  --surface-hover: #efe8dc;
-  --foreground: #1f1a17;
-  --body-copy: #4a423b;
-  --muted: #6b6157;
-  --primary: #b3362d;
-  --interactive: #c9473d;
-  --highlight: #f4d8d0;
-  --accent: #f05454;
-  --border: #dcd2c3;
-  --header-bg: rgba(244, 239, 230, 0.86);
-  --figure-shadow: 0 34px 60px -34px rgba(70, 45, 25, 0.42);
+  --background: #fbf6ee;
+  --surface: #ffffff;
+  --surface-hover: #f5ede1;
+  --foreground: #1d1a2e;
+  --body-copy: #4a4560;
+  --muted: #6c6680;
+  --primary: #c7361a;
+  --interactive: #ff5a36;
+  --highlight: #ffd84d;
+  --accent: #ff5a36;
+  --border: #e6dccd;
+  --header-bg: rgba(251, 246, 238, 0.86);
+  --mat-1: #c9bcff;
+  --mat-2: #ffd84d;
+  --mat-3: #a6e8cf;
+  --mat-4: #ffb4a2;
+  --mat-5: #b6dcff;
+  --figure-shadow: 0 30px 50px -28px rgba(29, 26, 46, 0.45);
 }
 
 html[data-theme="dark"] .track--design {
-  --background: #1a1715;
-  --surface: #24201c;
-  --surface-hover: #2d2823;
-  --foreground: #f4efe6;
-  --body-copy: #d3c9bc;
-  --muted: #a99d8f;
-  --primary: #f4877c;
-  --interactive: #f5a097;
-  --highlight: #3d2b27;
-  --accent: #f05454;
-  --border: #3a332d;
-  --header-bg: rgba(26, 23, 21, 0.86);
-  --figure-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.7);
+  --background: #16141f;
+  --surface: #211e2d;
+  --surface-hover: #2a2638;
+  --foreground: #f6f1ea;
+  --body-copy: #d2cce0;
+  --muted: #a7a0ba;
+  --primary: #ff8a6b;
+  --interactive: #ff7a5c;
+  --highlight: #7a5cff;
+  --accent: #ff7a5c;
+  --border: #353046;
+  --header-bg: rgba(22, 20, 31, 0.86);
+  --mat-1: #a898f0;
+  --mat-2: #f2cb3d;
+  --mat-3: #8fd9bd;
+  --mat-4: #f5a18c;
+  --mat-5: #9ccbf5;
+  --figure-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.7);
 }
 
 /* =========================================================
@@ -76,10 +88,25 @@ html[data-theme="dark"] .track--design {
   letter-spacing: -0.035em;
 }
 
-/* The middle line of the headline is set in italic coral */
+/* Middle line: italic with a highlighter stroke behind it */
 .track--design .hero-title span:nth-child(2) {
-  color: var(--primary);
+  align-self: flex-start;
+  padding-inline: 0.06em;
   font-style: italic;
+  background: linear-gradient(
+      transparent 58%,
+      var(--highlight) 58%,
+      var(--highlight) 92%,
+      transparent 92%
+    )
+    no-repeat 0 0 / 0% 100%;
+  animation: marker-in 900ms 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes marker-in {
+  to {
+    background-size: 100% 100%;
+  }
 }
 
 .track--design .brand {
@@ -91,29 +118,43 @@ html[data-theme="dark"] .track--design {
 .track--design .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: var(--primary);
 }
 
 .track--design .eyebrow::before {
   content: "";
-  width: 28px;
-  height: 1px;
-  background: currentColor;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--interactive);
+  box-shadow: 14px 0 0 var(--mat-1), 28px 0 0 var(--mat-3);
+  margin-right: 30px;
 }
 
-/* Ink buttons, paper text */
+/* Ink buttons with an offset vermilion shadow */
+.track--design .button {
+  border: 1.5px solid var(--foreground);
+}
+
 .track--design .button--primary {
   background: var(--foreground);
   color: var(--background);
+  box-shadow: 4px 4px 0 var(--interactive);
+}
+
+.track--design .button--primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--interactive);
 }
 
 .track--design .button--ghost {
-  border-color: var(--border);
+  background: var(--surface);
 }
 
 .track--design .button--ghost:hover {
-  border-color: var(--foreground);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--mat-1);
 }
 
 /* =========================================================
@@ -123,53 +164,71 @@ html[data-theme="dark"] .track--design {
 .role-process {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
+  gap: 10px;
   max-width: 980px;
-  margin: 40px 0 0;
+  margin: 44px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--border);
 }
 
 .role-process li {
-  position: relative;
-  flex: 1 1 150px;
-  padding: 18px 18px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: #1d1a2e;
   animation: role-process-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Marker on the line above each step */
-.role-process li::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--primary);
+.role-process li:hover {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.role-process li:nth-child(5n + 1) {
+  --chip: var(--mat-1);
+}
+
+.role-process li:nth-child(5n + 2) {
+  --chip: var(--mat-2);
+}
+
+.role-process li:nth-child(5n + 3) {
+  --chip: var(--mat-3);
+}
+
+.role-process li:nth-child(5n + 4) {
+  --chip: var(--mat-4);
+}
+
+.role-process li:nth-child(5n + 5) {
+  --chip: var(--mat-5);
 }
 
 .role-process-number {
-  color: var(--primary);
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1d1a2e;
+  color: #ffffff;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 15px;
+  font-size: 13px;
   font-style: italic;
 }
 
 .role-process-label {
-  color: var(--foreground);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 @keyframes role-process-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px) scale(0.96);
   }
 
   to {
@@ -194,34 +253,64 @@ html[data-theme="dark"] .track--design {
   font-weight: 500;
 }
 
-/* Highlights read as a slash-separated line, like a credit */
-.track--design .project-highlights {
-  gap: 0;
-}
-
+/* Highlights as outlined pills in ink */
 .track--design .project-highlights li {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  color: var(--muted);
-  font-size: 13px;
+  border: 1.5px solid var(--foreground);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.track--design .project-highlights li + li::before {
-  content: "/";
-  margin-inline: 10px;
-  color: var(--border);
+.track--design .featured-project:hover .project-highlights li:nth-child(1) {
+  background: var(--mat-1);
 }
 
-.track--design .featured-project:hover .project-highlights li,
-.track--design .featured-project:focus-within .project-highlights li {
-  transform: none;
+.track--design .featured-project:hover .project-highlights li:nth-child(2) {
+  background: var(--mat-2);
 }
 
-/* Visual as a printed figure */
+.track--design .featured-project:hover .project-highlights li:nth-child(3) {
+  background: var(--mat-3);
+}
+
+.track--design .featured-project:hover .project-highlights li:nth-child(-n + 3) {
+  color: #1d1a2e;
+}
+
+/* Each case study sits on its own colored mat */
 .track--design .project-visual {
-  border-radius: 6px;
+  padding: clamp(20px, 3.4vw, 48px);
+  border-radius: 24px;
+}
+
+.track--design .featured-project--1 .project-visual {
+  background: var(--mat-1);
+}
+
+.track--design .featured-project--2 .project-visual {
+  background: var(--mat-2);
+}
+
+.track--design .featured-project--3 .project-visual {
+  background: var(--mat-3);
+}
+
+.track--design .project-visual .project-cover-image {
+  min-height: 0;
+  height: auto;
+  border-radius: 10px;
   box-shadow: var(--figure-shadow);
+  transform: rotate(-1deg);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.track--design .featured-project--2 .project-cover-image {
+  transform: rotate(1deg);
+}
+
+.track--design .project-visual:hover .project-cover-image,
+.track--design .project-visual:focus-visible .project-cover-image {
+  transform: rotate(0deg) scale(1.015);
 }
 
 /* ---------------------------------------------------------
@@ -241,17 +330,17 @@ html[data-theme="dark"] .track--design {
   gap: 8px;
   padding: 6px 12px 6px 6px;
   border-radius: 999px 999px 999px 4px;
-  background: #fbf8f2;
-  color: #1f1a17;
-  box-shadow: 0 10px 24px -10px rgba(31, 26, 23, 0.45);
+  background: #ffffff;
+  color: #1d1a2e;
+  box-shadow: 0 10px 24px -10px rgba(29, 26, 46, 0.5);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   opacity: 0;
-  transform: translateY(8px) scale(0.96);
+  transform: translateY(8px) scale(0.9);
   transition:
     opacity 240ms ease-out,
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .project-pin b {
@@ -260,9 +349,17 @@ html[data-theme="dark"] .track--design {
   display: inline-grid;
   place-items: center;
   border-radius: 50%;
-  background: #b3362d;
-  color: #ffffff;
+  background: #ff5a36;
+  color: #1d1a2e;
   font-size: 11px;
+}
+
+.project-pin--2 b {
+  background: #c9bcff;
+}
+
+.project-pin--3 b {
+  background: #a6e8cf;
 }
 
 .project-pin--1 {
@@ -273,13 +370,13 @@ html[data-theme="dark"] .track--design {
 .project-pin--2 {
   top: 46%;
   right: 7%;
-  transition-delay: 60ms;
+  transition-delay: 70ms;
 }
 
 .project-pin--3 {
   bottom: 12%;
   left: 26%;
-  transition-delay: 120ms;
+  transition-delay: 140ms;
 }
 
 .project-visual:hover .project-pin,
@@ -300,8 +397,9 @@ html[data-theme="dark"] .track--design {
   margin: -22px 0 0 -52px;
   padding: 11px 18px;
   border-radius: 999px;
-  background: var(--foreground);
-  color: var(--background);
+  background: #1d1a2e;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 #ff5a36;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -331,15 +429,19 @@ html[data-theme="dark"] .track--design {
 ========================================================= */
 
 .track--design .contact-section {
-  background: #1f1a17;
+  background: #2b1d6b;
 }
 
 .track--design .contact-topline p {
-  color: #f5a097;
+  color: #ffd84d;
 }
 
 .track--design .contact-accent span:first-child {
-  background: #f4efe6;
+  background: #ffd84d;
+}
+
+.track--design .contact-accent span:last-child {
+  background: #ff5a36;
 }
 
 /* =========================================================
@@ -502,6 +604,47 @@ html[data-theme="dark"] .track--frontend .eyebrow {
   border-radius: 6px;
 }
 
+/* ---------------------------------------------------------
+   POINTER SPOTLIGHT ON THE GRID
+--------------------------------------------------------- */
+
+.grid-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-spot) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-spot) 1px, transparent 1px),
+    radial-gradient(
+      320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--glow),
+      transparent 70%
+    );
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  mask-image: radial-gradient(
+    220px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    #000,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease-out;
+}
+
+.grid-spotlight.is-active {
+  opacity: 1;
+}
+
+.track--frontend {
+  --grid-spot: rgba(15, 76, 117, 0.22);
+  --glow: rgba(47, 124, 177, 0.1);
+}
+
+html[data-theme="dark"] .track--frontend {
+  --grid-spot: rgba(126, 231, 135, 0.28);
+  --glow: rgba(126, 231, 135, 0.08);
+}
+
 /* =========================================================
    08. FRONTEND — HERO WITH EDITOR
 ========================================================= */
@@ -615,11 +758,97 @@ html[data-theme="dark"] .track--frontend .eyebrow {
   animation: caret-blink 1.1s steps(1) infinite;
 }
 
+/* ---------------------------------------------------------
+   RUN BUTTON AND CONSOLE
+--------------------------------------------------------- */
+
+.code-window-run {
+  margin-left: auto;
+  padding: 5px 12px;
+  border: 1px solid #2f4a3a;
+  border-radius: 6px;
+  background: #13261b;
+  color: #7ee787;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    transform 120ms ease-out;
+}
+
+.code-window-run:hover {
+  background: #1a3524;
+}
+
+.code-window-run:active {
+  transform: scale(0.95);
+}
+
+.code-window-run:focus-visible {
+  outline: 2px solid #7ee787;
+  outline-offset: 2px;
+}
+
+.code-console {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px 20px 16px;
+  border-top: 1px solid #1f2c34;
+  background: #0a1013;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.code-console-hint {
+  color: #4b5d69;
+}
+
+.code-console-entry {
+  display: flex;
+  flex-direction: column;
+  animation: console-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.code-console-input {
+  color: #8fa2af;
+}
+
+.code-console-output {
+  padding-left: 16px;
+  color: #7ee787;
+}
+
+.code-console-output::before {
+  content: "← ";
+  color: #4b5d69;
+}
+
+@keyframes console-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* =========================================================
    09. FRONTEND — PROJECTS IN A BROWSER FRAME
 ========================================================= */
 
 .track--frontend .project-visual {
+  transform-style: preserve-3d;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease-out;
   flex-direction: column;
   justify-content: flex-start;
   border: 1px solid var(--border);
@@ -628,6 +857,23 @@ html[data-theme="dark"] .track--frontend .eyebrow {
 
 .track--frontend .project-visual > :not(.project-browser-bar) {
   flex: 1;
+}
+
+.track--frontend .project-visual:hover {
+  box-shadow: 0 40px 70px -40px rgba(11, 18, 22, 0.6);
+}
+
+/* Address bar dots light up on hover */
+.track--frontend .project-visual:hover .project-browser-dots i:nth-child(1) {
+  background: #ff5f57;
+}
+
+.track--frontend .project-visual:hover .project-browser-dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.track--frontend .project-visual:hover .project-browser-dots i:nth-child(3) {
+  background: #28c840;
 }
 
 .project-browser-bar {
@@ -660,6 +906,12 @@ html[data-theme="dark"] .track--frontend .eyebrow {
   border-color: transparent;
   background: var(--highlight);
   color: var(--foreground);
+}
+
+.track--frontend .project-highlights li::before {
+  content: "#";
+  margin-right: 2px;
+  color: var(--interactive);
 }
 
 .track--frontend .featured-project:hover .project-highlights li,
@@ -759,11 +1011,6 @@ html[data-theme="dark"] .track--frontend .eyebrow {
     margin-top: 32px;
   }
 
-  .role-process li {
-    flex-basis: 40%;
-    padding-bottom: 14px;
-  }
-
   /* Pins would cover small screenshots */
   .project-pins {
     display: none;
@@ -801,7 +1048,10 @@ html[data-theme="dark"] .track--frontend .eyebrow {
   .role-process li,
   .project-pin,
   .project-cursor,
-  .track--frontend .button--primary::after {
+  .track--frontend .button--primary::after,
+  .track--frontend .project-visual,
+  .code-console-entry,
+  .grid-spotlight {
     animation: none;
     transition: none;
   }
@@ -809,5 +1059,10 @@ html[data-theme="dark"] .track--frontend .eyebrow {
   .track--frontend .hero-title span:last-child::after,
   .code-caret {
     animation: none;
+  }
+
+  .track--design .hero-title span:nth-child(2) {
+    animation: none;
+    background-size: 100% 100%;
   }
 }

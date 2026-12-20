@@ -8,6 +8,12 @@ import { useEffect, useState, type ReactNode } from "react";
    itself in once, and shows in full for reduced motion.
 ========================================================= */
 
+export type CodeRun = {
+  /* Expression shown after the prompt, and the value it prints */
+  input: string;
+  output: string;
+};
+
 export type CodeField = {
   key: string;
   value: string | readonly string[];
@@ -17,6 +23,7 @@ type CodeWindowProps = {
   fileName: string;
   variable: string;
   fields: readonly CodeField[];
+  runs?: readonly CodeRun[];
 };
 
 /* ---------------------------------------------------------
@@ -79,7 +86,10 @@ export default function CodeWindow({
   fileName,
   variable,
   fields,
+  runs = [],
 }: CodeWindowProps) {
+  const [ranCount, setRanCount] = useState(0);
+
   const lines = buildLines(variable, fields);
   const total = lines.reduce(
     (sum, line) =>
@@ -162,12 +172,49 @@ export default function CodeWindow({
         </span>
 
         <span className="code-window-file">{fileName}</span>
+
+        {runs.length > 0 && (
+          <button
+            type="button"
+            className="code-window-run"
+            onClick={() =>
+              setRanCount((count) => (count >= runs.length ? 0 : count + 1))
+            }>
+            {ranCount >= runs.length ? "Clear" : "Run"}
+            <span aria-hidden="true">
+              {ranCount >= runs.length ? " ⟲" : " ▶"}
+            </span>
+          </button>
+        )}
       </figcaption>
 
       {/* Screen readers get the full text at once */}
       <pre className="code-window-body" aria-hidden="true">
         <code>{rendered}</code>
       </pre>
+
+      {runs.length > 0 && (
+        <div
+          className={`code-console${ranCount > 0 ? " is-open" : ""}`}
+          aria-live="polite">
+          {runs.slice(0, ranCount).map((run) => (
+            <div key={run.input} className="code-console-entry">
+              <span className="code-console-input">
+                <span aria-hidden="true">&gt; </span>
+                {run.input}
+              </span>
+
+              <span className="code-console-output">{run.output}</span>
+            </div>
+          ))}
+
+          {ranCount === 0 && (
+            <span className="code-console-hint">
+              Press Run to query the object
+            </span>
+          )}
+        </div>
+      )}
 
       <p className="sr-only">
         {fields
