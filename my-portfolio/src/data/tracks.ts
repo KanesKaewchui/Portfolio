@@ -17,9 +17,12 @@ type TrackProject = Pick<
 > & {
   /* /frontend: a real excerpt from the project's source, shown on demand */
   snippet?: { file: string; code: string };
+  /* /design: one line on the result, shown only when filled in with a real outcome */
+  outcome?: string;
 };
 
-export type TrackWorkProject = LocalizedWorkProject & Pick<TrackProject, "snippet">;
+export type TrackWorkProject = LocalizedWorkProject &
+  Pick<TrackProject, "snippet" | "outcome">;
 
 export type MoreWorkProject = {
   number: string;
@@ -62,7 +65,12 @@ export type Track = {
     strengths: readonly { number: string; title: string; body: string }[];
   };
 
-  contact: { title: readonly string[]; note: string };
+  contact: {
+    title: readonly string[];
+    note: string;
+    /* When you can start, e.g. "Available from February 2027". Hidden when empty */
+    availability?: string;
+  };
 };
 
 /* =========================================================

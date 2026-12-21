@@ -47,6 +47,22 @@ export default function SelectedWorkSection({
           FEATURED WORK
       ===================================================== */}
 
+      {track === "design" && (
+        <nav className="case-index" aria-label="Case studies on this page">
+          {featuredWorks.map((project, index) => (
+            <a key={project.slug} href={`#case-${project.slug}`}>
+              <span className="case-index-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="case-index-title">{project.title}</span>
+              <span className="case-index-meta">
+                {project.platform ?? project.category}
+              </span>
+            </a>
+          ))}
+        </nav>
+      )}
+
       <div className="featured-work">
         {featuredWorks.map((project, index) => (
           <FeaturedProject
@@ -109,6 +125,12 @@ function FeaturedProject({
     ? exploreLabel
     : (websiteLink?.label ?? "Visit live site");
 
+  /* /design shows the steps before the final screens */
+  const processSteps = (project.process ?? [])
+    .filter((step) => !/final/i.test(step.title))
+    .sort((a, b) => processRank(a.title) - processRank(b.title))
+    .slice(0, 4);
+
   /* /frontend shows the visual in a browser frame with its address */
   const browserAddress = websiteLink
     ? websiteLink.href.replace(/^https?:\/\//, "").replace(/\/$/, "")
@@ -140,7 +162,9 @@ function FeaturedProject({
 
   return (
     <Reveal delay={index * 60}>
-      <article className={`featured-project featured-project--${index + 1}`}>
+      <article
+        id={`case-${slug}`}
+        className={`featured-project featured-project--${index + 1}`}>
         {/* =================================================
             PROJECT CONTENT
         ================================================= */}
@@ -178,6 +202,36 @@ function FeaturedProject({
               ))}
             </ul>
           ) : null}
+
+          {track === "design" && (
+            <dl className="project-facts">
+              <div>
+                <dt>Role</dt>
+                <dd>{project.role}</dd>
+              </div>
+
+              {project.platform && (
+                <div>
+                  <dt>Platform</dt>
+                  <dd>{project.platform}</dd>
+                </div>
+              )}
+
+              {year && (
+                <div>
+                  <dt>Year</dt>
+                  <dd>{year}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+
+          {track === "design" && project.outcome && (
+            <p className="project-outcome">
+              <span>Outcome</span>
+              {project.outcome}
+            </p>
+          )}
 
           {track === "frontend" && project.snippet && (
             <details className="project-snippet">
@@ -300,9 +354,60 @@ function FeaturedProject({
             </span>
           )}
         </Link>
+
+        {track === "design" && hasCaseStudy && processSteps.length > 0 && (
+          <div className="project-process">
+            <p className="project-process-label">Behind the screens</p>
+
+            <ol>
+              {processSteps.map((step, stepIndex) => (
+                <li key={step.title}>
+                  <Link href={`/work/${slug}#process`}>
+                    <span className="project-process-thumb">
+                      <Image
+                        src={step.image}
+                        alt=""
+                        width={480}
+                        height={300}
+                        sizes="(max-width: 767px) 45vw, 22vw"
+                      />
+                    </span>
+
+                    <span className="project-process-step">
+                      <b>{String(stepIndex + 1).padStart(2, "0")}</b>
+                      {step.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </article>
     </Reveal>
   );
+}
+
+/* =========================================================
+   PROCESS ORDER
+   Puts process steps in the order a design moves through
+========================================================= */
+
+const PROCESS_ORDER = [
+  "architecture",
+  "structure",
+  "flow",
+  "journey",
+  "wireframe",
+  "visual",
+  "implementation",
+];
+
+function processRank(title: string) {
+  const lower = title.toLowerCase();
+  const rank = PROCESS_ORDER.findIndex((word) => lower.includes(word));
+
+  return rank === -1 ? PROCESS_ORDER.length : rank;
 }
 
 /* =========================================================

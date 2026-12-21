@@ -424,6 +424,313 @@ html[data-theme="dark"] .track--design {
   }
 }
 
+/* ---------------------------------------------------------
+   TIGHTER RHYTHM
+--------------------------------------------------------- */
+
+.track--design .section {
+  padding-block: 96px;
+}
+
+.track--design .section-heading {
+  margin-bottom: 40px;
+}
+
+.track--design .featured-project {
+  min-height: 0;
+  padding-block: 64px;
+  row-gap: 40px;
+}
+
+/* More Work cards line up instead of staggering */
+.track--design .more-work-grid .more-work-cell {
+  margin-top: 0;
+}
+
+.track--design .more-work-grid {
+  margin-top: 40px;
+}
+
+/* ---------------------------------------------------------
+   CASE INDEX (under the Work heading)
+--------------------------------------------------------- */
+
+.case-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1.5px solid var(--foreground);
+}
+
+.case-index a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  row-gap: 4px;
+  align-items: baseline;
+  padding: 20px 20px 22px;
+  transition: background-color 200ms ease-out;
+}
+
+.case-index a + a {
+  border-left: 1px solid var(--border);
+}
+
+.case-index a:nth-child(1):hover {
+  background: var(--mat-1);
+}
+
+.case-index a:nth-child(2):hover {
+  background: var(--mat-2);
+}
+
+.case-index a:nth-child(3):hover {
+  background: var(--mat-3);
+}
+
+.case-index a:hover,
+.case-index a:hover .case-index-meta,
+.case-index a:hover .case-index-number {
+  color: #1d1a2e;
+}
+
+.case-index-number {
+  grid-row: span 2;
+  color: var(--primary);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+.case-index-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.15;
+}
+
+.case-index-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+   PROJECT FACTS AND OUTCOME
+--------------------------------------------------------- */
+
+.project-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.project-facts dt {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-facts dd {
+  margin: 4px 0 0;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-outcome {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--highlight);
+  color: #1d1a2e;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.project-outcome span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The third case study stacks its copy in two columns */
+.track--design .featured-project--3 .project-facts {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: start;
+}
+
+/* ---------------------------------------------------------
+   PROCESS STRIP (real artifacts from each case study)
+--------------------------------------------------------- */
+
+.project-process {
+  grid-column: 1 / -1;
+  order: 3;
+}
+
+.project-process-label {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project-process ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-process a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-process-thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 260ms ease-out;
+}
+
+.project-process-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.project-process li:nth-child(odd) a:hover .project-process-thumb {
+  transform: translateY(-4px) rotate(-1.5deg);
+}
+
+.project-process li:nth-child(even) a:hover .project-process-thumb {
+  transform: translateY(-4px) rotate(1.5deg);
+}
+
+.project-process a:hover .project-process-thumb {
+  box-shadow: 4px 4px 0 var(--interactive);
+}
+
+.project-process-step {
+  display: flex;
+  gap: 8px;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-process-step b {
+  color: var(--primary);
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------
+   CONTACT: CV AND AVAILABILITY
+--------------------------------------------------------- */
+
+.contact-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contact-availability span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7ee787;
+  box-shadow: 0 0 0 4px rgba(126, 231, 135, 0.25);
+}
+
+.contact-cv {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 14px 22px;
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    transform 180ms ease-out,
+    background-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.contact-cv:hover {
+  background: #ffffff;
+  color: #1d1a2e;
+}
+
+.track--design .contact-cv {
+  border-color: #ffd84d;
+  background: #ffd84d;
+  color: #1d1a2e;
+  box-shadow: 4px 4px 0 #ff5a36;
+}
+
+.track--design .contact-cv:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #ff5a36;
+}
+
+.track--frontend .contact-cv {
+  border-radius: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .case-index {
+    grid-template-columns: 1fr;
+  }
+
+  .case-index a + a {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .track--design .section {
+    padding-block: 72px;
+  }
+
+  .track--design .featured-project {
+    padding-block: 48px;
+  }
+
+  .project-process ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* =========================================================
    05. DESIGN — CONTACT
 ========================================================= */
@@ -1048,6 +1355,8 @@ html[data-theme="dark"] .track--frontend {
   .role-process li,
   .project-pin,
   .project-cursor,
+  .project-process-thumb,
+  .contact-cv,
   .track--frontend .button--primary::after,
   .track--frontend .project-visual,
   .code-console-entry,

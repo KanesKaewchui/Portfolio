@@ -17,7 +17,9 @@ type ContactSectionProps = {
 export default function ContactSection({ track }: ContactSectionProps) {
   const t = messages.en.contact;
   const contact = track ? tracks[track].contact : undefined;
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
 
   const copyEmail = async () => {
     try {
@@ -58,8 +60,7 @@ export default function ContactSection({ track }: ContactSectionProps) {
 
         <div className="contact-grid">
           <div className="contact-main">
-            <h2
-            className="contact-title">
+            <h2 className="contact-title">
               {(contact?.title ?? t.title).map((line) => (
                 <span key={line}>{line}</span>
               ))}
@@ -72,6 +73,23 @@ export default function ContactSection({ track }: ContactSectionProps) {
 
             {contact && <p className="contact-note">{contact.note}</p>}
 
+            {contact?.availability && (
+              <p className="contact-availability">
+                <span aria-hidden="true" />
+                {contact.availability}
+              </p>
+            )}
+
+            {track && (
+              <a
+                className="contact-cv"
+                href={siteConfig.resumes[track]}
+                target="_blank"
+                rel="noreferrer">
+                Download CV
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
           </div>
 
           <aside className="contact-meta">

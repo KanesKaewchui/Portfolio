@@ -217,7 +217,7 @@ function SolutionSection({ project, t }: SectionProps) {
   }
 
   return (
-    <section className="case-section">
+    <section id="process" className="case-section">
       {/* -------------------------------------------------
           HEADING
       ------------------------------------------------- */}
