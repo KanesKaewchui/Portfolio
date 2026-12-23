@@ -3,7 +3,6 @@
 import Image from "next/image";
 
 import PixelIcon from "@/components/pixel/PixelIcon";
-import Reveal from "@/components/ui/Reveal";
 
 import {
   disciplineLabels,
@@ -49,9 +48,9 @@ export default function MoreWorkSection({ view }: MoreWorkSectionProps) {
           <div
             key={project.title}
             className={`more-work-cell more-work-cell--${index + 1}`}>
-            <Reveal delay={(index % 4) * 50}>
+            <div>
               <MoreWorkItem project={project} index={index} />
-            </Reveal>
+            </div>
           </div>
         ))}
       </div>

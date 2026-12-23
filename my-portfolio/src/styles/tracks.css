@@ -1,8 +1,8 @@
 /* =========================================================
    PAGE STYLE
    One look for "/", /design, /frontend, and case studies:
-   pixel headlines (see pixel.css), cream paper, ink, vermilion, and pastel
-   mats. Code panels are the dark counterpart.
+   a plain grotesque, cream paper, ink, vermilion, and soft
+   mats. The pixel art lives in pixel.css.
    Scoped to .track, the wrapper in PortfolioPage.tsx.
 ========================================================= */
 
@@ -20,7 +20,7 @@
 
 /* =========================================================
    01. TOKENS
-   Cream paper, deep ink, vermilion, and three pastel mats
+   Cream paper, deep ink, vermilion, and three soft mats
    (lilac, butter, mint) that sit behind each case study.
 ========================================================= */
 
@@ -36,12 +36,13 @@
   --highlight: #ffd84d;
   --accent: #ff5a36;
   --border: #e6dccd;
-  --header-bg: rgba(251, 246, 238, 0.86);
-  --mat-1: #c9bcff;
-  --mat-2: #ffd84d;
-  --mat-3: #a6e8cf;
-  --mat-4: #ffb4a2;
-  --mat-5: #b6dcff;
+  --header-bg: rgba(251, 246, 238, 0.96);
+  --mat-1: #e6e0fb;
+  --mat-2: #fbeab4;
+  --mat-3: #d5eee3;
+  --tag-design: #d9d0fb;
+  --tag-frontend: #c2ead9;
+  --hairline: rgba(29, 26, 46, 0.12);
   --figure-shadow: 0 30px 50px -28px rgba(29, 26, 46, 0.45);
 }
 
@@ -57,12 +58,13 @@ html[data-theme="dark"] .track {
   --highlight: #7a5cff;
   --accent: #ff7a5c;
   --border: #353046;
-  --header-bg: rgba(22, 20, 31, 0.86);
-  --mat-1: #a898f0;
-  --mat-2: #f2cb3d;
-  --mat-3: #8fd9bd;
-  --mat-4: #f5a18c;
-  --mat-5: #9ccbf5;
+  --header-bg: rgba(22, 20, 31, 0.96);
+  --mat-1: #2f2a4d;
+  --mat-2: #40381f;
+  --mat-3: #1f3b33;
+  --tag-design: #b9acf5;
+  --tag-frontend: #9bdcc3;
+  --hairline: rgba(246, 241, 234, 0.14);
   --figure-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.7);
 }
 
@@ -72,88 +74,75 @@ html[data-theme="dark"] .track {
 
 .track .hero-title,
 .track .section-heading h2,
+.track .handoff-copy h2,
 .track .project-copy h3,
 .track .about-text,
 .track .contact-title,
 .track .more-work-info h3,
+.track .also-work h3,
 .track .case-hero h1,
 .track .case-section > h2,
 .track .case-two-col h2,
 .track .process-showcase-copy h3 {
-  font-family: var(--font-display), ui-monospace, monospace;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-}
-
-.track .hero-title {
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
+  font-weight: 600;
   letter-spacing: -0.035em;
 }
 
-/* Middle line: italic with a highlighter stroke behind it */
+.track .hero-title {
+  letter-spacing: -0.045em;
+}
+
+/* Middle line: a highlighter stroke behind it */
 .track .hero-title span:nth-child(2) {
   align-self: flex-start;
   padding-inline: 0.06em;
+  margin-left: -0.06em;
   background: linear-gradient(
-      transparent 58%,
-      var(--highlight) 58%,
-      var(--highlight) 92%,
-      transparent 92%
-    )
-    no-repeat 0 0 / 0% 100%;
-  animation: marker-in 900ms 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes marker-in {
-  to {
-    background-size: 100% 100%;
-  }
-}
-
-.track .brand {
-  font-family: var(--font-display), ui-monospace, monospace;
-  font-weight: 500;
+    transparent 58%,
+    var(--highlight) 58%,
+    var(--highlight) 90%,
+    transparent 90%
+  );
 }
 
 .track .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   color: var(--primary);
 }
 
-.track .eyebrow::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--interactive);
-  box-shadow: 14px 0 0 var(--mat-1), 28px 0 0 var(--mat-3);
-  margin-right: 30px;
-}
-
-/* Ink buttons with an offset vermilion shadow */
 .track .button {
   border: 1.5px solid var(--foreground);
+  border-radius: 10px;
+}
+
+.track .button:hover {
+  transform: none;
+}
+
+.track .button:active,
+.track .contact-cv:active {
+  transform: scale(0.98);
 }
 
 .track .button--primary {
   background: var(--foreground);
   color: var(--background);
-  box-shadow: 4px 4px 0 var(--interactive);
 }
 
 .track .button--primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--interactive);
+  border-color: var(--primary);
+  background: var(--primary);
 }
 
 .track .button--ghost {
+  border-color: var(--border);
   background: var(--surface);
 }
 
 .track .button--ghost:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--mat-1);
+  border-color: var(--foreground);
 }
 
 /* =========================================================
@@ -163,76 +152,28 @@ html[data-theme="dark"] .track {
 .role-process {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  max-width: 980px;
-  margin: 44px 0 0;
+  gap: 12px 32px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .role-process li {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px 8px 8px;
-  border-radius: 999px;
-  background: var(--chip);
-  color: #1d1a2e;
-  animation: role-process-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.role-process li:hover {
-  transform: translateY(-3px) rotate(-2deg);
-}
-
-.role-process li:nth-child(5n + 1) {
-  --chip: var(--mat-1);
-}
-
-.role-process li:nth-child(5n + 2) {
-  --chip: var(--mat-2);
-}
-
-.role-process li:nth-child(5n + 3) {
-  --chip: var(--mat-3);
-}
-
-.role-process li:nth-child(5n + 4) {
-  --chip: var(--mat-4);
-}
-
-.role-process li:nth-child(5n + 5) {
-  --chip: var(--mat-5);
+  align-items: baseline;
+  gap: 8px;
 }
 
 .role-process-number {
-  width: 28px;
-  height: 28px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #1d1a2e;
-  color: #ffffff;
-  font-family: var(--font-display), ui-monospace, monospace;
+  color: var(--primary);
   font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .role-process-label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-}
-
-@keyframes role-process-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* =========================================================
@@ -251,34 +192,24 @@ html[data-theme="dark"] .track {
   font-weight: 500;
 }
 
-/* Highlights as outlined pills in ink */
 .track .project-highlights li {
-  border: 1.5px solid var(--foreground);
-  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--body-copy);
   font-size: 12px;
   font-weight: 600;
 }
 
-.track .featured-project:hover .project-highlights li:nth-child(1) {
-  background: var(--mat-1);
-}
-
-.track .featured-project:hover .project-highlights li:nth-child(2) {
-  background: var(--mat-2);
-}
-
-.track .featured-project:hover .project-highlights li:nth-child(3) {
-  background: var(--mat-3);
-}
-
-.track .featured-project:hover .project-highlights li:nth-child(-n + 3) {
-  color: #1d1a2e;
+.track .featured-project:hover .project-highlights li,
+.track .featured-project:focus-within .project-highlights li {
+  transform: none;
+  border-color: var(--border);
 }
 
 /* Each case study sits on its own colored mat */
 .track .project-visual {
   padding: clamp(20px, 3.4vw, 48px);
-  border-radius: 24px;
+  border-radius: 16px;
 }
 
 .track .featured-project--1 .project-visual {
@@ -297,117 +228,6 @@ html[data-theme="dark"] .track {
   min-height: 0;
   height: auto;
   transform: none;
-}
-
-/* ---------------------------------------------------------
-   ANNOTATION PINS (like comments in Figma)
---------------------------------------------------------- */
-
-.project-pins {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.project-pin {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 6px;
-  border-radius: 999px 999px 999px 4px;
-  background: #ffffff;
-  color: #1d1a2e;
-  box-shadow: 0 10px 24px -10px rgba(29, 26, 46, 0.5);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(8px) scale(0.9);
-  transition:
-    opacity 240ms ease-out,
-    transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.project-pin b {
-  width: 22px;
-  height: 22px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #ff5a36;
-  color: #1d1a2e;
-  font-size: 11px;
-}
-
-.project-pin--2 b {
-  background: #c9bcff;
-}
-
-.project-pin--3 b {
-  background: #a6e8cf;
-}
-
-.project-pin--1 {
-  top: 12%;
-  left: 7%;
-}
-
-.project-pin--2 {
-  top: 46%;
-  right: 7%;
-  transition-delay: 70ms;
-}
-
-.project-pin--3 {
-  bottom: 12%;
-  left: 26%;
-  transition-delay: 140ms;
-}
-
-.project-visual:hover .project-pin,
-.project-visual:focus-visible .project-pin {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------------------------------------------------------
-   "VIEW CASE" POINTER LABEL
---------------------------------------------------------- */
-
-.project-cursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  margin: -22px 0 0 -52px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  background: #1d1a2e;
-  color: #ffffff;
-  box-shadow: 3px 3px 0 #ff5a36;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 160ms ease-out;
-}
-
-.project-cursor.is-visible {
-  opacity: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .track .project-visual {
-    cursor: none;
-  }
-}
-
-@media (hover: none) {
-  .project-cursor {
-    display: none;
-  }
 }
 
 /* ---------------------------------------------------------
@@ -444,7 +264,7 @@ html[data-theme="dark"] .track {
 .case-index {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  border-block: 1.5px solid var(--foreground);
+  border-block: 1px solid var(--border);
 }
 
 .case-index a {
@@ -461,30 +281,13 @@ html[data-theme="dark"] .track {
   border-left: 1px solid var(--border);
 }
 
-.case-index a:nth-child(1):hover {
-  background: var(--mat-1);
+.case-index a:hover {
+  background: var(--surface);
 }
 
-.case-index a:nth-child(2):hover {
-  background: var(--mat-2);
-}
-
-.case-index a:nth-child(3):hover {
-  background: var(--mat-3);
-}
-
-.case-index a:nth-child(4):hover {
-  background: var(--mat-4);
-}
-
-.case-index a:nth-child(5):hover {
-  background: var(--mat-5);
-}
-
-.case-index a:hover,
-.case-index a:hover .case-index-meta,
-.case-index a:hover .case-index-number {
+.case-index-number {
   color: #1d1a2e;
+  font-weight: 600;
 }
 
 .case-index-number {
@@ -495,9 +298,9 @@ html[data-theme="dark"] .track {
 }
 
 .case-index-title {
-  font-family: var(--font-display), ui-monospace, monospace;
-  font-size: 21px;
+  font-size: 17px;
   line-height: 1.15;
+  font-weight: 600;
 }
 
 .case-index-meta {
@@ -598,9 +401,7 @@ html[data-theme="dark"] .track {
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
-  transition:
-    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 260ms ease-out;
+  transition: border-color 160ms ease-out;
 }
 
 .project-process-thumb img {
@@ -611,16 +412,8 @@ html[data-theme="dark"] .track {
   object-position: top left;
 }
 
-.project-process li:nth-child(odd) a:hover .project-process-thumb {
-  transform: translateY(-4px) rotate(-1.5deg);
-}
-
-.project-process li:nth-child(even) a:hover .project-process-thumb {
-  transform: translateY(-4px) rotate(1.5deg);
-}
-
 .project-process a:hover .project-process-thumb {
-  box-shadow: 4px 4px 0 var(--interactive);
+  border-color: var(--foreground);
 }
 
 .project-process-step {
@@ -633,8 +426,7 @@ html[data-theme="dark"] .track {
 
 .project-process-step b {
   color: var(--primary);
-  font-family: var(--font-display), ui-monospace, monospace;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------
@@ -684,14 +476,14 @@ html[data-theme="dark"] .track {
 
 .track .contact-cv {
   border-color: #ffd84d;
+  border-radius: 10px;
   background: #ffd84d;
   color: #1d1a2e;
-  box-shadow: 4px 4px 0 #ff5a36;
 }
 
 .track .contact-cv:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #ff5a36;
+  border-color: #ffffff;
+  background: #ffffff;
 }
 
 @media (max-width: 767px) {
@@ -738,39 +530,41 @@ html[data-theme="dark"] .track {
 }
 
 /* =========================================================
-   06. HERO WITH DESIGN / CODE SPLIT
+   06. HERO
 ========================================================= */
 
 .hero-section--studio {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: 40px;
   align-items: center;
   min-height: 0;
-  padding-block: 72px 110px;
+  padding-block: 32px 88px;
 }
 
 .hero-section--studio .hero-title {
-  margin-top: 36px;
-  font-size: clamp(52px, 5.4vw, 82px);
+  margin-top: 28px;
+  font-size: clamp(50px, 5.1vw, 74px);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .hero-section--studio .hero-description {
-  margin-top: 32px;
+  margin-top: 28px;
   font-size: 18px;
 }
 
 .hero-section--studio .hero-actions {
   flex-wrap: wrap;
-  margin-top: 36px;
+  margin-top: 32px;
 }
 
 .hero-foot {
   grid-column: 1 / -1;
-}
-
-.hero-foot .role-process {
-  margin: 0 0 40px;
+  display: grid;
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
 }
 
 .hero-foot .hero-meta {
@@ -779,13 +573,38 @@ html[data-theme="dark"] .track {
   margin-top: 0;
 }
 
+/* =========================================================
+   DESIGN / CODE PANEL
+========================================================= */
+
+.handoff {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.handoff-copy h2 {
+  margin: 20px 0 0;
+  font-size: clamp(40px, 4.2vw, 60px);
+  line-height: 1.02;
+}
+
+.handoff-copy > p:last-child {
+  max-width: 420px;
+  margin-top: 24px;
+  color: var(--body-copy);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
 .split {
   margin: 0;
   overflow: hidden;
-  border: 1.5px solid #1d1a2e;
-  border-radius: 20px;
+  border: 1px solid #2f2a4d;
+  border-radius: 16px;
   background: #17142a;
-  box-shadow: 8px 8px 0 var(--mat-1);
+  box-shadow: var(--figure-shadow);
 }
 
 .split-bar {
@@ -802,18 +621,10 @@ html[data-theme="dark"] .track {
 }
 
 .window-dots i {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #ff5a36;
-}
-
-.window-dots i:nth-child(2) {
-  background: #ffd84d;
-}
-
-.window-dots i:nth-child(3) {
-  background: #a6e8cf;
+  background: #544d78;
 }
 
 .split-file {
@@ -822,11 +633,14 @@ html[data-theme="dark"] .track {
 }
 
 .split-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 32px;
   margin-left: auto;
   padding: 0 14px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: #a6e8cf;
   color: #1d1a2e;
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -884,9 +698,9 @@ html[data-theme="dark"] .track {
 
 .hero-card h2 {
   margin: 18px 0 0;
-  font-family: var(--font-display), ui-monospace, monospace;
-  font-size: 26px;
-  font-weight: 400;
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
+  font-size: 25px;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -901,14 +715,14 @@ html[data-theme="dark"] .track {
 
 .hero-card li {
   padding: 5px 11px;
-  border-radius: 999px;
-  background: #c9bcff;
+  border-radius: 6px;
+  background: #d9d0fb;
   font-size: 12px;
   font-weight: 600;
 }
 
 .hero-card li + li {
-  background: #a6e8cf;
+  background: #c2ead9;
 }
 
 .split-spec {
@@ -994,7 +808,7 @@ html[data-theme="dark"] .track {
   height: 40px;
   display: grid;
   place-items: center;
-  border: 1.5px solid #1d1a2e;
+  border: 0;
   border-radius: 50%;
   background: #ffd84d;
   color: #1d1a2e;
@@ -1025,8 +839,8 @@ html[data-theme="dark"] .track {
   justify-self: end;
   gap: 4px;
   padding: 4px;
-  border: 1.5px solid var(--foreground);
-  border-radius: 999px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: var(--surface);
 }
 
@@ -1034,7 +848,7 @@ html[data-theme="dark"] .track {
   min-height: 40px;
   padding: 0 18px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: transparent;
   color: var(--foreground);
   font: inherit;
@@ -1067,19 +881,20 @@ html[data-theme="dark"] .track {
 
 .discipline {
   padding: 4px 11px;
-  border-radius: 999px;
+  border-radius: 6px;
   color: #1d1a2e;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
+  text-transform: none;
 }
 
 .discipline--design {
-  background: var(--mat-1);
+  background: var(--tag-design);
 }
 
 .discipline--frontend {
-  background: var(--mat-3);
+  background: var(--tag-frontend);
 }
 
 .track .more-work-info .more-work-discipline {
@@ -1100,17 +915,15 @@ html[data-theme="dark"] .track {
   align-items: center;
   margin-top: 40px;
   padding: 32px;
-  border: 1.5px solid var(--foreground);
-  border-radius: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
 }
 
 .also-work h3 {
   margin: 0;
-  font-family: var(--font-display), ui-monospace, monospace;
   font-size: 28px;
-  font-weight: 400;
   line-height: 1.15;
-  letter-spacing: -0.02em;
 }
 
 .also-work p {
@@ -1151,18 +964,21 @@ html[data-theme="dark"] .track {
   width: 100%;
   overflow: hidden;
   border-radius: 10px;
-  box-shadow: var(--figure-shadow);
-  transform: rotate(-1deg);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 0 1px var(--hairline), var(--figure-shadow);
 }
 
-.featured-project--2 .project-frame {
-  transform: rotate(1deg);
+.project-visual:focus-visible {
+  outline: 2px solid var(--interactive);
+  outline-offset: 4px;
 }
 
-.project-visual:hover .project-frame,
-.project-visual:focus-visible .project-frame {
-  transform: scale(1.015);
+/* The picture answers a pointer, it never moves by itself */
+.project-frame .project-cover-image {
+  transition: opacity 160ms ease-out;
+}
+
+.project-visual:hover .project-cover-image {
+  opacity: 0.94;
 }
 
 .project-browser-bar {
@@ -1170,7 +986,8 @@ html[data-theme="dark"] .track {
   align-items: center;
   gap: 16px;
   padding: 10px 14px;
-  background: #17142a;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .project-browser-address {
@@ -1178,9 +995,9 @@ html[data-theme="dark"] .track {
   min-width: 0;
   overflow: hidden;
   padding: 5px 12px;
-  border-radius: 999px;
-  background: #2a2547;
-  color: #d8d2ee;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--muted);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   text-overflow: ellipsis;
@@ -1199,8 +1016,8 @@ html[data-theme="dark"] .track {
   align-items: center;
   gap: 4px 12px;
   padding: 10px 16px;
-  border: 1.5px solid var(--foreground);
-  border-radius: 999px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--surface);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 13px;
@@ -1258,8 +1075,9 @@ html[data-theme="dark"] .track {
 ========================================================= */
 
 @media (max-width: 1199px) {
-  .hero-section--studio {
-    grid-template-columns: 1fr;
+  .hero-section--studio,
+  .handoff {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .also-work {
@@ -1271,12 +1089,12 @@ html[data-theme="dark"] .track {
 @media (max-width: 767px) {
   .hero-section--studio {
     gap: 40px;
-    padding-block: 40px 64px;
+    padding-block: 28px 56px;
   }
 
   .hero-section--studio .hero-title {
     margin-top: 24px;
-    font-size: clamp(42px, 12vw, 56px);
+    font-size: clamp(38px, 11.4vw, 56px);
   }
 
   .hero-section--studio .hero-description {
@@ -1311,10 +1129,6 @@ html[data-theme="dark"] .track {
     padding: 24px;
   }
 
-  /* Pins would cover small screenshots */
-  .project-pins {
-    display: none;
-  }
 }
 
 /* =========================================================
@@ -1323,21 +1137,12 @@ html[data-theme="dark"] .track {
 
 @media (prefers-reduced-motion: reduce) {
   .track,
-  .role-process li,
-  .project-pin,
-  .project-cursor,
-  .project-process-thumb,
-  .project-frame,
   .contact-cv,
   .split-run,
+  .project-process-thumb,
+  .project-frame .project-cover-image,
   .split-stage.is-gliding .split-code,
   .split-stage.is-gliding .split-handle {
-    animation: none;
     transition: none;
-  }
-
-  .track .hero-title span:nth-child(2) {
-    animation: none;
-    background-size: 100% 100%;
   }
 }

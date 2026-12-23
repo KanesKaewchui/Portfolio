@@ -1,7 +1,5 @@
 "use client";
 
-import Reveal from "@/components/ui/Reveal";
-
 import { experiences } from "@/data/home";
 import { messages } from "@/i18n";
 
@@ -32,11 +30,10 @@ export default function ExperienceSection() {
       ===================================================== */}
 
       <div className="experience-list">
-        {experiences.map((experience, index) => (
+        {experiences.map((experience) => (
           <ExperienceItem
             key={`${experience.company}-${experience.period}`}
             experience={experience}
-            index={index}
           />
         ))}
       </div>
@@ -52,18 +49,17 @@ type Experience = (typeof experiences)[number];
 
 type ExperienceItemProps = {
   experience: Experience;
-  index: number;
 };
 
 /* =========================================================
    EXPERIENCE ITEM
 ========================================================= */
 
-function ExperienceItem({ experience, index }: ExperienceItemProps) {
+function ExperienceItem({ experience }: ExperienceItemProps) {
   const { period, company, role, type } = experience;
 
   return (
-    <Reveal delay={(index % 4) * 40}>
+    <div>
       <article className="experience-row">
         <span className="experience-period">{period}</span>
 
@@ -73,6 +69,6 @@ function ExperienceItem({ experience, index }: ExperienceItemProps) {
 
         <span className="experience-type">{type.en}</span>
       </article>
-    </Reveal>
+    </div>
   );
 }

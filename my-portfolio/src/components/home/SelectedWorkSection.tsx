@@ -1,14 +1,11 @@
 "use client";
 
-import { useState, type PointerEvent } from "react";
-
 import Image from "next/image";
 import Link from "next/link";
 import { flushSync } from "react-dom";
 
 import ProjectMockup from "@/components/home/ProjectMockup";
 import PixelIcon from "@/components/pixel/PixelIcon";
-import Reveal from "@/components/ui/Reveal";
 
 import {
   disciplineLabels,
@@ -162,8 +159,6 @@ function FeaturedProject({
   view,
   exploreLabel,
 }: FeaturedProjectProps) {
-  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
-
   const { slug, title, subtitle, summary, year, tone, disciplines } = project;
 
   /* A focused view shows only the evidence that matters to it */
@@ -206,236 +201,199 @@ function FeaturedProject({
       ? websiteLink.href.replace(/^https?:\/\//, "").replace(/\/$/, "")
       : undefined;
 
-  /* A "View case" label follows the pointer */
-  const followPointer = (event: PointerEvent<HTMLAnchorElement>) => {
-    if (event.pointerType !== "mouse") return;
-
-    const box = event.currentTarget.getBoundingClientRect();
-
-    setCursor({ x: event.clientX - box.left, y: event.clientY - box.top });
-  };
-
   return (
-    <Reveal delay={index * 60}>
-      <article
-        id={`case-${slug}`}
-        className={`featured-project featured-project--${layout}`}>
-        {/* =================================================
-            PROJECT CONTENT
-        ================================================= */}
+    <article
+      id={`case-${slug}`}
+      className={`featured-project featured-project--${layout}`}>
+      {/* =================================================
+          PROJECT CONTENT
+      ================================================= */}
 
-        <div className="project-copy">
-          {/* ---------------------------------------------
-              META
-          --------------------------------------------- */}
+      <div className="project-copy">
+        {/* ---------------------------------------------
+            META
+        --------------------------------------------- */}
 
-          <p className="project-meta">
-            {projectNumber}
+        <p className="project-meta">
+          {projectNumber}
 
-            {disciplines.map((id) => (
-              <span key={id} className={`discipline discipline--${id}`}>
-                {disciplineLabels[id]}
-              </span>
+          {disciplines.map((id) => (
+            <span key={id} className={`discipline discipline--${id}`}>
+              {disciplineLabels[id]}
+            </span>
+          ))}
+        </p>
+
+        {/* ---------------------------------------------
+            TITLE
+        --------------------------------------------- */}
+
+        <h3>{title}</h3>
+
+        <h4>{subtitle}</h4>
+
+        {/* ---------------------------------------------
+            SUMMARY
+        --------------------------------------------- */}
+
+        <p>{summary}</p>
+
+        {project.highlights?.length ? (
+          <ul className="project-highlights" aria-label="Project highlights">
+            {project.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
             ))}
-          </p>
+          </ul>
+        ) : null}
 
-          {/* ---------------------------------------------
-              TITLE
-          --------------------------------------------- */}
+        <dl className="project-facts">
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
 
-          <h3>{title}</h3>
-
-          <h4>{subtitle}</h4>
-
-          {/* ---------------------------------------------
-              SUMMARY
-          --------------------------------------------- */}
-
-          <p>{summary}</p>
-
-          {project.highlights?.length ? (
-            <ul className="project-highlights" aria-label="Project highlights">
-              {project.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
-          ) : null}
-
-          <dl className="project-facts">
+          {project.platform && (
             <div>
-              <dt>Role</dt>
-              <dd>{project.role}</dd>
+              <dt>Platform</dt>
+              <dd>{project.platform}</dd>
             </div>
-
-            {project.platform && (
-              <div>
-                <dt>Platform</dt>
-                <dd>{project.platform}</dd>
-              </div>
-            )}
-
-            {year && (
-              <div>
-                <dt>Year</dt>
-                <dd>{year}</dd>
-              </div>
-            )}
-          </dl>
-
-          {project.outcome && (
-            <p className="project-outcome">
-              <span>Outcome</span>
-              {project.outcome}
-            </p>
           )}
 
-          {showsCode && project.snippet && (
-            <details className="project-snippet">
-              <summary>
-                <span>View code</span>
-                <span className="project-snippet-file">
-                  {project.snippet.file}
-                </span>
-              </summary>
-
-              <pre>
-                <code>{project.snippet.code}</code>
-              </pre>
-            </details>
+          {year && (
+            <div>
+              <dt>Year</dt>
+              <dd>{year}</dd>
+            </div>
           )}
+        </dl>
 
-          {/* ---------------------------------------------
-              PROJECT LINK
-          --------------------------------------------- */}
+        {project.outcome && (
+          <p className="project-outcome">
+            <span>Outcome</span>
+            {project.outcome}
+          </p>
+        )}
 
-          <div className="project-links">
-            <Link
-              href={projectHref}
-              className="project-link"
-              target={hasCaseStudy ? undefined : "_blank"}
-              rel={hasCaseStudy ? undefined : "noreferrer"}>
-              <span className="project-link-label">{primaryLabel}</span>
+        {showsCode && project.snippet && (
+          <details className="project-snippet">
+            <summary>
+              <span>View code</span>
+              <span className="project-snippet-file">
+                {project.snippet.file}
+              </span>
+            </summary>
+
+            <pre>
+              <code>{project.snippet.code}</code>
+            </pre>
+          </details>
+        )}
+
+        {/* ---------------------------------------------
+            PROJECT LINK
+        --------------------------------------------- */}
+
+        <div className="project-links">
+          <Link
+            href={projectHref}
+            className="project-link"
+            target={hasCaseStudy ? undefined : "_blank"}
+            rel={hasCaseStudy ? undefined : "noreferrer"}>
+            <span className="project-link-label">{primaryLabel}</span>
+
+            <span className="project-link-icon" aria-hidden="true">
+              <PixelIcon name="arrow-up-right" />
+            </span>
+          </Link>
+
+          {figmaLink && (
+            <a
+              href={figmaLink.href}
+              target="_blank"
+              rel="noreferrer"
+              className="project-link">
+              <span className="project-link-label">{figmaLink.label}</span>
 
               <span className="project-link-icon" aria-hidden="true">
                 <PixelIcon name="arrow-up-right" />
               </span>
-            </Link>
+            </a>
+          )}
 
-            {figmaLink && (
-              <a
-                href={figmaLink.href}
-                target="_blank"
-                rel="noreferrer"
-                className="project-link">
-                <span className="project-link-label">{figmaLink.label}</span>
+          {hasCaseStudy && websiteLink && (
+            <a
+              href={websiteLink.href}
+              target="_blank"
+              rel="noreferrer"
+              className="project-link">
+              <span className="project-link-label">{websiteLink.label}</span>
 
-                <span className="project-link-icon" aria-hidden="true">
-                  <PixelIcon name="arrow-up-right" />
-                </span>
-              </a>
-            )}
-
-            {hasCaseStudy && websiteLink && (
-              <a
-                href={websiteLink.href}
-                target="_blank"
-                rel="noreferrer"
-                className="project-link">
-                <span className="project-link-label">{websiteLink.label}</span>
-
-                <span className="project-link-icon" aria-hidden="true">
-                  <PixelIcon name="arrow-up-right" />
-                </span>
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* =================================================
-            PROJECT VISUAL
-        ================================================= */}
-
-        <Link
-          href={projectHref}
-          className={`project-visual project-visual--${tone}`}
-          target={hasCaseStudy ? undefined : "_blank"}
-          rel={hasCaseStudy ? undefined : "noreferrer"}
-          aria-label={`${primaryLabel} ${title}`}
-          onPointerMove={followPointer}
-          onPointerLeave={() => setCursor(null)}>
-          <span className="project-frame">
-            {browserAddress && (
-              <span className="project-browser-bar" aria-hidden="true">
-                <span className="window-dots">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-
-                <span className="project-browser-address">
-                  {browserAddress}
-                </span>
+              <span className="project-link-icon" aria-hidden="true">
+                <PixelIcon name="arrow-up-right" />
               </span>
-            )}
+            </a>
+          )}
+        </div>
+      </div>
 
-            <ProjectVisual project={project} />
-          </span>
+      {/* =================================================
+          PROJECT VISUAL
+      ================================================= */}
 
-          {showsDesign && project.highlights?.length ? (
-            <span className="project-pins" aria-hidden="true">
-              {project.highlights.slice(0, 3).map((highlight, pinIndex) => (
-                <span
-                  key={highlight}
-                  className={`project-pin project-pin--${pinIndex + 1}`}>
-                  <b>{pinIndex + 1}</b>
-                  {highlight}
-                </span>
-              ))}
+      <Link
+        href={projectHref}
+        className={`project-visual project-visual--${tone}`}
+        target={hasCaseStudy ? undefined : "_blank"}
+        rel={hasCaseStudy ? undefined : "noreferrer"}
+        aria-label={`${primaryLabel} ${title}`}>
+        <span className="project-frame">
+          {browserAddress && (
+            <span className="project-browser-bar" aria-hidden="true">
+              <span className="window-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+
+              <span className="project-browser-address">
+                {browserAddress}
+              </span>
             </span>
-          ) : null}
+          )}
 
-          <span
-            className={`project-cursor${cursor ? " is-visible" : ""}`}
-            style={
-              cursor
-                ? { transform: `translate(${cursor.x}px, ${cursor.y}px)` }
-                : undefined
-            }
-            aria-hidden="true">
-            {hasCaseStudy ? "View case" : "Visit site"} <PixelIcon name="arrow-up-right" />
-          </span>
-        </Link>
+          <ProjectVisual project={project} />
+        </span>
+      </Link>
 
-        {showsDesign && hasCaseStudy && processSteps.length > 0 && (
-          <div className="project-process">
-            <p className="project-process-label">Behind the screens</p>
+      {showsDesign && hasCaseStudy && processSteps.length > 0 && (
+        <div className="project-process">
+          <p className="project-process-label">Behind the screens</p>
 
-            <ol>
-              {processSteps.map((step, stepIndex) => (
-                <li key={step.title}>
-                  <Link href={`/work/${slug}#process`}>
-                    <span className="project-process-thumb">
-                      <Image
-                        src={step.image}
-                        alt=""
-                        width={480}
-                        height={300}
-                        sizes="(max-width: 767px) 45vw, 22vw"
-                      />
-                    </span>
+          <ol>
+            {processSteps.map((step, stepIndex) => (
+              <li key={step.title}>
+                <Link href={`/work/${slug}#process`}>
+                  <span className="project-process-thumb">
+                    <Image
+                      src={step.image}
+                      alt=""
+                      width={480}
+                      height={300}
+                      sizes="(max-width: 767px) 45vw, 22vw"
+                    />
+                  </span>
 
-                    <span className="project-process-step">
-                      <b>{String(stepIndex + 1).padStart(2, "0")}</b>
-                      {step.title}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </article>
-    </Reveal>
+                  <span className="project-process-step">
+                    <b>{String(stepIndex + 1).padStart(2, "0")}</b>
+                    {step.title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </article>
   );
 }
 

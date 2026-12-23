@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { Jersey_10, Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Jersey_10 } from "next/font/google";
 
 import { PortfolioProvider } from "@/providers/PortfolioProvider";
 
@@ -19,13 +19,19 @@ export const metadata: Metadata = {
 
 /* =========================================================
    FONTS
-   Pixel for headlines, sans for text, mono for code
+   Grotesque for headlines, pixel for the wordmark, sans for text, mono for code
 ========================================================= */
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const jersey = Jersey_10({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-display",
+  variable: "--font-pixel",
   display: "swap",
 });
 
@@ -57,7 +63,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${jersey.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${bricolage.variable} ${jersey.variable} ${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning>
       <body>
         <PortfolioProvider>{children}</PortfolioProvider>

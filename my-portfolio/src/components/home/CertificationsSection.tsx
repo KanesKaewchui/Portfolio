@@ -1,7 +1,6 @@
 "use client";
 
 import PixelIcon from "@/components/pixel/PixelIcon";
-import Reveal from "@/components/ui/Reveal";
 
 import { certifications } from "@/data/home";
 import { messages } from "@/i18n";
@@ -33,10 +32,10 @@ export default function CertificationsSection() {
       ===================================================== */}
 
       <div className="certification-list">
-        {certifications.map((certification, index) => (
-          <Reveal
+        {certifications.map((certification) => (
+          <div
             key={`${certification.provider}-${certification.program}`}
-            delay={index * 50}>
+          >
             <article className="certification-row">
               <span className="certification-year">{certification.year}</span>
 
@@ -61,7 +60,7 @@ export default function CertificationsSection() {
                 </span>
               </a>
             </article>
-          </Reveal>
+          </div>
         ))}
       </div>
     </section>

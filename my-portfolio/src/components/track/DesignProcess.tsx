@@ -11,7 +11,7 @@ export default function DesignProcess({ steps }: DesignProcessProps) {
   return (
     <ol className="role-process" aria-label="How I work">
       {steps.map((step, index) => (
-        <li key={step} style={{ animationDelay: `${index * 90}ms` }}>
+        <li key={step}>
           <span className="role-process-number">
             {String(index + 1).padStart(2, "0")}
           </span>

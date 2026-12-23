@@ -360,7 +360,7 @@ const all: Track = {
   },
 
   contact: {
-    title: ["Need someone who", "can design it", "and build it?"],
+    title: ["Need someone", "who can design it", "and build it?"],
     note: "I'm open to UX/UI, frontend, and combined roles.",
   },
 };

@@ -552,7 +552,7 @@ const promptDesignProject = {
 const portfolioProject = {
   slug: "portfolio",
   tone: "neutral",
-  cover: "/images/work/portfolio/cover-pixel.webp",
+  cover: "/images/work/portfolio/cover-signature.webp",
   links: [
     {
       label: "View source",

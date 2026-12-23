@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from "react";
 
-import Reveal from "@/components/ui/Reveal";
 
 import { backgroundPath } from "@/data/home";
 
@@ -36,19 +35,19 @@ export default function AboutSection({ view }: AboutSectionProps) {
       ===================================================== */}
 
       <div className="about-layout">
-        <Reveal>
+        <div>
           <div className="about-copy">
             <h2 className="about-text">{about.text}</h2>
           </div>
-        </Reveal>
+        </div>
 
         {/* =================================================
             STRENGTHS
         ================================================= */}
 
         <div className="strength-list">
-          {about.strengths.map((item, index) => (
-            <Reveal key={item.number} delay={index * 60}>
+          {about.strengths.map((item) => (
+            <div key={item.number}>
               <div className="strength-row">
                 <span className="strength-number">{item.number}</span>
 
@@ -58,7 +57,7 @@ export default function AboutSection({ view }: AboutSectionProps) {
                   <p>{item.body}</p>
                 </div>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>
