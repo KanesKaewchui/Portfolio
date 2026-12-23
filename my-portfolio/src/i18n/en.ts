@@ -43,6 +43,18 @@ export const en = {
   },
 
   /* =======================================================
+     HANDOFF
+  ======================================================= */
+
+  handoff: {
+    eyebrow: "DESIGN TO CODE",
+
+    title: "Same card, both sides",
+
+    body: "Drag the handle to compare the design with the code that renders it. Press Run to clear the code away.",
+  },
+
+  /* =======================================================
      03 — ABOUT
   ======================================================= */
 

@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+import PixelIcon from "@/components/pixel/PixelIcon";
+import SkylineScene from "@/components/pixel/SkylineScene";
+
 import { siteConfig } from "@/config/site";
 import { disciplineLabels, tracks, type TrackId, type ViewId } from "@/data/tracks";
 import { messages } from "@/i18n";
@@ -48,8 +51,6 @@ export default function ContactSection({ view }: ContactSectionProps) {
 
   return (
     <section id="contact" className="contact-section">
-      <div className="contact-glow" aria-hidden="true" />
-
       <div className="contact-inner site-shell">
         {/* =================================================
             TOP LINE
@@ -96,7 +97,7 @@ export default function ContactSection({ view }: ContactSectionProps) {
                   {view === "all"
                     ? `${disciplineLabels[resume]} CV`
                     : "Download CV"}
-                  <span aria-hidden="true">↓</span>
+                  <PixelIcon name="download" />
                 </a>
               ))}
             </div>
@@ -110,7 +111,7 @@ export default function ContactSection({ view }: ContactSectionProps) {
                 <span className="email-link-text">{siteConfig.email}</span>
 
                 <span className="email-link-icon" aria-hidden="true">
-                  ↗
+                  <PixelIcon name="arrow-up-right" />
                 </span>
               </a>
               <button
@@ -142,13 +143,17 @@ export default function ContactSection({ view }: ContactSectionProps) {
                   rel="noreferrer">
                   {link.label}
 
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">
+                    <PixelIcon name="arrow-up-right" />
+                  </span>
                 </a>
               ))}
             </div>
           </aside>
         </div>
       </div>
+
+      <SkylineScene />
     </section>
   );
 }

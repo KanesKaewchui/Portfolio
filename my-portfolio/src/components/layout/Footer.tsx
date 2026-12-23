@@ -1,5 +1,7 @@
 "use client";
 
+import PixelIcon from "@/components/pixel/PixelIcon";
+
 import { siteConfig } from "@/config/site";
 import { messages } from "@/i18n";
 
@@ -34,7 +36,7 @@ export default function Footer() {
           onClick={handleBackToTop}
           aria-label={t.backToTop}>
           <span className="footer-back-top-icon" aria-hidden="true">
-            ↑
+            <PixelIcon name="arrow-up" />
           </span>
         </button>
 

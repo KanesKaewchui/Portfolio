@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 
+import PixelIcon from "@/components/pixel/PixelIcon";
 import HeroCard from "@/components/track/HeroCard";
 
 /* =========================================================
@@ -82,7 +83,7 @@ export default function DesignCodeSplit({ code, start }: DesignCodeSplitProps) {
 
         <button type="button" className="split-run" onClick={run}>
           {hasRun ? "Show code" : "Run"}
-          <span aria-hidden="true">{hasRun ? " </>" : " ▶"}</span>
+          {!hasRun && <PixelIcon name="play" size={9} />}
         </button>
       </figcaption>
 
@@ -130,7 +131,7 @@ export default function DesignCodeSplit({ code, start }: DesignCodeSplitProps) {
         />
 
         <span className="split-handle" aria-hidden="true">
-          ↔
+          <PixelIcon name="drag" />
         </span>
       </div>
     </figure>

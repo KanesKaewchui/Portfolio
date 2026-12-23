@@ -1,5 +1,6 @@
 "use client";
 
+import PixelIcon from "@/components/pixel/PixelIcon";
 import Reveal from "@/components/ui/Reveal";
 
 import { certifications } from "@/data/home";
@@ -56,7 +57,7 @@ export default function CertificationsSection() {
                 </span>
 
                 <span className="certification-link-icon" aria-hidden="true">
-                  ↗
+                  <PixelIcon name="arrow-up-right" />
                 </span>
               </a>
             </article>

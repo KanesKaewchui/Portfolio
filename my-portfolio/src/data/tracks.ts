@@ -60,9 +60,10 @@ export type Track = {
     actions: readonly TrackAction[];
     /* The steps shown under the headline */
     process?: readonly string[];
-    /* Where the design/code divider starts: 100 is all design, 0 is all code */
-    split: number;
   };
+
+  /* Where the design/code divider starts: 100 is all design, 0 is all code */
+  split: number;
 
   projects: readonly TrackProject[];
 
@@ -138,8 +139,9 @@ const design: Track = {
       { label: "Download CV", href: siteConfig.resumes.design },
     ],
     process: ["Research", "Information architecture", "User flow", "Interface", "Handoff"],
-    split: 70,
   },
+
+  split: 70,
 
   projects: [
     {
@@ -230,8 +232,9 @@ const frontend: Track = {
       { label: "GitHub", href: siteConfig.social.github },
       { label: "Download CV", href: siteConfig.resumes.frontend },
     ],
-    split: 30,
   },
+
+  split: 30,
 
   projects: [
     {
@@ -315,8 +318,9 @@ const all: Track = {
       { label: "Design CV", href: siteConfig.resumes.design },
       { label: "Frontend CV", href: siteConfig.resumes.frontend },
     ],
-    split: 50,
   },
+
+  split: 50,
 
   /* Work that covers both disciplines comes first */
   projects: [

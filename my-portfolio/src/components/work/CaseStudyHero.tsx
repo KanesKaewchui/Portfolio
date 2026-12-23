@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import PixelIcon from "@/components/pixel/PixelIcon";
+
 import { messages } from "@/i18n";
 import { usePortfolio } from "@/providers/PortfolioProvider";
 
@@ -48,7 +50,9 @@ export default function CaseStudyHero({ project }: CaseStudyHeroProps) {
       ===================================================== */}
 
       <Link href={track ? `/${track}#work` : "/#work"} className="case-back-link">
-        <span aria-hidden="true">←</span>
+        <span aria-hidden="true">
+          <PixelIcon name="arrow-left" />
+        </span>
 
         <span>{t.backToWork}</span>
       </Link>

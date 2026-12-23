@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Jersey_10, Geist, Geist_Mono } from "next/font/google";
 
 import { PortfolioProvider } from "@/providers/PortfolioProvider";
 
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
 
 /* =========================================================
    FONTS
-   Serif for headlines, sans for text, mono for code
+   Pixel for headlines, sans for text, mono for code
 ========================================================= */
 
-const fraunces = Fraunces({
+const jersey = Jersey_10({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  weight: "400",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${jersey.variable} ${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning>
       <body>
         <PortfolioProvider>{children}</PortfolioProvider>

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { flushSync } from "react-dom";
 
 import ProjectMockup from "@/components/home/ProjectMockup";
+import PixelIcon from "@/components/pixel/PixelIcon";
 import Reveal from "@/components/ui/Reveal";
 
 import {
@@ -316,7 +317,7 @@ function FeaturedProject({
               <span className="project-link-label">{primaryLabel}</span>
 
               <span className="project-link-icon" aria-hidden="true">
-                ↗
+                <PixelIcon name="arrow-up-right" />
               </span>
             </Link>
 
@@ -329,7 +330,7 @@ function FeaturedProject({
                 <span className="project-link-label">{figmaLink.label}</span>
 
                 <span className="project-link-icon" aria-hidden="true">
-                  ↗
+                  <PixelIcon name="arrow-up-right" />
                 </span>
               </a>
             )}
@@ -343,7 +344,7 @@ function FeaturedProject({
                 <span className="project-link-label">{websiteLink.label}</span>
 
                 <span className="project-link-icon" aria-hidden="true">
-                  ↗
+                  <PixelIcon name="arrow-up-right" />
                 </span>
               </a>
             )}
@@ -401,7 +402,7 @@ function FeaturedProject({
                 : undefined
             }
             aria-hidden="true">
-            {hasCaseStudy ? "View case" : "Visit site"} ↗
+            {hasCaseStudy ? "View case" : "Visit site"} <PixelIcon name="arrow-up-right" />
           </span>
         </Link>
 

@@ -1,5 +1,7 @@
 "use client";
 
+import PixelIcon from "@/components/pixel/PixelIcon";
+
 import { usePortfolio } from "@/providers/PortfolioProvider";
 
 /* =========================================================
@@ -36,7 +38,7 @@ export default function ThemeToggle() {
       onClick={handleToggleTheme}
       aria-label={`Switch to ${nextTheme} theme`}
       title={`Switch to ${nextTheme} theme`}>
-      <span aria-hidden="true">{isLightTheme ? "◐" : "◑"}</span>
+      <PixelIcon name={isLightTheme ? "moon" : "sun"} />
     </button>
   );
 }

@@ -1,7 +1,7 @@
 /* =========================================================
    PAGE STYLE
    One look for "/", /design, /frontend, and case studies:
-   serif headlines, cream paper, ink, vermilion, and pastel
+   pixel headlines (see pixel.css), cream paper, ink, vermilion, and pastel
    mats. Code panels are the dark counterpart.
    Scoped to .track, the wrapper in PortfolioPage.tsx.
 ========================================================= */
@@ -80,7 +80,7 @@ html[data-theme="dark"] .track {
 .track .case-section > h2,
 .track .case-two-col h2,
 .track .process-showcase-copy h3 {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-weight: 400;
   letter-spacing: -0.025em;
 }
@@ -93,7 +93,6 @@ html[data-theme="dark"] .track {
 .track .hero-title span:nth-child(2) {
   align-self: flex-start;
   padding-inline: 0.06em;
-  font-style: italic;
   background: linear-gradient(
       transparent 58%,
       var(--highlight) 58%,
@@ -111,8 +110,7 @@ html[data-theme="dark"] .track {
 }
 
 .track .brand {
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-weight: 500;
 }
 
@@ -216,9 +214,8 @@ html[data-theme="dark"] .track {
   border-radius: 50%;
   background: #1d1a2e;
   color: #ffffff;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-size: 13px;
-  font-style: italic;
 }
 
 .role-process-label {
@@ -493,13 +490,12 @@ html[data-theme="dark"] .track {
 .case-index-number {
   grid-row: span 2;
   color: var(--primary);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-size: 18px;
-  font-style: italic;
 }
 
 .case-index-title {
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-size: 21px;
   line-height: 1.15;
 }
@@ -637,8 +633,7 @@ html[data-theme="dark"] .track {
 
 .project-process-step b {
   color: var(--primary);
-  font-family: var(--font-serif), Georgia, serif;
-  font-style: italic;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-weight: 400;
 }
 
@@ -746,7 +741,7 @@ html[data-theme="dark"] .track {
    06. HERO WITH DESIGN / CODE SPLIT
 ========================================================= */
 
-.hero-section--split {
+.hero-section--studio {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 56px;
@@ -755,17 +750,17 @@ html[data-theme="dark"] .track {
   padding-block: 72px 110px;
 }
 
-.hero-section--split .hero-title {
+.hero-section--studio .hero-title {
   margin-top: 36px;
   font-size: clamp(52px, 5.4vw, 82px);
 }
 
-.hero-section--split .hero-description {
+.hero-section--studio .hero-description {
   margin-top: 32px;
   font-size: 18px;
 }
 
-.hero-section--split .hero-actions {
+.hero-section--studio .hero-actions {
   flex-wrap: wrap;
   margin-top: 36px;
 }
@@ -889,7 +884,7 @@ html[data-theme="dark"] .track {
 
 .hero-card h2 {
   margin: 18px 0 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-size: 26px;
   font-weight: 400;
   line-height: 1.15;
@@ -1111,7 +1106,7 @@ html[data-theme="dark"] .track {
 
 .also-work h3 {
   margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display), ui-monospace, monospace;
   font-size: 28px;
   font-weight: 400;
   line-height: 1.15;
@@ -1263,7 +1258,7 @@ html[data-theme="dark"] .track {
 ========================================================= */
 
 @media (max-width: 1199px) {
-  .hero-section--split {
+  .hero-section--studio {
     grid-template-columns: 1fr;
   }
 
@@ -1274,17 +1269,17 @@ html[data-theme="dark"] .track {
 }
 
 @media (max-width: 767px) {
-  .hero-section--split {
+  .hero-section--studio {
     gap: 40px;
     padding-block: 40px 64px;
   }
 
-  .hero-section--split .hero-title {
+  .hero-section--studio .hero-title {
     margin-top: 24px;
     font-size: clamp(42px, 12vw, 56px);
   }
 
-  .hero-section--split .hero-description {
+  .hero-section--studio .hero-description {
     margin-top: 24px;
     font-size: 16px;
   }

@@ -1,0 +1,608 @@
+/* =========================================================
+   PIXEL LAYER
+   Loaded last. Turns the page style into pixel art: a pixel
+   display font, square corners with notched outlines, hard
+   shadows, and motion in steps. Body text stays in Geist and
+   project screenshots stay sharp, so the work reads clearly.
+========================================================= */
+
+.track {
+  --ink: #1d1a2e;
+  --px: 4px;
+  --line: var(--foreground);
+}
+
+/* Outline made of four offset shadows, which leaves the corners empty.
+   Set on every element so that each one can change --line */
+.track,
+.track * {
+  --outline:
+    0 calc(var(--px) * -1) 0 0 var(--line), 0 var(--px) 0 0 var(--line),
+    calc(var(--px) * -1) 0 0 0 var(--line), var(--px) 0 0 0 var(--line);
+}
+
+.pixel-icon {
+  display: block;
+  flex: none;
+}
+
+/* =========================================================
+   01. TYPOGRAPHY
+========================================================= */
+
+.track .hero-title,
+.track .section-heading h2,
+.track .handoff-copy h2,
+.track .project-copy h3,
+.track .about-text,
+.track .contact-title,
+.track .more-work-info h3,
+.track .case-hero h1,
+.track .case-section > h2,
+.track .case-two-col h2,
+.track .process-showcase-copy h3,
+.track .path-title,
+.track .also-work h3,
+.track .hero-card h2,
+.track .experience-company,
+.track .certification-provider,
+.track .brand {
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.track .hero-title {
+  font-size: clamp(60px, 6.1vw, 88px);
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+.track .hero-title span:nth-child(2) {
+  padding-inline: 0.08em;
+  margin-left: -0.08em;
+  background-image: linear-gradient(var(--highlight), var(--highlight));
+  animation-timing-function: steps(9);
+}
+
+.track .section-heading h2,
+.track .handoff-copy h2 {
+  margin: 16px 0 0;
+  font-size: clamp(60px, 6vw, 88px);
+  line-height: 0.85;
+}
+
+.track .project-copy h3 {
+  margin-top: 28px;
+  font-size: clamp(52px, 4.8vw, 72px);
+  line-height: 0.88;
+}
+
+.track .about-text {
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.05;
+}
+
+.track .contact-title {
+  font-size: clamp(64px, 7.4vw, 108px);
+  line-height: 0.85;
+}
+
+.track .more-work-info h3 {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.track .case-hero h1 {
+  font-size: clamp(64px, 8vw, 116px);
+  line-height: 0.85;
+}
+
+.track .case-section > h2,
+.track .case-two-col h2 {
+  font-size: clamp(48px, 4.6vw, 66px);
+  line-height: 0.9;
+}
+
+.track .process-showcase-copy h3,
+.track .also-work h3,
+.track .path-title {
+  font-size: 38px;
+  line-height: 0.95;
+}
+
+.track .hero-card h2 {
+  font-size: 34px;
+  line-height: 0.95;
+}
+
+.track .experience-company,
+.track .certification-provider {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.track .brand {
+  font-size: 36px;
+}
+
+.track .case-index-number,
+.track .project-process-step b,
+.track .role-process-number {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.track .case-index-title {
+  font-size: 27px;
+  line-height: 0.95;
+}
+
+/* Three pixels in front of each label */
+.track .eyebrow::before {
+  width: 8px;
+  height: 8px;
+  margin-right: 28px;
+  border-radius: 0;
+  box-shadow: 12px 0 0 var(--mat-1), 24px 0 0 var(--mat-3);
+}
+
+/* =========================================================
+   02. SQUARE CORNERS
+========================================================= */
+
+.track :is(
+    .button,
+    .project-visual,
+    .project-frame,
+    .project-browser-address,
+    .project-highlights li,
+    .project-link-icon,
+    .project-pin,
+    .project-pin b,
+    .project-cursor,
+    .project-process-thumb,
+    .project-outcome,
+    .project-snippet summary,
+    .project-snippet pre,
+    .role-process li,
+    .role-process-number,
+    .discipline,
+    .window-dots i,
+    .split,
+    .split-run,
+    .split-handle,
+    .hero-card,
+    .hero-card img,
+    .hero-card li,
+    .work-filter,
+    .work-filter button,
+    .also-work,
+    .more-work-visual,
+    .more-work-number,
+    .more-work-arrow,
+    .background-path,
+    .contact-cv,
+    .contact-accent span,
+    .copy-email-button,
+    .theme-toggle,
+    .mobile-menu-button,
+    .footer-back-top,
+    .footer-back-top-icon,
+    .certification-link-icon,
+    .case-cover,
+    .case-cover-image,
+    .case-section *,
+    .contact-availability span
+  ) {
+  border-radius: 0;
+}
+
+/* =========================================================
+   03. OUTLINED BLOCKS
+========================================================= */
+
+.track .button,
+.track .contact-cv,
+.track .split-run {
+  border: 0;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+
+.track .button {
+  margin: var(--px);
+  min-height: 48px;
+  padding: 0 22px;
+  box-shadow:
+    var(--outline),
+    inset 0 calc(var(--px) * -1) 0 0 rgba(29, 26, 46, 0.16);
+}
+
+.track .button--primary {
+  --face: var(--interactive);
+
+  background: var(--face);
+  color: var(--ink);
+}
+
+.track .button:hover {
+  transform: translateY(calc(var(--px) * -1));
+}
+
+.track .button--primary:hover,
+.track .button--ghost:hover {
+  box-shadow:
+    var(--outline),
+    inset 0 calc(var(--px) * -1) 0 0 rgba(29, 26, 46, 0.16),
+    0 calc(var(--px) * 2) 0 0 var(--line);
+}
+
+/* Buttons sink when pressed */
+.track .button:active,
+.track .contact-cv:active,
+.track .split-run:active {
+  transform: translateY(var(--px));
+  box-shadow: var(--outline), inset 0 var(--px) 0 0 rgba(29, 26, 46, 0.2);
+}
+
+.track .hero-actions {
+  gap: 12px;
+  margin-left: calc(var(--px) * -1);
+}
+
+.track .work-filter {
+  gap: 0;
+  margin: var(--px);
+  padding: 0;
+  border: 0;
+  box-shadow: var(--outline);
+}
+
+.track .work-filter button[aria-pressed="true"] {
+  background: var(--foreground);
+}
+
+.track .also-work,
+.track .background-path {
+  margin-inline: var(--px);
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--outline);
+}
+
+.track .theme-toggle,
+.track .mobile-menu-button,
+.track .copy-email-button {
+  border-width: 2px;
+}
+
+/* =========================================================
+   04. HERO
+========================================================= */
+
+.track .hero-section--studio {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: 32px 40px;
+  padding-block: 32px 80px;
+}
+
+.studio {
+  width: 100%;
+  max-width: 800px;
+}
+
+.studio-stage {
+  position: relative;
+  width: 100%;
+  margin-left: auto;
+}
+
+.studio-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 200 / 190;
+  image-rendering: pixelated;
+}
+
+/* The two rooms are links */
+.studio-floor {
+  position: absolute;
+  left: 25%;
+  width: 48%;
+  display: grid;
+  place-items: start end;
+}
+
+.studio-floor--design {
+  top: 27.4%;
+  height: 27.4%;
+}
+
+.studio-floor--frontend {
+  top: 58.9%;
+  height: 32.6%;
+}
+
+.studio-floor span {
+  margin: 8px;
+  padding: 6px 10px;
+  background: #ffffff;
+  box-shadow: var(--outline);
+  --line: #1d1a2e;
+  color: #1d1a2e;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+}
+
+.studio-floor:hover,
+.studio-floor:focus-visible {
+  outline: 3px solid #ffd84d;
+  outline-offset: 0;
+}
+
+.studio-floor:hover span,
+.studio-floor:focus-visible span {
+  opacity: 1;
+}
+
+.track .role-process li {
+  padding: 6px 14px 6px 6px;
+  animation-timing-function: steps(4);
+}
+
+.track .role-process li:hover {
+  transform: translateY(calc(var(--px) * -1));
+}
+
+/* =========================================================
+   05. PROJECTS
+========================================================= */
+
+/* Mats with a dithered lower edge */
+.track .featured-project .project-visual {
+  --dot: rgba(29, 26, 46, 0.18);
+
+  background-image:
+    conic-gradient(var(--dot) 25%, transparent 0 50%, var(--dot) 0 75%, transparent 0),
+    linear-gradient(90deg, var(--dot) var(--px), transparent 0),
+    linear-gradient(90deg, var(--dot) var(--px), transparent 0);
+  background-position: 0 100%, 0 calc(100% - 12px), 8px calc(100% - 20px);
+  background-repeat: repeat-x;
+  background-size: 8px 8px, 8px var(--px), 16px var(--px);
+}
+
+.track .project-frame,
+.track .featured-project--2 .project-frame {
+  --line: #1d1a2e;
+
+  width: calc(100% - var(--px) * 2);
+  margin: var(--px);
+  box-shadow:
+    var(--outline),
+    calc(var(--px) * 3) calc(var(--px) * 3) 0 0 rgba(29, 26, 46, 0.28);
+  transform: none;
+  transition: transform 120ms steps(3);
+}
+
+.track .project-visual:hover .project-frame,
+.track .project-visual:focus-visible .project-frame {
+  transform: translate(calc(var(--px) * -1), calc(var(--px) * -1));
+}
+
+.track .project-visual .project-cover-image,
+.track .project-visual:hover .project-cover-image {
+  transform: none;
+}
+
+.track .project-browser-bar,
+.track .split-bar {
+  border-bottom: var(--px) solid #1d1a2e;
+}
+
+.track .window-dots i {
+  width: 8px;
+  height: 8px;
+}
+
+.track .project-pin {
+  --line: #1d1a2e;
+
+  box-shadow: var(--outline);
+  transition:
+    opacity 120ms steps(2),
+    transform 160ms steps(3);
+}
+
+.track .project-cursor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  --line: #ffffff;
+
+  box-shadow: var(--outline);
+}
+
+.track .project-process-thumb {
+  border: 0;
+  margin: var(--px);
+  box-shadow: var(--outline);
+  --line: var(--border);
+  transition: transform 100ms steps(2);
+}
+
+.track .project-process li a:hover .project-process-thumb {
+  --line: var(--foreground);
+
+  box-shadow: var(--outline);
+  transform: translateY(calc(var(--px) * -1));
+}
+
+.track .project-link-icon,
+.track .certification-link-icon {
+  border: 2px solid var(--foreground);
+}
+
+.track .more-work-visual {
+  width: calc(100% - var(--px) * 2);
+  margin: var(--px);
+  box-shadow: var(--outline);
+}
+
+.track .case-index {
+  border-width: var(--px);
+}
+
+/* =========================================================
+   06. HANDOFF
+========================================================= */
+
+.handoff {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.handoff-copy > p:last-child {
+  max-width: 420px;
+  margin-top: 24px;
+  color: var(--body-copy);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.track .split {
+  --line: #1d1a2e;
+
+  margin: var(--px);
+  border: 0;
+  box-shadow:
+    var(--outline),
+    calc(var(--px) * 3) calc(var(--px) * 3) 0 0 var(--mat-1);
+}
+
+html[data-theme="dark"] .track .split {
+  --line: var(--foreground);
+}
+
+.track .split-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.track .split-stage.is-gliding .split-code,
+.track .split-stage.is-gliding .split-handle {
+  transition: left 640ms steps(16);
+}
+
+.track .split-handle {
+  border: 0;
+  --line: #1d1a2e;
+  box-shadow: var(--outline);
+}
+
+/* =========================================================
+   07. CONTACT AND SKYLINE
+========================================================= */
+
+.track .contact-inner {
+  padding-bottom: 72px;
+}
+
+.track .contact-accent span {
+  border-radius: 0;
+}
+
+.track .contact-cv {
+  --line: #ffffff;
+
+  margin: 32px var(--px) var(--px);
+  box-shadow:
+    var(--outline),
+    inset 0 calc(var(--px) * -1) 0 0 rgba(29, 26, 46, 0.18);
+}
+
+.track .contact-cv:hover {
+  box-shadow:
+    var(--outline),
+    inset 0 calc(var(--px) * -1) 0 0 rgba(29, 26, 46, 0.18),
+    0 calc(var(--px) * 2) 0 0 var(--line);
+}
+
+.skyline {
+  overflow: hidden;
+}
+
+.skyline canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* =========================================================
+   08. MOTION IN STEPS
+========================================================= */
+
+.track .reveal {
+  transition-timing-function: steps(5);
+}
+
+/* =========================================================
+   09. RESPONSIVE
+========================================================= */
+
+@media (hover: none) {
+  .track .project-cursor {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .track .hero-section--studio,
+  .handoff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studio-stage {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .track .hero-title {
+    font-size: clamp(44px, 15vw, 76px);
+  }
+
+  .track .project-copy h3 {
+    font-size: 50px;
+  }
+
+  .track .contact-title {
+    font-size: clamp(54px, 15vw, 72px);
+  }
+
+  .track .hero-section--studio {
+    gap: 28px;
+    padding-block: 28px 56px;
+  }
+}
+
+/* =========================================================
+   10. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .track .button,
+  .track .contact-cv,
+  .track .split-run,
+  .track .project-frame,
+  .track .project-pin,
+  .track .project-process-thumb,
+  .track .split-stage.is-gliding .split-code,
+  .track .split-stage.is-gliding .split-handle {
+    transition: none;
+  }
+}

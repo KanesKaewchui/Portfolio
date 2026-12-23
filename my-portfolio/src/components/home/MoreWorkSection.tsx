@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 
+import PixelIcon from "@/components/pixel/PixelIcon";
 import Reveal from "@/components/ui/Reveal";
 
 import {
@@ -98,7 +99,7 @@ function MoreWorkItem({ project, index }: MoreWorkItemProps) {
 
         {project.href && (
           <span className="more-work-arrow" aria-hidden="true">
-            ↗
+            <PixelIcon name="arrow-up-right" />
           </span>
         )}
 

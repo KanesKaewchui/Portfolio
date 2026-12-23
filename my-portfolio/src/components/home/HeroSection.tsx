@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import DesignCodeSplit from "@/components/track/DesignCodeSplit";
+import StudioScene from "@/components/pixel/StudioScene";
 import DesignProcess from "@/components/track/DesignProcess";
 
 import { tracks, type ViewId } from "@/data/tracks";
@@ -12,11 +12,9 @@ import { messages } from "@/i18n";
 
 type HeroSectionProps = {
   view: ViewId;
-  /* Source of the card in the design/code panel */
-  cardSource: string;
 };
 
-export default function HeroSection({ view, cardSource }: HeroSectionProps) {
+export default function HeroSection({ view }: HeroSectionProps) {
   const labels = messages.en.hero;
   const { hero } = tracks[view];
 
@@ -27,7 +25,7 @@ export default function HeroSection({ view, cardSource }: HeroSectionProps) {
   ];
 
   return (
-    <section className="hero-section hero-section--split site-shell">
+    <section className="hero-section hero-section--studio site-shell">
       <div className="hero-main">
         <p className="eyebrow">{hero.eyebrow}</p>
 
@@ -61,7 +59,7 @@ export default function HeroSection({ view, cardSource }: HeroSectionProps) {
         </div>
       </div>
 
-      <DesignCodeSplit code={cardSource} start={hero.split} />
+      <StudioScene view={view} />
 
       {/* =====================================================
           PROCESS AND META
