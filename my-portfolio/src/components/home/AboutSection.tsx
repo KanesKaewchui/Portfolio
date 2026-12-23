@@ -4,9 +4,9 @@ import type { CSSProperties } from "react";
 
 import Reveal from "@/components/ui/Reveal";
 
-import { backgroundPath, strengths } from "@/data/home";
+import { backgroundPath } from "@/data/home";
 
-import { tracks, type TrackId } from "@/data/tracks";
+import { tracks, type ViewId } from "@/data/tracks";
 
 import { messages } from "@/i18n";
 
@@ -15,22 +15,13 @@ import { messages } from "@/i18n";
 ========================================================= */
 
 type AboutSectionProps = {
-  /* Omit on the home page, which shows the full career path */
-  track?: TrackId;
+  view: ViewId;
 };
 
-export default function AboutSection({ track }: AboutSectionProps) {
+export default function AboutSection({ view }: AboutSectionProps) {
   const t = messages.en.about;
 
-  const about = track ? tracks[track].about : undefined;
-
-  const strengthItems =
-    about?.strengths ??
-    strengths.map((item) => ({
-      number: item.number,
-      title: item.title.en,
-      body: item.body.en,
-    }));
+  const { about } = tracks[view];
 
   return (
     <section id="about" className="section site-shell">
@@ -47,15 +38,7 @@ export default function AboutSection({ track }: AboutSectionProps) {
       <div className="about-layout">
         <Reveal>
           <div className="about-copy">
-            {about ? (
-              <h2 className="about-text">{about.text}</h2>
-            ) : (
-              <h2 className="about-statement">
-                {t.statement.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </h2>
-            )}
+            <h2 className="about-text">{about.text}</h2>
           </div>
         </Reveal>
 
@@ -64,7 +47,7 @@ export default function AboutSection({ track }: AboutSectionProps) {
         ================================================= */}
 
         <div className="strength-list">
-          {strengthItems.map((item, index) => (
+          {about.strengths.map((item, index) => (
             <Reveal key={item.number} delay={index * 60}>
               <div className="strength-row">
                 <span className="strength-number">{item.number}</span>
@@ -84,7 +67,7 @@ export default function AboutSection({ track }: AboutSectionProps) {
           CAREER EVOLUTION
       ===================================================== */}
 
-      {!track && (
+      {view === "all" && (
       <div className="background-path">
         {backgroundPath.map((item) => {
           const style = {

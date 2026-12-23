@@ -1,40 +1,11 @@
-/* =========================================================
-   LAYOUT
-========================================================= */
+import type { Metadata } from "next";
 
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import PortfolioPage from "@/components/home/PortfolioPage";
 
-/* =========================================================
-   HOME SECTIONS
-========================================================= */
+import { tracks } from "@/data/tracks";
 
-import HeroSection from "@/components/home/HeroSection";
-import RolePathsSection from "@/components/home/RolePathsSection";
-import AboutSection from "@/components/home/AboutSection";
-import ExperienceSection from "@/components/home/ExperienceSection";
-import CertificationsSection from "@/components/home/CertificationsSection";
-import ContactSection from "@/components/home/ContactSection";
-
-/* =========================================================
-   HOME PAGE
-========================================================= */
+export const metadata: Metadata = tracks.all.metadata;
 
 export default function HomePage() {
-  return (
-    <>
-      <Header />
-
-      <main>
-        <HeroSection />
-        <RolePathsSection />
-        <AboutSection />
-        <ExperienceSection />
-        <CertificationsSection />
-        <ContactSection />
-      </main>
-
-      <Footer />
-    </>
-  );
+  return <PortfolioPage view="all" />;
 }

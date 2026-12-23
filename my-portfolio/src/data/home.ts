@@ -49,48 +49,6 @@ export const certifications = [
 ] as const;
 
 /* =========================================================
-   STRENGTHS
-========================================================= */
-
-export const strengths = [
-  {
-    number: "01",
-
-    title: {
-      en: "FRONTEND DEVELOPMENT",
-    },
-
-    body: {
-      en: "Build responsive interfaces with reusable components and clear content structure.",
-    },
-  },
-
-  {
-    number: "02",
-
-    title: {
-      en: "DESIGN TO CODE",
-    },
-
-    body: {
-      en: "Turn UX/UI decisions into interfaces that work across screen sizes.",
-    },
-  },
-
-  {
-    number: "03",
-
-    title: {
-      en: "PRODUCT THINKING",
-    },
-
-    body: {
-      en: "Connect user goals, workflows, and implementation details in the same solution.",
-    },
-  },
-] as const;
-
-/* =========================================================
    BACKGROUND PATH
 ========================================================= */
 

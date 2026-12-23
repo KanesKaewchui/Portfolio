@@ -93,7 +93,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
   ======================================================= */
 
   return (
-    <>
+    <div className="track">
       <Header />
 
       <main>
@@ -101,6 +101,6 @@ export default async function WorkPage({ params }: WorkPageProps) {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }

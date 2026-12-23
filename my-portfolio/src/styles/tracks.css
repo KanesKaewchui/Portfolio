@@ -1,12 +1,9 @@
 /* =========================================================
-   TRACK STYLES
-   /design   = editorial: serif headlines, paper and coral,
-               process steps, annotated case studies
-   /frontend = developer tool: mono labels, editor panel,
-               browser-framed projects, code on demand
-   Both pages share content and layout from RolePage.tsx;
-   everything here is scoped to .track--design or
-   .track--frontend, so the home page is untouched.
+   PAGE STYLE
+   One look for "/", /design, /frontend, and case studies:
+   serif headlines, cream paper, ink, vermilion, and pastel
+   mats. Code panels are the dark counterpart.
+   Scoped to .track, the wrapper in PortfolioPage.tsx.
 ========================================================= */
 
 .track {
@@ -22,12 +19,12 @@
 }
 
 /* =========================================================
-   01. DESIGN — TOKENS
+   01. TOKENS
    Cream paper, deep ink, vermilion, and three pastel mats
    (lilac, butter, mint) that sit behind each case study.
 ========================================================= */
 
-.track--design {
+.track {
   --background: #fbf6ee;
   --surface: #ffffff;
   --surface-hover: #f5ede1;
@@ -48,7 +45,7 @@
   --figure-shadow: 0 30px 50px -28px rgba(29, 26, 46, 0.45);
 }
 
-html[data-theme="dark"] .track--design {
+html[data-theme="dark"] .track {
   --background: #16141f;
   --surface: #211e2d;
   --surface-hover: #2a2638;
@@ -70,26 +67,30 @@ html[data-theme="dark"] .track--design {
 }
 
 /* =========================================================
-   02. DESIGN — TYPOGRAPHY
+   02. TYPOGRAPHY
 ========================================================= */
 
-.track--design .hero-title,
-.track--design .section-heading h2,
-.track--design .project-copy h3,
-.track--design .about-text,
-.track--design .contact-title,
-.track--design .more-work-info h3 {
+.track .hero-title,
+.track .section-heading h2,
+.track .project-copy h3,
+.track .about-text,
+.track .contact-title,
+.track .more-work-info h3,
+.track .case-hero h1,
+.track .case-section > h2,
+.track .case-two-col h2,
+.track .process-showcase-copy h3 {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.025em;
 }
 
-.track--design .hero-title {
+.track .hero-title {
   letter-spacing: -0.035em;
 }
 
 /* Middle line: italic with a highlighter stroke behind it */
-.track--design .hero-title span:nth-child(2) {
+.track .hero-title span:nth-child(2) {
   align-self: flex-start;
   padding-inline: 0.06em;
   font-style: italic;
@@ -109,20 +110,20 @@ html[data-theme="dark"] .track--design {
   }
 }
 
-.track--design .brand {
+.track .brand {
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
   font-weight: 500;
 }
 
-.track--design .eyebrow {
+.track .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   color: var(--primary);
 }
 
-.track--design .eyebrow::before {
+.track .eyebrow::before {
   content: "";
   width: 10px;
   height: 10px;
@@ -133,32 +134,32 @@ html[data-theme="dark"] .track--design {
 }
 
 /* Ink buttons with an offset vermilion shadow */
-.track--design .button {
+.track .button {
   border: 1.5px solid var(--foreground);
 }
 
-.track--design .button--primary {
+.track .button--primary {
   background: var(--foreground);
   color: var(--background);
   box-shadow: 4px 4px 0 var(--interactive);
 }
 
-.track--design .button--primary:hover {
+.track .button--primary:hover {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--interactive);
 }
 
-.track--design .button--ghost {
+.track .button--ghost {
   background: var(--surface);
 }
 
-.track--design .button--ghost:hover {
+.track .button--ghost:hover {
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0 var(--mat-1);
 }
 
 /* =========================================================
-   03. DESIGN — PROCESS STRIP
+   03. PROCESS STRIP
 ========================================================= */
 
 .role-process {
@@ -238,79 +239,67 @@ html[data-theme="dark"] .track--design {
 }
 
 /* =========================================================
-   04. DESIGN — CASE STUDIES
+   04. CASE STUDIES
 ========================================================= */
 
-.track--design .project-meta {
+.track .project-meta {
   color: var(--primary);
 }
 
-.track--design .project-copy h3 {
+.track .project-copy h3 {
   font-size: clamp(44px, 4.4vw, 62px);
 }
 
-.track--design .project-copy h4 {
+.track .project-copy h4 {
   font-weight: 500;
 }
 
 /* Highlights as outlined pills in ink */
-.track--design .project-highlights li {
+.track .project-highlights li {
   border: 1.5px solid var(--foreground);
   color: var(--foreground);
   font-size: 12px;
   font-weight: 600;
 }
 
-.track--design .featured-project:hover .project-highlights li:nth-child(1) {
+.track .featured-project:hover .project-highlights li:nth-child(1) {
   background: var(--mat-1);
 }
 
-.track--design .featured-project:hover .project-highlights li:nth-child(2) {
+.track .featured-project:hover .project-highlights li:nth-child(2) {
   background: var(--mat-2);
 }
 
-.track--design .featured-project:hover .project-highlights li:nth-child(3) {
+.track .featured-project:hover .project-highlights li:nth-child(3) {
   background: var(--mat-3);
 }
 
-.track--design .featured-project:hover .project-highlights li:nth-child(-n + 3) {
+.track .featured-project:hover .project-highlights li:nth-child(-n + 3) {
   color: #1d1a2e;
 }
 
 /* Each case study sits on its own colored mat */
-.track--design .project-visual {
+.track .project-visual {
   padding: clamp(20px, 3.4vw, 48px);
   border-radius: 24px;
 }
 
-.track--design .featured-project--1 .project-visual {
+.track .featured-project--1 .project-visual {
   background: var(--mat-1);
 }
 
-.track--design .featured-project--2 .project-visual {
+.track .featured-project--2 .project-visual {
   background: var(--mat-2);
 }
 
-.track--design .featured-project--3 .project-visual {
+.track .featured-project--3 .project-visual {
   background: var(--mat-3);
 }
 
-.track--design .project-visual .project-cover-image {
+.track .project-visual .project-cover-image {
   min-height: 0;
   height: auto;
-  border-radius: 10px;
-  box-shadow: var(--figure-shadow);
-  transform: rotate(-1deg);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.track--design .featured-project--2 .project-cover-image {
-  transform: rotate(1deg);
-}
-
-.track--design .project-visual:hover .project-cover-image,
-.track--design .project-visual:focus-visible .project-cover-image {
-  transform: rotate(0deg) scale(1.015);
+  transform: none;
 }
 
 /* ---------------------------------------------------------
@@ -413,7 +402,7 @@ html[data-theme="dark"] .track--design {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .track--design .project-visual {
+  .track .project-visual {
     cursor: none;
   }
 }
@@ -428,26 +417,26 @@ html[data-theme="dark"] .track--design {
    TIGHTER RHYTHM
 --------------------------------------------------------- */
 
-.track--design .section {
+.track .section {
   padding-block: 96px;
 }
 
-.track--design .section-heading {
+.track .section-heading {
   margin-bottom: 40px;
 }
 
-.track--design .featured-project {
+.track .featured-project {
   min-height: 0;
   padding-block: 64px;
   row-gap: 40px;
 }
 
 /* More Work cards line up instead of staggering */
-.track--design .more-work-grid .more-work-cell {
+.track .more-work-grid .more-work-cell {
   margin-top: 0;
 }
 
-.track--design .more-work-grid {
+.track .more-work-grid {
   margin-top: 40px;
 }
 
@@ -457,7 +446,7 @@ html[data-theme="dark"] .track--design {
 
 .case-index {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   border-block: 1.5px solid var(--foreground);
 }
 
@@ -487,6 +476,14 @@ html[data-theme="dark"] .track--design {
   background: var(--mat-3);
 }
 
+.case-index a:nth-child(4):hover {
+  background: var(--mat-4);
+}
+
+.case-index a:nth-child(5):hover {
+  background: var(--mat-5);
+}
+
 .case-index a:hover,
 .case-index a:hover .case-index-meta,
 .case-index a:hover .case-index-number {
@@ -503,7 +500,7 @@ html[data-theme="dark"] .track--design {
 
 .case-index-title {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: 21px;
   line-height: 1.15;
 }
 
@@ -559,7 +556,7 @@ html[data-theme="dark"] .track--design {
 }
 
 /* The third case study stacks its copy in two columns */
-.track--design .featured-project--3 .project-facts {
+.track .featured-project--3 .project-facts {
   grid-column: 1;
   grid-row: 4;
   align-self: start;
@@ -690,22 +687,16 @@ html[data-theme="dark"] .track--design {
   color: #1d1a2e;
 }
 
-.track--design .contact-cv {
+.track .contact-cv {
   border-color: #ffd84d;
   background: #ffd84d;
   color: #1d1a2e;
   box-shadow: 4px 4px 0 #ff5a36;
 }
 
-.track--design .contact-cv:hover {
+.track .contact-cv:hover {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 #ff5a36;
-}
-
-.track--frontend .contact-cv {
-  border-radius: 8px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 13px;
 }
 
 @media (max-width: 767px) {
@@ -718,11 +709,11 @@ html[data-theme="dark"] .track--design {
     border-top: 1px solid var(--border);
   }
 
-  .track--design .section {
+  .track .section {
     padding-block: 72px;
   }
 
-  .track--design .featured-project {
+  .track .featured-project {
     padding-block: 48px;
   }
 
@@ -732,466 +723,459 @@ html[data-theme="dark"] .track--design {
 }
 
 /* =========================================================
-   05. DESIGN — CONTACT
+   05. CONTACT
 ========================================================= */
 
-.track--design .contact-section {
+.track .contact-section {
   background: #2b1d6b;
 }
 
-.track--design .contact-topline p {
+.track .contact-topline p {
   color: #ffd84d;
 }
 
-.track--design .contact-accent span:first-child {
+.track .contact-accent span:first-child {
   background: #ffd84d;
 }
 
-.track--design .contact-accent span:last-child {
+.track .contact-accent span:last-child {
   background: #ff5a36;
 }
 
 /* =========================================================
-   06. FRONTEND — TOKENS
+   06. HERO WITH DESIGN / CODE SPLIT
 ========================================================= */
 
-.track--frontend {
-  --background: #f6f8fa;
-  --surface: #ffffff;
-  --surface-hover: #eef2f5;
-  --foreground: #1b262c;
-  --body-copy: #42505b;
-  --muted: #5a6975;
-  --primary: #0f4c75;
-  --on-primary: #ffffff;
-  --interactive: #2f7cb1;
-  --highlight: #e2eef7;
-  --accent: #1a7f37;
-  --border: #d0d7de;
-  --header-bg: rgba(246, 248, 250, 0.86);
-  --grid-line: rgba(15, 76, 117, 0.07);
-}
-
-html[data-theme="dark"] .track--frontend {
-  --background: #11191e;
-  --surface: #18232a;
-  --surface-hover: #1f2d35;
-  --foreground: #e6edf3;
-  --body-copy: #b6c4cf;
-  --muted: #8fa2af;
-  --primary: #bbe1fa;
-  --on-primary: #0b1216;
-  --interactive: #79c0ff;
-  --highlight: #1d3242;
-  --accent: #7ee787;
-  --border: #2a3b46;
-  --header-bg: rgba(17, 25, 30, 0.86);
-  --grid-line: rgba(187, 225, 250, 0.055);
-}
-
-/* Faint grid behind the top of the page */
-.track--frontend::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 1100px;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, #000 40%, transparent);
-  pointer-events: none;
-}
-
-/* =========================================================
-   07. FRONTEND — TYPOGRAPHY
-========================================================= */
-
-.track--frontend .hero-title,
-.track--frontend .section-heading h2,
-.track--frontend .project-copy h3,
-.track--frontend .contact-title {
-  font-weight: 600;
-  letter-spacing: -0.045em;
-}
-
-.track--frontend .eyebrow,
-.track--frontend .meta-label,
-.track--frontend .project-meta,
-.track--frontend .contact-topline,
-.track--frontend .contact-topline p,
-.track--frontend .project-highlights li,
-.track--frontend .button,
-.track--frontend .brand,
-.track--frontend .desktop-nav a,
-.track--frontend .strength-number,
-.track--frontend .more-work-number,
-.track--frontend .experience-period {
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-.track--frontend .eyebrow,
-.track--frontend .project-meta {
-  letter-spacing: 0.04em;
-}
-
-.track--frontend .eyebrow {
-  color: var(--primary);
-}
-
-html[data-theme="dark"] .track--frontend .eyebrow {
-  color: var(--accent);
-}
-
-.track--frontend .eyebrow::before {
-  content: "// ";
-  opacity: 0.6;
-}
-
-/* Block caret after the last line of the headline */
-.track--frontend .hero-title span:last-child::after {
-  content: "";
-  display: inline-block;
-  width: 0.42em;
-  height: 0.08em;
-  margin-left: 0.12em;
-  background: var(--accent);
-  vertical-align: baseline;
-  animation: caret-blink 1.1s steps(1) infinite;
-}
-
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Squarer buttons, no lift */
-.track--frontend .button {
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.track--frontend .button:hover {
-  transform: none;
-}
-
-.track--frontend .button--primary {
-  background: var(--primary);
-  color: var(--on-primary);
-}
-
-.track--frontend .button--primary::after {
-  content: "→";
-  margin-left: 10px;
-  transition: transform 180ms ease-out;
-}
-
-.track--frontend .button--primary:hover::after {
-  transform: translateX(3px);
-}
-
-.track--frontend .button--ghost {
-  border-color: var(--border);
-  background: var(--surface);
-}
-
-.track--frontend .button--ghost:hover {
-  border-color: var(--interactive);
-}
-
-/* Visible, sharp focus everywhere */
-.track--frontend a:focus-visible,
-.track--frontend button:focus-visible,
-.track--frontend summary:focus-visible {
-  outline: 2px solid var(--interactive);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-/* ---------------------------------------------------------
-   POINTER SPOTLIGHT ON THE GRID
---------------------------------------------------------- */
-
-.grid-spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(var(--grid-spot) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-spot) 1px, transparent 1px),
-    radial-gradient(
-      320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      var(--glow),
-      transparent 70%
-    );
-  background-size: 48px 48px, 48px 48px, 100% 100%;
-  mask-image: radial-gradient(
-    220px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    #000,
-    transparent
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 300ms ease-out;
-}
-
-.grid-spotlight.is-active {
-  opacity: 1;
-}
-
-.track--frontend {
-  --grid-spot: rgba(15, 76, 117, 0.22);
-  --glow: rgba(47, 124, 177, 0.1);
-}
-
-html[data-theme="dark"] .track--frontend {
-  --grid-spot: rgba(126, 231, 135, 0.28);
-  --glow: rgba(126, 231, 135, 0.08);
-}
-
-/* =========================================================
-   08. FRONTEND — HERO WITH EDITOR
-========================================================= */
-
-.hero-section--code {
+.hero-section--split {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 56px;
   align-items: center;
   min-height: 0;
-  padding-bottom: 130px;
+  padding-block: 72px 110px;
 }
 
-.hero-section--code .hero-title {
-  font-size: clamp(52px, 5.2vw, 80px);
+.hero-section--split .hero-title {
+  margin-top: 36px;
+  font-size: clamp(52px, 5.4vw, 82px);
 }
 
-.hero-section--code .hero-description {
-  margin-top: 40px;
+.hero-section--split .hero-description {
+  margin-top: 32px;
   font-size: 18px;
 }
 
-.code-window {
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid #24343e;
-  border-radius: 14px;
-  background: #0d1418;
-  color: #e6edf3;
-  box-shadow: 0 40px 80px -40px rgba(11, 18, 22, 0.55);
+.hero-section--split .hero-actions {
+  flex-wrap: wrap;
+  margin-top: 36px;
 }
 
-.code-window-bar {
+.hero-foot {
+  grid-column: 1 / -1;
+}
+
+.hero-foot .role-process {
+  margin: 0 0 40px;
+}
+
+.hero-foot .hero-meta {
+  flex-wrap: wrap;
+  gap: 24px 72px;
+  margin-top: 0;
+}
+
+.split {
+  margin: 0;
+  overflow: hidden;
+  border: 1.5px solid #1d1a2e;
+  border-radius: 20px;
+  background: #17142a;
+  box-shadow: 8px 8px 0 var(--mat-1);
+}
+
+.split-bar {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 16px;
-  border-bottom: 1px solid #1f2c34;
-  background: #111b21;
+  padding: 10px 12px 10px 16px;
+  color: #b9b2d6;
 }
 
-.code-window-dots,
-.project-browser-dots {
+.window-dots {
   display: inline-flex;
   gap: 6px;
 }
 
-.code-window-dots i,
-.project-browser-dots i {
+.window-dots i {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #3a4b56;
+  background: #ff5a36;
 }
 
-.code-window-file {
-  color: #8fa2af;
+.window-dots i:nth-child(2) {
+  background: #ffd84d;
+}
+
+.window-dots i:nth-child(3) {
+  background: #a6e8cf;
+}
+
+.split-file {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
 }
 
-.code-window-body {
-  margin: 0;
-  padding: 20px 20px 24px 0;
-  overflow-x: auto;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-.code-line {
-  display: flex;
-  white-space: pre;
-}
-
-.code-line-number {
-  flex: 0 0 48px;
-  padding-right: 16px;
-  color: #4b5d69;
-  text-align: right;
-  user-select: none;
-}
-
-.code-token--keyword {
-  color: #ff7b72;
-}
-
-.code-token--name {
-  color: #d2a8ff;
-}
-
-.code-token--key {
-  color: #79c0ff;
-}
-
-.code-token--string {
-  color: #a5d6ff;
-}
-
-.code-token--punct {
-  color: #8fa2af;
-}
-
-.code-caret {
-  display: inline-block;
-  width: 8px;
-  height: 1.1em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: #7ee787;
-  animation: caret-blink 1.1s steps(1) infinite;
-}
-
-/* ---------------------------------------------------------
-   RUN BUTTON AND CONSOLE
---------------------------------------------------------- */
-
-.code-window-run {
+.split-run {
+  min-height: 32px;
   margin-left: auto;
-  padding: 5px 12px;
-  border: 1px solid #2f4a3a;
-  border-radius: 6px;
-  background: #13261b;
-  color: #7ee787;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #a6e8cf;
+  color: #1d1a2e;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color 160ms ease-out,
-    transform 120ms ease-out;
+  transition: transform 120ms ease-out;
 }
 
-.code-window-run:hover {
-  background: #1a3524;
-}
-
-.code-window-run:active {
+.split-run:active {
   transform: scale(0.95);
 }
 
-.code-window-run:focus-visible {
-  outline: 2px solid #7ee787;
+.split-run:focus-visible {
+  outline: 2px solid #ffd84d;
   outline-offset: 2px;
 }
 
-.code-console {
+.split-stage {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+}
+
+.split-design {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f1ecff radial-gradient(#c9bcff 1.5px, transparent 1.5px) 0 0 / 20px 20px;
+}
+
+.split-selection {
+  position: relative;
+  width: min(400px, 78%);
+  outline: 1.5px solid #6a4dff;
+  outline-offset: 6px;
+}
+
+.hero-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #1d1a2e;
+}
+
+.hero-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.hero-card h2 {
+  margin: 18px 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-card ul {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 52px;
-  padding: 14px 20px 16px;
-  border-top: 1px solid #1f2c34;
-  background: #0a1013;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-card li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #c9bcff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-card li + li {
+  background: #a6e8cf;
+}
+
+.split-spec {
+  position: absolute;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #6a4dff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.split-spec--image {
+  top: 32px;
+  left: 32px;
+}
+
+.split-spec--padding {
+  bottom: -34px;
+  left: -7px;
+}
+
+.split-code {
+  position: absolute;
+  inset: 0 0 0 var(--split);
+  margin: 0;
+  overflow: hidden;
+  padding: 24px 0 24px 14px;
+  background: #17142a;
+  color: #e9e4fb;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.85;
 }
 
-.code-console-hint {
-  color: #4b5d69;
-}
-
-.code-console-entry {
+.split-line {
   display: flex;
-  flex-direction: column;
-  animation: console-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  min-height: 1.85em;
+  white-space: pre;
 }
 
-.code-console-input {
-  color: #8fa2af;
+.split-line-number {
+  flex: 0 0 52px;
+  padding-right: 16px;
+  color: #8078a3;
+  text-align: right;
 }
 
-.code-console-output {
-  padding-left: 16px;
-  color: #7ee787;
+.code-token--keyword {
+  color: #ff9d85;
 }
 
-.code-console-output::before {
-  content: "← ";
-  color: #4b5d69;
+.code-token--string {
+  color: #a6e8cf;
 }
 
-@keyframes console-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+.code-token--tag {
+  color: #c9bcff;
+}
 
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.code-token--attr {
+  color: #ffd84d;
+}
+
+.split-range {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.split-handle {
+  position: absolute;
+  top: 50%;
+  left: clamp(20px, var(--split), calc(100% - 20px));
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #1d1a2e;
+  border-radius: 50%;
+  background: #ffd84d;
+  color: #1d1a2e;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+}
+
+.split-range:focus-visible + .split-handle {
+  outline: 3px solid #6a4dff;
+  outline-offset: 3px;
+}
+
+.split-stage.is-gliding .split-code,
+.split-stage.is-gliding .split-handle {
+  transition: left 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =========================================================
-   09. FRONTEND — PROJECTS IN A BROWSER FRAME
+   07. WORK FILTER AND DISCIPLINE TAGS
 ========================================================= */
 
-.track--frontend .project-visual {
-  transform-style: preserve-3d;
-  transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms ease-out;
-  flex-direction: column;
-  justify-content: flex-start;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+.work-heading {
+  align-items: end;
 }
 
-.track--frontend .project-visual > :not(.project-browser-bar) {
-  flex: 1;
+.work-filter {
+  display: inline-flex;
+  justify-self: end;
+  gap: 4px;
+  padding: 4px;
+  border: 1.5px solid var(--foreground);
+  border-radius: 999px;
+  background: var(--surface);
 }
 
-.track--frontend .project-visual:hover {
-  box-shadow: 0 40px 70px -40px rgba(11, 18, 22, 0.6);
+.work-filter button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
 }
 
-/* Address bar dots light up on hover */
-.track--frontend .project-visual:hover .project-browser-dots i:nth-child(1) {
-  background: #ff5f57;
+.work-filter button:hover {
+  background: var(--surface-hover);
 }
 
-.track--frontend .project-visual:hover .project-browser-dots i:nth-child(2) {
-  background: #febc2e;
+.work-filter button[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
 }
 
-.track--frontend .project-visual:hover .project-browser-dots i:nth-child(3) {
-  background: #28c840;
+.work-filter button:focus-visible {
+  outline: 2px solid var(--interactive);
+  outline-offset: 2px;
+}
+
+.track .project-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discipline {
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: #1d1a2e;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.discipline--design {
+  background: var(--mat-1);
+}
+
+.discipline--frontend {
+  background: var(--mat-3);
+}
+
+.track .more-work-info .more-work-discipline {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   THE OTHER DISCIPLINE
+--------------------------------------------------------- */
+
+.also-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  gap: 24px 48px;
+  align-items: center;
+  margin-top: 40px;
+  padding: 32px;
+  border: 1.5px solid var(--foreground);
+  border-radius: 24px;
+}
+
+.also-work h3 {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.also-work p {
+  margin-top: 10px;
+  color: var(--body-copy);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.also-work ul {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.also-work li {
+  display: grid;
+  gap: 2px;
+}
+
+.also-work li span:first-child {
+  font-weight: 600;
+}
+
+.also-work li span:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================================================
+   08. PROJECT FRAME AND CODE
+========================================================= */
+
+.project-frame {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: var(--figure-shadow);
+  transform: rotate(-1deg);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-project--2 .project-frame {
+  transform: rotate(1deg);
+}
+
+.project-visual:hover .project-frame,
+.project-visual:focus-visible .project-frame {
+  transform: scale(1.015);
 }
 
 .project-browser-bar {
-  align-self: stretch;
-  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: #17142a;
 }
 
 .project-browser-address {
@@ -1199,50 +1183,29 @@ html[data-theme="dark"] .track--frontend {
   min-width: 0;
   overflow: hidden;
   padding: 5px 12px;
-  border-radius: 6px;
-  background: var(--surface-hover);
-  color: var(--muted);
+  border-radius: 999px;
+  background: #2a2547;
+  color: #d8d2ee;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.track--frontend .project-highlights li {
-  border-radius: 6px;
-  border-color: transparent;
-  background: var(--highlight);
-  color: var(--foreground);
-}
-
-.track--frontend .project-highlights li::before {
-  content: "#";
-  margin-right: 2px;
-  color: var(--interactive);
-}
-
-.track--frontend .featured-project:hover .project-highlights li,
-.track--frontend .featured-project:focus-within .project-highlights li {
-  transform: none;
-  border-color: var(--interactive);
-}
-
-/* ---------------------------------------------------------
-   VIEW CODE
---------------------------------------------------------- */
-
 .project-snippet {
+  min-width: 0;
   max-width: 100%;
   margin-top: 26px;
 }
 
 .project-snippet summary {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 9px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  gap: 4px 12px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--foreground);
+  border-radius: 999px;
   background: var(--surface);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 13px;
@@ -1257,7 +1220,7 @@ html[data-theme="dark"] .track--frontend {
 
 .project-snippet summary::before {
   content: "</>";
-  color: var(--interactive);
+  color: var(--primary);
 }
 
 .project-snippet[open] summary::before {
@@ -1273,81 +1236,94 @@ html[data-theme="dark"] .track--frontend {
   margin: 12px 0 0;
   padding: 18px 20px;
   overflow-x: auto;
-  border: 1px solid #24343e;
-  border-radius: 10px;
-  background: #0d1418;
-  color: #e6edf3;
+  border-radius: 14px;
+  background: #17142a;
+  color: #e9e4fb;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 12.5px;
   line-height: 1.7;
 }
 
-/* =========================================================
-   10. FRONTEND — CONTACT
-========================================================= */
-
-.track--frontend .contact-section {
-  background-color: #0b1216;
-  background-image:
-    linear-gradient(rgba(187, 225, 250, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(187, 225, 250, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+.contact-cvs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
-.track--frontend .contact-topline p {
-  color: #7ee787;
+.track .case-hero-description {
+  max-width: 800px;
+  margin-top: 28px;
+  color: var(--body-copy);
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 /* =========================================================
-   11. RESPONSIVE
+   09. RESPONSIVE
 ========================================================= */
 
 @media (max-width: 1199px) {
-  .hero-section--code {
+  .hero-section--split {
     grid-template-columns: 1fr;
-    gap: 56px;
   }
 
-  .hero-section--code .code-window {
-    max-width: 680px;
+  .also-work {
+    grid-template-columns: 1fr;
+    justify-items: start;
   }
 }
 
 @media (max-width: 767px) {
-  .role-process {
-    margin-top: 32px;
+  .hero-section--split {
+    gap: 40px;
+    padding-block: 40px 64px;
+  }
+
+  .hero-section--split .hero-title {
+    margin-top: 24px;
+    font-size: clamp(42px, 12vw, 56px);
+  }
+
+  .hero-section--split .hero-description {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .split-stage {
+    height: 400px;
+  }
+
+  .split-code {
+    font-size: 11.5px;
+  }
+
+  .split-line-number {
+    flex-basis: 40px;
+    padding-right: 12px;
+  }
+
+  .work-filter {
+    justify-self: stretch;
+  }
+
+  .work-filter button {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .also-work {
+    padding: 24px;
   }
 
   /* Pins would cover small screenshots */
   .project-pins {
     display: none;
   }
-
-  .hero-section--code {
-    gap: 44px;
-    padding-bottom: 72px;
-  }
-
-  .hero-section--code .hero-title {
-    font-size: clamp(40px, 11vw, 56px);
-  }
-
-  .hero-section--code .hero-description {
-    font-size: 16px;
-  }
-
-  .code-window-body {
-    font-size: 12px;
-  }
-
-  .code-line-number {
-    flex-basis: 36px;
-    padding-right: 12px;
-  }
 }
 
 /* =========================================================
-   12. REDUCED MOTION
+   10. REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1356,21 +1332,16 @@ html[data-theme="dark"] .track--frontend {
   .project-pin,
   .project-cursor,
   .project-process-thumb,
+  .project-frame,
   .contact-cv,
-  .track--frontend .button--primary::after,
-  .track--frontend .project-visual,
-  .code-console-entry,
-  .grid-spotlight {
+  .split-run,
+  .split-stage.is-gliding .split-code,
+  .split-stage.is-gliding .split-handle {
     animation: none;
     transition: none;
   }
 
-  .track--frontend .hero-title span:last-child::after,
-  .code-caret {
-    animation: none;
-  }
-
-  .track--design .hero-title span:nth-child(2) {
+  .track .hero-title span:nth-child(2) {
     animation: none;
     background-size: 100% 100%;
   }

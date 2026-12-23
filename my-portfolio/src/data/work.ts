@@ -343,7 +343,7 @@ const kachenCorporateWebsiteProject = {
       summary:
         "Built Kachen’s corporate website with Next.js, reusable components, responsive layouts, and a clearer structure for complex software and AI content.",
 
-      category: "Frontend Development",
+      category: "Design and Development",
 
       role: "Frontend Developer & UX/UI Designer",
 
@@ -410,12 +410,12 @@ const kachenCorporateWebsiteProject = {
 
       process: [
         {
-          title: "Front-end Implementation",
+          title: "Site Architecture",
 
           description:
-            "Rebuilt the website with Next.js using reusable components, responsive layouts, shared design patterns, and structured metadata to create a frontend foundation that is easier to maintain and extend.",
+            "Reorganized the website into a clearer hierarchy across Home, About, Services, Solutions, Portfolio, Blog, and Contact, making it easier for visitors to understand where information belongs and move between different parts of the site.",
 
-          image: "/images/work/kachen/frontend-implementation.png",
+          image: "/images/work/kachen/site-architecture.png",
 
           layout: "image-right",
         },
@@ -443,6 +443,17 @@ const kachenCorporateWebsiteProject = {
         },
 
         {
+          title: "Front-end Implementation",
+
+          description:
+            "Rebuilt the website with Next.js using reusable components, responsive layouts, shared design patterns, and structured metadata to create a frontend foundation that is easier to maintain and extend.",
+
+          image: "/images/work/kachen/frontend-implementation.png",
+
+          layout: "image-left",
+        },
+
+        {
           title: "Final Interface",
 
           description:
@@ -451,17 +462,6 @@ const kachenCorporateWebsiteProject = {
           image: "/images/work/kachen/final-interface.png",
 
           layout: "full",
-        },
-
-        {
-          title: "Site Architecture",
-
-          description:
-            "Reorganized the website into a clearer hierarchy across Home, About, Services, Solutions, Portfolio, Blog, and Contact, making it easier for visitors to understand where information belongs and move between different parts of the site.",
-
-          image: "/images/work/kachen/site-architecture.png",
-
-          layout: "image-left",
         },
       ],
 
@@ -552,7 +552,7 @@ const promptDesignProject = {
 const portfolioProject = {
   slug: "portfolio",
   tone: "neutral",
-  cover: "/images/work/portfolio/cover.webp",
+  cover: "/images/work/portfolio/cover-combined.webp",
   links: [
     {
       label: "View source",
@@ -564,7 +564,7 @@ const portfolioProject = {
     en: {
       title: "This Portfolio",
       subtitle: "Personal Website",
-      summary: "A portfolio with one page for design work and one for frontend work.",
+      summary: "One portfolio page for design and frontend work.",
       category: "Design and Development",
       role: "Designer & Developer",
       platform: "Website",

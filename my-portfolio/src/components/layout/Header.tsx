@@ -21,24 +21,22 @@ export default function Header() {
 
   const { track } = usePortfolio();
 
-  const resumePath = track ? siteConfig.resumes[track] : undefined;
+  /* /design and /frontend keep their focus while the visitor moves around */
+  const home = track ? `/${track}` : "/";
+
+  /* The home page offers both CVs in its contact section */
+  const resumePath = track ? siteConfig.resumes[track] : "/#contact";
+  const resumeTarget = track ? "_blank" : undefined;
 
   /* =======================================================
      NAVIGATION DATA
   ======================================================= */
 
-  const navItems = track
-    ? [
-        { label: t.nav.work, href: `/${track}#work` },
-        { label: t.nav.about, href: `/${track}#about` },
-        { label: t.nav.experience, href: `/${track}#experience` },
-      ]
-    : [
-        { label: t.nav.design, href: "/design" },
-        { label: t.nav.frontend, href: "/frontend" },
-        { label: t.nav.about, href: "/#about" },
-        { label: t.nav.experience, href: "/#experience" },
-      ];
+  const navItems = [
+    { label: t.nav.work, href: `${home}#work` },
+    { label: t.nav.about, href: `${home}#about` },
+    { label: t.nav.experience, href: `${home}#experience` },
+  ];
 
   /* =======================================================
      HANDLERS
@@ -63,7 +61,7 @@ export default function Header() {
             BRAND
         ================================================= */}
 
-        <Link href="/" className="brand" aria-label="Kanes home">
+        <Link href={home} className="brand" aria-label="Kanes home">
           Kanes.
         </Link>
 
@@ -86,15 +84,13 @@ export default function Header() {
         <div className="header-actions">
           <ThemeToggle />
 
-          {resumePath && (
-            <a
-              className="resume-link"
-              href={resumePath}
-              target="_blank"
-              rel="noreferrer">
-              {t.nav.resume}
-            </a>
-          )}
+          <a
+            className="resume-link"
+            href={resumePath}
+            target={resumeTarget}
+            rel="noreferrer">
+            {t.nav.resume}
+          </a>
 
           {/* ---------------------------------------------
               MOBILE MENU BUTTON
@@ -126,15 +122,13 @@ export default function Header() {
             </Link>
           ))}
 
-          {resumePath && (
-            <a
-              href={resumePath}
-              target="_blank"
-              rel="noreferrer"
-              onClick={closeMenu}>
-              {t.nav.resume}
-            </a>
-          )}
+          <a
+            href={resumePath}
+            target={resumeTarget}
+            rel="noreferrer"
+            onClick={closeMenu}>
+            {t.nav.resume}
+          </a>
         </nav>
       )}
     </header>

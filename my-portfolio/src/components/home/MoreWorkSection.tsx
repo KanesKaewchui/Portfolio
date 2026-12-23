@@ -5,9 +5,10 @@ import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 
 import {
-  tracks,
+  disciplineLabels,
+  getMoreWork,
   type MoreWorkProject,
-  type TrackId,
+  type ViewId,
 } from "@/data/tracks";
 import { messages } from "@/i18n";
 
@@ -16,12 +17,12 @@ import { messages } from "@/i18n";
 ========================================================= */
 
 type MoreWorkSectionProps = {
-  track: TrackId;
+  view: ViewId;
 };
 
-export default function MoreWorkSection({ track }: MoreWorkSectionProps) {
+export default function MoreWorkSection({ view }: MoreWorkSectionProps) {
   const t = messages.en.moreWork;
-  const { moreWork } = tracks[track];
+  const moreWork = getMoreWork(view);
 
   return (
     <section id="more-work" className="section site-shell">
@@ -48,7 +49,7 @@ export default function MoreWorkSection({ track }: MoreWorkSectionProps) {
             key={project.title}
             className={`more-work-cell more-work-cell--${index + 1}`}>
             <Reveal delay={(index % 4) * 50}>
-              <MoreWorkItem project={project} />
+              <MoreWorkItem project={project} index={index} />
             </Reveal>
           </div>
         ))}
@@ -63,13 +64,14 @@ export default function MoreWorkSection({ track }: MoreWorkSectionProps) {
 
 type MoreWorkItemProps = {
   project: MoreWorkProject;
+  index: number;
 };
 
 /* =========================================================
    MORE WORK ITEM
 ========================================================= */
 
-function MoreWorkItem({ project }: MoreWorkItemProps) {
+function MoreWorkItem({ project, index }: MoreWorkItemProps) {
   const className = [
     "more-work-item",
     `tone-${project.tone}`,
@@ -92,7 +94,7 @@ function MoreWorkItem({ project }: MoreWorkItemProps) {
           className="more-work-image"
         />
 
-        <span className="more-work-number">{project.number}</span>
+        <span className="more-work-number">{String(index + 1).padStart(2, "0")}</span>
 
         {project.href && (
           <span className="more-work-arrow" aria-hidden="true">
@@ -104,6 +106,10 @@ function MoreWorkItem({ project }: MoreWorkItemProps) {
       </div>
 
       <div className="more-work-info">
+        <p className="more-work-discipline">
+          {project.disciplines.map((id) => disciplineLabels[id]).join(" + ")}
+        </p>
+
         <h3>{project.title}</h3>
 
         <p>{project.type}</p>

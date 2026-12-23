@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 /* =========================================================
    FONTS
-   Used by the role pages: serif for /design, mono for /frontend
+   Serif for headlines, sans for text, mono for code
 ========================================================= */
 
 const fraunces = Fraunces({

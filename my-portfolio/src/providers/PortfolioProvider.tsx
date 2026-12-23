@@ -116,11 +116,7 @@ export function PortfolioProvider({ children }: PortfolioProviderProps) {
       ? "dark"
       : "light";
 
-    /* The frontend page opens in its dark editor look unless the visitor chose a theme */
-    const defaultTheme: Theme =
-      window.location.pathname === "/frontend" ? "dark" : systemTheme;
-
-    const nextTheme: Theme = isTheme(savedTheme) ? savedTheme : defaultTheme;
+    const nextTheme: Theme = isTheme(savedTheme) ? savedTheme : systemTheme;
 
     /* -------------------------------------------------------
        UPDATE STATE

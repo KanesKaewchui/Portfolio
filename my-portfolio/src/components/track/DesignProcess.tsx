@@ -1,6 +1,6 @@
 /* =========================================================
    DESIGN PROCESS
-   Step strip under the /design hero headline
+   Step strip in the /design hero
 ========================================================= */
 
 type DesignProcessProps = {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { siteConfig } from "@/config/site";
-import { tracks, type TrackId } from "@/data/tracks";
+import { disciplineLabels, tracks, type TrackId, type ViewId } from "@/data/tracks";
 import { messages } from "@/i18n";
 
 /* =========================================================
@@ -11,12 +11,17 @@ import { messages } from "@/i18n";
 ========================================================= */
 
 type ContactSectionProps = {
-  track?: TrackId;
+  view: ViewId;
 };
 
-export default function ContactSection({ track }: ContactSectionProps) {
+export default function ContactSection({ view }: ContactSectionProps) {
   const t = messages.en.contact;
-  const contact = track ? tracks[track].contact : undefined;
+  const { contact } = tracks[view];
+
+  /* The home page offers both CVs, the focused views only their own */
+  const resumes: readonly TrackId[] =
+    view === "all" ? ["design", "frontend"] : [view];
+
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
     "idle",
   );
@@ -61,7 +66,7 @@ export default function ContactSection({ track }: ContactSectionProps) {
         <div className="contact-grid">
           <div className="contact-main">
             <h2 className="contact-title">
-              {(contact?.title ?? t.title).map((line) => (
+              {contact.title.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </h2>
@@ -71,25 +76,30 @@ export default function ContactSection({ track }: ContactSectionProps) {
               <span />
             </div>
 
-            {contact && <p className="contact-note">{contact.note}</p>}
+            <p className="contact-note">{contact.note}</p>
 
-            {contact?.availability && (
+            {contact.availability && (
               <p className="contact-availability">
                 <span aria-hidden="true" />
                 {contact.availability}
               </p>
             )}
 
-            {track && (
-              <a
-                className="contact-cv"
-                href={siteConfig.resumes[track]}
-                target="_blank"
-                rel="noreferrer">
-                Download CV
-                <span aria-hidden="true">↓</span>
-              </a>
-            )}
+            <div className="contact-cvs">
+              {resumes.map((resume) => (
+                <a
+                  key={resume}
+                  className="contact-cv"
+                  href={siteConfig.resumes[resume]}
+                  target="_blank"
+                  rel="noreferrer">
+                  {view === "all"
+                    ? `${disciplineLabels[resume]} CV`
+                    : "Download CV"}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              ))}
+            </div>
           </div>
 
           <aside className="contact-meta">

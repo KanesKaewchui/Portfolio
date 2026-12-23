@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-import RolePage from "@/components/home/RolePage";
+import PortfolioPage from "@/components/home/PortfolioPage";
 
 import { tracks } from "@/data/tracks";
 
 export const metadata: Metadata = tracks.frontend.metadata;
 
 export default function FrontendPage() {
-  return <RolePage track="frontend" />;
+  return <PortfolioPage view="frontend" />;
 }
