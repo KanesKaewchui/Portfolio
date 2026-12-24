@@ -3,7 +3,8 @@ import CertificationsSection from "@/components/home/CertificationsSection";
 import ContactSection from "@/components/home/ContactSection";
 import ExperienceSection from "@/components/home/ExperienceSection";
 import HandoffSection from "@/components/home/HandoffSection";
-import WorkSections from "@/components/home/WorkSections";
+import MoreWorkSection from "@/components/home/MoreWorkSection";
+import SelectedWorkSection from "@/components/home/SelectedWorkSection";
 
 import { getHeroCardSource } from "@/lib/heroCardSource";
 
@@ -26,7 +27,8 @@ export default function PortfolioSections({ view }: PortfolioSectionsProps) {
           hero. This one sits at the top, so links land on the hero instead */}
       <span className="page-top" aria-hidden="true" />
 
-      <WorkSections initialView={view} />
+      <SelectedWorkSection view={view} />
+      <MoreWorkSection view={view} />
       <HandoffSection view={view} cardSource={getHeroCardSource()} />
       <AboutSection view={view} />
       <ExperienceSection />

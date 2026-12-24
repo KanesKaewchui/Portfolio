@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation";
 import MenuCat from "@/components/layout/MenuCat";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
-import { siteConfig } from "@/config/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { messages } from "@/i18n";
 import { usePortfolio } from "@/providers/PortfolioProvider";
@@ -37,10 +36,6 @@ export default function Header() {
 
   /* On those two pages the wordmark is the way back to all the work */
   const brandHref = pathname.startsWith("/work/") ? home : "/";
-
-  /* The home page offers both CVs in its contact section */
-  const resumePath = track ? siteConfig.resumes[track] : "/#contact";
-  const resumeTarget = track ? "_blank" : undefined;
 
   /* =======================================================
      NAVIGATION DATA
@@ -100,14 +95,6 @@ export default function Header() {
 
           <ThemeToggle />
 
-          <a
-            className="resume-link"
-            href={resumePath}
-            target={resumeTarget}
-            rel="noreferrer">
-            {t.nav.resume}
-          </a>
-
           {/* ---------------------------------------------
               MOBILE MENU BUTTON
           --------------------------------------------- */}
@@ -139,14 +126,6 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-
-          <a
-            href={resumePath}
-            target={resumeTarget}
-            rel="noreferrer"
-            onClick={closeMenu}>
-            {t.nav.resume}
-          </a>
         </nav>
       )}
     </header>

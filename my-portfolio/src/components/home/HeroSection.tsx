@@ -4,10 +4,8 @@ import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 
 import StudioScene from "@/components/pixel/StudioScene";
-import DesignProcess from "@/components/track/DesignProcess";
 
 import { isTrackId, tracks, type ViewId } from "@/data/tracks";
-import { messages } from "@/i18n";
 
 /* =========================================================
    HERO SECTION
@@ -31,12 +29,6 @@ export default function HeroSection() {
       </div>
 
       <StudioScene view={view} />
-
-      <div className="hero-foot hero-stack">
-        {VIEWS.map((id) => (
-          <HeroFoot key={id} view={id} active={id === view} />
-        ))}
-      </div>
     </section>
   );
 }
@@ -45,7 +37,7 @@ export default function HeroSection() {
    TYPES
 ========================================================= */
 
-type HeroPartProps = {
+type HeroCopyProps = {
   view: ViewId;
   active: boolean;
 };
@@ -54,7 +46,7 @@ type HeroPartProps = {
    HEADLINE AND ACTIONS
 ========================================================= */
 
-function HeroCopy({ view, active }: HeroPartProps) {
+function HeroCopy({ view, active }: HeroCopyProps) {
   const { hero } = tracks[view];
 
   return (
@@ -85,37 +77,6 @@ function HeroCopy({ view, active }: HeroPartProps) {
           );
         })}
       </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   PROCESS AND META
-========================================================= */
-
-function HeroFoot({ view, active }: HeroPartProps) {
-  const labels = messages.en.hero;
-  const { hero } = tracks[view];
-
-  const meta = [
-    { label: labels.basedInLabel, value: labels.basedIn },
-    { label: labels.focusLabel, value: hero.focus },
-    { label: labels.backgroundLabel, value: hero.background },
-  ];
-
-  return (
-    <div className="hero-foot-content hero-layer" data-active={active} inert={!active}>
-      <div className="hero-meta">
-        {meta.map((item) => (
-          <div key={item.label} className="hero-meta-item">
-            <span className="meta-label">{item.label}</span>
-
-            <span>{item.value}</span>
-          </div>
-        ))}
-      </div>
-
-      {hero.process && <DesignProcess steps={hero.process} />}
     </div>
   );
 }

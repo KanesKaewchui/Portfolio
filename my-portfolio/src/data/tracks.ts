@@ -55,11 +55,7 @@ export type Track = {
     eyebrow: string;
     headline: readonly string[];
     description: string;
-    focus: string;
-    background: string;
     actions: readonly TrackAction[];
-    /* The steps shown under the headline */
-    process?: readonly string[];
   };
 
   /* Where the design/code divider starts: 100 is all design, 0 is all code */
@@ -132,13 +128,10 @@ const design: Track = {
     headline: ["I make complex", "systems easier", "to work with."],
     description:
       "I design web applications for people who handle a lot of information, from camera networks to risk data. I also write front-end code, so my designs cover interface states, responsive behavior, and what developers need to build them.",
-    focus: "Information Architecture · User Flows · Interface Design",
-    background: "React · Next.js · Tailwind CSS",
     actions: [
       { label: "View case studies", href: "#work" },
       { label: "Download CV", href: siteConfig.resumes.design },
     ],
-    process: ["Research", "Information architecture", "User flow", "Interface", "Handoff"],
   },
 
   split: 70,
@@ -225,8 +218,6 @@ const frontend: Track = {
     headline: ["I build interfaces", "that stay true", "to the design."],
     description:
       "I work with React, Next.js, and TypeScript. I came from design, so I care about spacing, hierarchy, and missing states as much as the code behind them. I've also worked full-stack, connecting APIs and building admin and CMS tools.",
-    focus: "React · Next.js · TypeScript · Tailwind CSS",
-    background: "UX/UI Design · PHP · Node.js",
     actions: [
       { label: "View projects", href: "#work" },
       { label: "GitHub", href: siteConfig.social.github },
@@ -311,8 +302,6 @@ const all: Track = {
     headline: ["I design", "interfaces, then", "build them."],
     description:
       "I'm Kanes. I started in graphic design, moved into full-stack development, and now work on both sides of the handoff.",
-    focus: "UX/UI Design · Frontend Development",
-    background: "Graphic Design · Full-stack Experience",
     actions: [
       { label: "View work", href: "#work" },
       { label: "Design CV", href: siteConfig.resumes.design },

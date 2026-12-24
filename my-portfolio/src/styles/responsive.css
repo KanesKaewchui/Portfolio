@@ -134,8 +134,7 @@
       auto;
   }
 
-  .desktop-nav,
-  .resume-link {
+  .desktop-nav {
     display: none;
   }
 
@@ -198,10 +197,6 @@
     margin-top: 42px;
 
     font-size: 16px;
-  }
-
-  .hero-meta {
-    display: none;
   }
 
   .hero-actions {

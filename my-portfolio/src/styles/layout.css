@@ -75,8 +75,7 @@
   gap: 34px;
 }
 
-.desktop-nav a,
-.resume-link {
+.desktop-nav a {
   position: relative;
 
   color: var(--muted);
@@ -95,8 +94,7 @@
    NAV UNDERLINE
 --------------------------------------------------------- */
 
-.desktop-nav a::after,
-.resume-link::after {
+.desktop-nav a::after {
   content: "";
 
   position: absolute;
@@ -116,13 +114,11 @@
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.desktop-nav a:hover,
-.resume-link:hover {
+.desktop-nav a:hover {
   color: var(--foreground);
 }
 
-.desktop-nav a:hover::after,
-.resume-link:hover::after {
+.desktop-nav a:hover::after {
   transform: scaleX(1);
 }
 
@@ -185,8 +181,7 @@
 --------------------------------------------------------- */
 
 .theme-toggle:focus-visible,
-.desktop-nav a:focus-visible,
-.resume-link:focus-visible {
+.desktop-nav a:focus-visible {
   outline: 2px solid var(--interactive);
 
   outline-offset: 4px;
@@ -441,13 +436,11 @@
 @media (prefers-reduced-motion: reduce) {
   .brand,
   .desktop-nav a,
-  .resume-link,
   .theme-toggle {
     transition: none;
   }
 
-  .desktop-nav a::after,
-  .resume-link::after {
+  .desktop-nav a::after {
     transition: none;
   }
 

@@ -49,24 +49,6 @@
   line-height: 1.75;
 }
 
-.hero-meta {
-  display: flex;
-  gap: 72px;
-  margin-top: 58px;
-}
-
-.hero-meta > div {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.meta-label {
-  color: var(--muted);
-}
-
 .hero-actions {
   display: flex;
   gap: 14px;

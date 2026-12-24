@@ -20,13 +20,17 @@ import {
 } from "@/lib/pixel/studio";
 import { usePortfolio } from "@/providers/PortfolioProvider";
 
-import type { ViewId } from "@/data/tracks";
+import type { TrackId, ViewId } from "@/data/tracks";
+import { messages } from "@/i18n";
 
 /* =========================================================
    STUDIO SCENE
    Hero illustration. Each floor links to the work done there,
    and the theme switches it between day and night.
 ========================================================= */
+
+/* Picking a floor shows only its work, picking it again shows everything */
+const FLOORS: readonly TrackId[] = ["design", "frontend"];
 
 type StudioSceneProps = {
   view: ViewId;
@@ -38,6 +42,7 @@ export default function StudioScene({ view }: StudioSceneProps) {
   const [width, setWidth] = useState<number>();
 
   const { theme } = usePortfolio();
+  const { work } = messages.en;
 
   /* Outlives a change of view, so the person walks over from where they are */
   const stateRef = useRef<StudioState | null>(null);
@@ -90,19 +95,15 @@ export default function StudioScene({ view }: StudioSceneProps) {
           aria-label="Pixel art of a two-storey Bangkok shophouse. A design studio is upstairs and a code room is downstairs."
         />
 
-        <Link
-          href="/design"
-          scroll={false}
-          className="studio-floor studio-floor--design">
-          <span>UX/UI work</span>
-        </Link>
-
-        <Link
-          href="/frontend"
-          scroll={false}
-          className="studio-floor studio-floor--frontend">
-          <span>Frontend work</span>
-        </Link>
+        {FLOORS.map((floor) => (
+          <Link
+            key={floor}
+            href={floor === view ? "/" : `/${floor}`}
+            scroll={false}
+            className={`studio-floor studio-floor--${floor}`}>
+            <span>{floor === view ? work.showAll : work.titles[floor]}</span>
+          </Link>
+        ))}
       </div>
     </div>
   );

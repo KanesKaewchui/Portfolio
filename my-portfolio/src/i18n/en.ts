@@ -12,23 +12,8 @@ export const en = {
     about: "About",
     experience: "Experience",
     contact: "Contact",
-    resume: "CV",
     menu: "Menu",
     close: "Close",
-  },
-
-  /* =======================================================
-     HERO
-  ======================================================= */
-
-  hero: {
-    basedInLabel: "BASED IN",
-
-    basedIn: "Bangkok, Thailand",
-
-    focusLabel: "FOCUS",
-
-    backgroundLabel: "ALSO BRINGING",
   },
 
   /* =======================================================
@@ -38,7 +23,13 @@ export const en = {
   work: {
     eyebrow: "FEATURED PROJECTS",
 
-    title: "Work",
+    titles: {
+      all: "Work",
+      design: "UX/UI work",
+      frontend: "Frontend work",
+    },
+
+    showAll: "Show all work",
 
     exploreProject: "View case study",
   },

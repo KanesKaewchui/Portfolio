@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { flushSync } from "react-dom";
 
 import ProjectMockup from "@/components/home/ProjectMockup";
 import PixelIcon from "@/components/pixel/PixelIcon";
@@ -23,77 +20,32 @@ import { messages } from "@/i18n";
 
 type SelectedWorkSectionProps = {
   view: ViewId;
-  onViewChange: (view: ViewId) => void;
 };
 
-const FILTERS: readonly { id: ViewId; label: string }[] = [
-  { id: "all", label: "All work" },
-  { id: "design", label: disciplineLabels.design },
-  { id: "frontend", label: disciplineLabels.frontend },
-];
-
-export default function SelectedWorkSection({
-  view,
-  onViewChange,
-}: SelectedWorkSectionProps) {
+export default function SelectedWorkSection({ view }: SelectedWorkSectionProps) {
   const t = messages.en.work;
   const featuredWorks = getViewProjects(view);
   const otherWorks = getOtherProjects(view);
   const { also } = tracks[view];
 
-  const showAll = () => {
-    /* Render the longer list first, or the scroll lands in the wrong place */
-    flushSync(() => onViewChange("all"));
-    document.getElementById("work")?.scrollIntoView();
-  };
-
   return (
     <section id="work" className="section site-shell">
       {/* =====================================================
-          SECTION HEADING AND FILTER
+          SECTION HEADING
+          Names the discipline when only part of the work shows
       ===================================================== */}
 
-      <div className="section-heading work-heading">
+      <div className="section-heading">
         <div>
           <p className="eyebrow">{t.eyebrow}</p>
 
-          <h2>{t.title}</h2>
-        </div>
-
-        <div className="work-filter" role="group" aria-label="Filter work">
-          {FILTERS.map((filter) => (
-            <button
-              key={filter.id}
-              type="button"
-              aria-pressed={view === filter.id}
-              onClick={() => onViewChange(filter.id)}>
-              {filter.label}
-            </button>
-          ))}
+          <h2>{t.titles[view]}</h2>
         </div>
       </div>
-
-      <p className="sr-only" role="status">
-        {featuredWorks.length} featured projects shown
-      </p>
 
       {/* =====================================================
           FEATURED WORK
       ===================================================== */}
-
-      <nav className="case-index" aria-label="Projects on this page">
-        {featuredWorks.map((project, index) => (
-          <a key={project.slug} href={`#case-${project.slug}`}>
-            <span className="case-index-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="case-index-title">{project.title}</span>
-            <span className="case-index-meta">
-              {project.disciplines.map((id) => disciplineLabels[id]).join(" + ")}
-            </span>
-          </a>
-        ))}
-      </nav>
 
       <div className="featured-work">
         {featuredWorks.map((project, index) => (
@@ -129,9 +81,9 @@ export default function SelectedWorkSection({
             ))}
           </ul>
 
-          <button type="button" className="button button--ghost" onClick={showAll}>
-            Show all work
-          </button>
+          <Link href="/#work" className="button button--ghost">
+            {t.showAll}
+          </Link>
         </aside>
       )}
     </section>
@@ -202,9 +154,7 @@ function FeaturedProject({
       : undefined;
 
   return (
-    <article
-      id={`case-${slug}`}
-      className={`featured-project featured-project--${layout}`}>
+    <article className={`featured-project featured-project--${layout}`}>
       {/* =================================================
           PROJECT CONTENT
       ================================================= */}
