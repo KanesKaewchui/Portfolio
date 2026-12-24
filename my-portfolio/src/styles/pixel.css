@@ -98,6 +98,39 @@
 }
 
 /* =========================================================
+   MENU CAT
+   The box ends at the header line, so the cat climbs up from
+   behind it and drops back down at the top of the page
+========================================================= */
+
+.menu-cat {
+  position: absolute;
+  inset: auto 0 0;
+  height: 24px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.menu-cat canvas {
+  display: block;
+  width: 36px;
+  height: 24px;
+  image-rendering: pixelated;
+  translate: 0 100%;
+  transition: translate 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-cat[data-visible="true"] canvas {
+  translate: 0 0;
+}
+
+@media (max-width: 767px) {
+  .menu-cat {
+    display: none;
+  }
+}
+
+/* =========================================================
    SKYLINE SCENE
 ========================================================= */
 

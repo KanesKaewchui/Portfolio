@@ -12,8 +12,6 @@ export const en = {
     about: "About",
     experience: "Experience",
     contact: "Contact",
-    views: "Choose which work to see",
-    viewAll: "All",
     resume: "CV",
     menu: "Menu",
     close: "Close",

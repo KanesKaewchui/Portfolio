@@ -1,5 +1,6 @@
 import type { ViewId } from "@/data/tracks";
 
+import { CAT_STAND, CAT_TAIL, getCatColors } from "./cat";
 import { createPen, type Pen } from "./pen";
 
 /* =========================================================
@@ -422,28 +423,6 @@ const SCOOTER = [
   "..kkkk.........kkkk...",
 ];
 
-const CAT_UP = [
-  "........o.o.",
-  "........ooo.",
-  "o.......oko.",
-  "o......oooo.",
-  ".o...ooooo..",
-  ".oooooooo...",
-  "..oOOOooo...",
-  "..o.o..o.o..",
-];
-
-const CAT_TAIL = [
-  "........o.o.",
-  "........ooo.",
-  "........oko.",
-  ".oo....oooo.",
-  "o....ooooo..",
-  ".oooooooo...",
-  "..oOOOooo...",
-  "..o.o..o.o..",
-];
-
 function drawStreet(pen: Pen, frame: number, night: boolean) {
   const pave = night ? "#4a4362" : "#cfc2b0";
   const paveLight = night ? "#5b5376" : "#e2d7c6";
@@ -660,8 +639,8 @@ function drawRoof(pen: Pen, frame: number, night: boolean) {
 
   /* Cat on the edge */
   pen.sprite(
-    frame % 18 < 5 ? CAT_TAIL : CAT_UP,
-    { o: "#e8843c", O: "#fff6ea", k: INK },
+    frame % 18 < 5 ? CAT_TAIL : CAT_STAND,
+    getCatColors(night),
     100,
     34,
   );

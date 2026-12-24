@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import ViewSwitch from "@/components/layout/ViewSwitch";
+import MenuCat from "@/components/layout/MenuCat";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 import { siteConfig } from "@/config/site";
@@ -23,12 +24,19 @@ export default function Header() {
 
   const t = messages.en;
 
+  const pathname = usePathname();
+
   const { track } = usePortfolio();
+
+  const navRef = useRef<HTMLElement | null>(null);
 
   const activeSection = useActiveSection(SECTIONS);
 
   /* /design and /frontend keep their focus while the visitor moves around */
   const home = track ? `/${track}` : "/";
+
+  /* On those two pages the wordmark is the way back to all the work */
+  const brandHref = pathname.startsWith("/work/") ? home : "/";
 
   /* The home page offers both CVs in its contact section */
   const resumePath = track ? siteConfig.resumes[track] : "/#contact";
@@ -67,22 +75,19 @@ export default function Header() {
             BRAND
         ================================================= */}
 
-        <Link href={home} className="brand" aria-label="Kanes home">
+        <Link href={brandHref} className="brand" aria-label="Kanes home">
           Kanes.
         </Link>
-
-        {/* =================================================
-            VIEW SWITCH
-        ================================================= */}
-
-        <ViewSwitch />
 
         {/* =================================================
             NAVIGATION AND ACTIONS
         ================================================= */}
 
         <div className="header-actions">
-          <nav className="desktop-nav" aria-label="Primary navigation">
+          <nav
+            ref={navRef}
+            className="desktop-nav"
+            aria-label="Primary navigation">
             {navItems.map((item) => (
               <Link
                 key={item.id}
@@ -116,6 +121,8 @@ export default function Header() {
             {open ? t.nav.close : t.nav.menu}
           </button>
         </div>
+
+        <MenuCat navRef={navRef} section={activeSection} />
       </div>
 
       {/* ===================================================
@@ -127,8 +134,6 @@ export default function Header() {
           id="mobile-navigation"
           className="mobile-nav site-shell"
           aria-label="Mobile navigation">
-          <ViewSwitch onNavigate={closeMenu} />
-
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} onClick={closeMenu}>
               {item.label}
