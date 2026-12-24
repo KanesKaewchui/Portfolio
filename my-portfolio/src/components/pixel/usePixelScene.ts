@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 /* =========================================================
    USE PIXEL SCENE
@@ -10,53 +10,76 @@ import { useEffect, type RefObject } from "react";
 
 const FPS = 8;
 
-export type DrawFrame = (time: number, frame: number) => void;
+/* Used while a scene reacts to the visitor, so the move looks smooth */
+const ACTIVE_FPS = 30;
+
+export type SceneTick = {
+  /* Seconds since the scene started. Keeps counting when draw changes */
+  time: number;
+  /* Counts FPS times a second, whatever the drawing rate is */
+  frame: number;
+  /* True when nothing should animate */
+  still: boolean;
+};
+
+/* Return true to be drawn at the higher rate until the next draw */
+export type DrawFrame = (tick: SceneTick) => boolean | void;
 
 export function usePixelScene(
   ref: RefObject<HTMLElement | null>,
   draw: DrawFrame,
 ) {
+  const timeRef = useRef(0);
+
   useEffect(() => {
     const element = ref.current;
 
     if (!element) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
     let timer: number | undefined;
     let visible = false;
 
-    const stop = () => {
-      window.clearInterval(timer);
-      timer = undefined;
+    const render = () => {
+      const time = timeRef.current;
+
+      return draw({
+        time,
+        frame: Math.floor(time * FPS + 0.001),
+        still: motion.matches,
+      });
     };
 
-    const update = () => {
-      stop();
+    const run = () => {
+      window.clearTimeout(timer);
 
-      if (visible && !document.hidden && !motion.matches) {
-        timer = window.setInterval(() => {
-          frame += 1;
-          draw(frame / FPS, frame);
-        }, 1000 / FPS);
-      }
+      const active = render();
+
+      if (!visible || document.hidden || motion.matches) return;
+
+      const step = 1 / (active ? ACTIVE_FPS : FPS);
+
+      timer = window.setTimeout(() => {
+        timeRef.current += step;
+        run();
+      }, step * 1000);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      update();
+      run();
     });
 
-    draw(0, 0);
+    run();
     observer.observe(element);
-    document.addEventListener("visibilitychange", update);
-    motion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", run);
+    motion.addEventListener("change", run);
 
     return () => {
-      stop();
+      window.clearTimeout(timer);
       observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-      motion.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", run);
+      motion.removeEventListener("change", run);
     };
   }, [ref, draw]);
 }

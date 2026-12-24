@@ -4,9 +4,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import Link from "next/link";
 
-import { getPixelScale, usePixelScene } from "@/components/pixel/usePixelScene";
+import {
+  getPixelScale,
+  usePixelScene,
+  type DrawFrame,
+} from "@/components/pixel/usePixelScene";
 
-import { drawStudio, STUDIO_HEIGHT, STUDIO_WIDTH } from "@/lib/pixel/studio";
+import {
+  advanceStudio,
+  createStudioState,
+  drawStudio,
+  STUDIO_HEIGHT,
+  STUDIO_WIDTH,
+  type StudioState,
+} from "@/lib/pixel/studio";
 import { usePortfolio } from "@/providers/PortfolioProvider";
 
 import type { ViewId } from "@/data/tracks";
@@ -28,11 +39,24 @@ export default function StudioScene({ view }: StudioSceneProps) {
 
   const { theme } = usePortfolio();
 
-  const draw = useCallback(
-    (time: number, frame: number) => {
+  /* Outlives a change of view, so the person walks over from where they are */
+  const stateRef = useRef<StudioState | null>(null);
+
+  const draw = useCallback<DrawFrame>(
+    ({ time, frame, still }) => {
       const ctx = canvasRef.current?.getContext("2d");
 
-      if (ctx) drawStudio(ctx, { view, night: theme === "dark", time, frame });
+      if (!ctx) return;
+
+      const state =
+        stateRef.current && !still
+          ? advanceStudio(stateRef.current, view, time)
+          : createStudioState(view, time);
+
+      stateRef.current = state;
+      drawStudio(ctx, state, { night: theme === "dark", time, frame });
+
+      return state.responding;
     },
     [view, theme],
   );
@@ -66,11 +90,17 @@ export default function StudioScene({ view }: StudioSceneProps) {
           aria-label="Pixel art of a two-storey Bangkok shophouse. A design studio is upstairs and a code room is downstairs."
         />
 
-        <Link href="/design" className="studio-floor studio-floor--design">
+        <Link
+          href="/design"
+          scroll={false}
+          className="studio-floor studio-floor--design">
           <span>UX/UI work</span>
         </Link>
 
-        <Link href="/frontend" className="studio-floor studio-floor--frontend">
+        <Link
+          href="/frontend"
+          scroll={false}
+          className="studio-floor studio-floor--frontend">
           <span>Frontend work</span>
         </Link>
       </div>

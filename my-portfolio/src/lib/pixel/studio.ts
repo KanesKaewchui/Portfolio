@@ -6,7 +6,7 @@ import { createPen, type Pen } from "./pen";
    STUDIO SCENE
    A Bangkok shophouse cut open: the design studio is upstairs,
    the code room is downstairs, and one person works on both.
-   The view decides which floor they are on.
+   A focused view keeps them on its floor.
 ========================================================= */
 
 export const STUDIO_WIDTH = 200;
@@ -142,56 +142,130 @@ const CLIMB = [
   "..www......",
 ];
 
+/* =========================================================
+   STATE
+   The person moves along one route: desk upstairs, ladder,
+   desk downstairs. Their place on it is measured in seconds
+   at normal walking speed.
+========================================================= */
+
+const WORK = 9;
+const WALK = 2.5;
+const CLIMB_TIME = 3;
+const ROUTE = WALK * 2 + CLIMB_TIME;
+
+/* How much faster they move when the visitor picks a floor */
+const HURRY = 4;
+
+/* Seconds for the lights of a room to fade */
+const FADE = 0.45;
+
+export type StudioState = {
+  time: number;
+  /* 0 is the desk upstairs, ROUTE is the desk downstairs */
+  place: number;
+  goingDown: boolean;
+  /* Seconds spent at the current desk */
+  rested: number;
+  /* Brightness of each room, 0 to 1 */
+  lights: { up: number; down: number };
+  /* True while the scene catches up with the view the visitor picked */
+  responding: boolean;
+};
+
+/* A room is lit in the views it belongs to, and while someone is in it */
+function getLights(view: ViewId, place: number) {
+  return {
+    up: view !== "frontend" || place < WALK ? 1 : 0,
+    down: view !== "design" || place > WALK + CLIMB_TIME ? 1 : 0,
+  };
+}
+
+export function createStudioState(view: ViewId, time: number): StudioState {
+  const goingDown = view === "frontend";
+  const place = goingDown ? ROUTE : 0;
+
+  return {
+    time,
+    place,
+    goingDown,
+    rested: 0,
+    lights: getLights(view, place),
+    responding: false,
+  };
+}
+
+function approach(value: number, target: number, step: number) {
+  return value < target
+    ? Math.min(target, value + step)
+    : Math.max(target, value - step);
+}
+
+export function advanceStudio(
+  previous: StudioState,
+  view: ViewId,
+  time: number,
+): StudioState {
+  const elapsed = time - previous.time;
+  let { goingDown, rested } = previous;
+
+  const end = goingDown ? ROUTE : 0;
+
+  rested = previous.place === end ? rested + elapsed : 0;
+
+  if (view !== "all") {
+    goingDown = view === "frontend";
+  } else if (rested >= WORK) {
+    goingDown = !goingDown;
+    rested = 0;
+  }
+
+  const target = goingDown ? ROUTE : 0;
+  const speed = view === "all" ? 1 : HURRY;
+  const place = approach(previous.place, target, elapsed * speed);
+
+  const goal = getLights(view, place);
+  const lights = {
+    up: approach(previous.lights.up, goal.up, elapsed / FADE),
+    down: approach(previous.lights.down, goal.down, elapsed / FADE),
+  };
+
+  return {
+    time,
+    place,
+    goingDown,
+    rested,
+    lights,
+    responding:
+      (view !== "all" && place !== target) ||
+      lights.up !== goal.up ||
+      lights.down !== goal.down,
+  };
+}
+
 type Actor =
   | { pose: "work"; floor: "up" | "down" }
   | { pose: "walk"; floor: "up" | "down"; x: number; left: boolean }
   | { pose: "climb"; y: number };
 
-/* Seconds spent on each part of a round trip between the floors */
-const WORK = 9;
-const WALK = 2.5;
-const CLIMB_TIME = 3;
-const HALF = WORK + WALK * 2 + CLIMB_TIME;
+function getActor({ place, goingDown }: StudioState): Actor {
+  if (place === 0) return { pose: "work", floor: "up" };
+  if (place === ROUTE) return { pose: "work", floor: "down" };
 
-function getActor(view: ViewId, time: number): Actor {
-  if (view === "design") return { pose: "work", floor: "up" };
-  if (view === "frontend") return { pose: "work", floor: "down" };
+  if (place > WALK && place < ROUTE - WALK) {
+    const climbed = (place - WALK) / CLIMB_TIME;
 
-  const cycle = time % (HALF * 2);
-  const goingDown = cycle < HALF;
-  const from = goingDown ? "up" : "down";
-  const to = goingDown ? "down" : "up";
-  let t = cycle % HALF;
-
-  if (t < WORK) return { pose: "work", floor: from };
-  t -= WORK;
-
-  const distance = LADDER_X - SEAT_X;
-
-  if (t < WALK) {
-    return {
-      pose: "walk",
-      floor: from,
-      x: SEAT_X + (distance * t) / WALK,
-      left: false,
-    };
+    return { pose: "climb", y: UPSTAIRS + (DOWNSTAIRS - UPSTAIRS) * climbed };
   }
-  t -= WALK;
 
-  if (t < CLIMB_TIME) {
-    const p = t / CLIMB_TIME;
-    const start = goingDown ? UPSTAIRS : DOWNSTAIRS;
-    const end = goingDown ? DOWNSTAIRS : UPSTAIRS;
-
-    return { pose: "climb", y: start + (end - start) * p };
-  }
-  t -= CLIMB_TIME;
+  const floor = place <= WALK ? "up" : "down";
+  const fromDesk = floor === "up" ? place : ROUTE - place;
 
   return {
     pose: "walk",
-    floor: to,
-    x: LADDER_X - (distance * t) / WALK,
-    left: true,
+    floor,
+    x: SEAT_X + ((LADDER_X - SEAT_X) * fromDesk) / WALK,
+    left: goingDown === (floor === "down"),
   };
 }
 
@@ -202,7 +276,7 @@ function drawActor(pen: Pen, actor: Actor, frame: number) {
       PERSON_COLORS,
       LADDER_X,
       actor.y - CLIMB.length,
-      frame % 4 < 2,
+      Math.floor(actor.y / 6) % 2 === 0,
     );
     return;
   }
@@ -211,7 +285,7 @@ function drawActor(pen: Pen, actor: Actor, frame: number) {
   const head = actor.floor === "up" ? HEAD : HEADPHONES;
 
   if (actor.pose === "walk") {
-    const step = frame % 4 < 2;
+    const step = Math.floor(actor.x / 6) % 2 === 0;
     const y = floor - 20 - (step ? 0 : 1);
 
     pen.sprite(head, PERSON_COLORS, actor.x, y, actor.left);
@@ -846,7 +920,6 @@ function drawCodeDesk(pen: Pen, frame: number, typing: boolean) {
 ========================================================= */
 
 export type StudioOptions = {
-  view: ViewId;
   night: boolean;
   /* Seconds since the scene started */
   time: number;
@@ -856,10 +929,11 @@ export type StudioOptions = {
 
 export function drawStudio(
   ctx: CanvasRenderingContext2D,
-  { view, night, time, frame }: StudioOptions,
+  state: StudioState,
+  { night, time, frame }: StudioOptions,
 ) {
   const pen = createPen(ctx);
-  const actor = getActor(view, time);
+  const actor = getActor(state);
   const isUp = actor.pose !== "climb" && actor.floor === "up";
   const isDown = actor.pose !== "climb" && actor.floor === "down";
 
@@ -874,11 +948,12 @@ export function drawStudio(
   drawCodeRoom(pen, frame);
 
   /* The floor nobody uses in a focused view has its lights off */
-  const lightsOff = (y: number, h: number) =>
-    pen.box("rgba(23, 20, 42, 0.5)", 50, y, 96, h);
+  const dim = (light: number, y: number, h: number) => {
+    if (light < 1) pen.box(`rgba(23, 20, 42, ${(1 - light) / 2})`, 50, y, 96, h);
+  };
 
-  if (view === "frontend") lightsOff(52, 52);
-  if (view === "design") lightsOff(112, 62);
+  dim(state.lights.up, 52, 52);
+  dim(state.lights.down, 112, 62);
 
   drawLadder(pen);
 

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-import PortfolioPage from "@/components/home/PortfolioPage";
+import PortfolioSections from "@/components/home/PortfolioSections";
 
 import { tracks } from "@/data/tracks";
 
 export const metadata: Metadata = tracks.design.metadata;
 
 export default function DesignPage() {
-  return <PortfolioPage view="design" />;
+  return <PortfolioSections view="design" />;
 }

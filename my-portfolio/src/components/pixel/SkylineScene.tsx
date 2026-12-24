@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 
-import { usePixelScene } from "@/components/pixel/usePixelScene";
+import { usePixelScene, type DrawFrame } from "@/components/pixel/usePixelScene";
 
 import { drawSkyline, SKYLINE_HEIGHT } from "@/lib/pixel/skyline";
 
@@ -15,15 +15,21 @@ const SCALE = 3;
 
 export default function SkylineScene() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const lastRef = useRef({ time: 0, frame: 0 });
+  const lastRef = useRef({ time: 0, frame: 0, still: false });
 
-  const draw = useCallback((time: number, frame: number) => {
+  const draw = useCallback<DrawFrame>((tick) => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
 
-    lastRef.current = { time, frame };
+    lastRef.current = tick;
 
-    if (canvas && ctx) drawSkyline(ctx, { width: canvas.width, time, frame });
+    if (canvas && ctx) {
+      drawSkyline(ctx, {
+        width: canvas.width,
+        time: tick.time,
+        frame: tick.frame,
+      });
+    }
   }, []);
 
   usePixelScene(canvasRef, draw);
@@ -37,7 +43,7 @@ export default function SkylineScene() {
     const observer = new ResizeObserver(([entry]) => {
       canvas.width = Math.ceil(entry.contentRect.width / SCALE);
       canvas.style.width = `${canvas.width * SCALE}px`;
-      draw(lastRef.current.time, lastRef.current.frame);
+      draw(lastRef.current);
     });
 
     observer.observe(canvas.parentElement);
