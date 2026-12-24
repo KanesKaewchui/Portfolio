@@ -4,9 +4,11 @@ import { useState } from "react";
 
 import Link from "next/link";
 
+import ViewSwitch from "@/components/layout/ViewSwitch";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 import { siteConfig } from "@/config/site";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { messages } from "@/i18n";
 import { usePortfolio } from "@/providers/PortfolioProvider";
 
@@ -14,12 +16,16 @@ import { usePortfolio } from "@/providers/PortfolioProvider";
    HEADER
 ========================================================= */
 
+const SECTIONS = ["work", "about", "experience", "contact"] as const;
+
 export default function Header() {
   const [open, setOpen] = useState(false);
 
   const t = messages.en;
 
   const { track } = usePortfolio();
+
+  const activeSection = useActiveSection(SECTIONS);
 
   /* /design and /frontend keep their focus while the visitor moves around */
   const home = track ? `/${track}` : "/";
@@ -32,11 +38,11 @@ export default function Header() {
      NAVIGATION DATA
   ======================================================= */
 
-  const navItems = [
-    { label: t.nav.work, href: `${home}#work` },
-    { label: t.nav.about, href: `${home}#about` },
-    { label: t.nav.experience, href: `${home}#experience` },
-  ];
+  const navItems = SECTIONS.map((id) => ({
+    id,
+    label: t.nav[id],
+    href: `${home}#${id}`,
+  }));
 
   /* =======================================================
      HANDLERS
@@ -66,22 +72,27 @@ export default function Header() {
         </Link>
 
         {/* =================================================
-            DESKTOP NAVIGATION
+            VIEW SWITCH
         ================================================= */}
 
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <ViewSwitch />
 
         {/* =================================================
-            HEADER ACTIONS
+            NAVIGATION AND ACTIONS
         ================================================= */}
 
         <div className="header-actions">
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            {navItems.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                aria-current={item.id === activeSection ? "location" : undefined}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
           <ThemeToggle />
 
           <a
@@ -116,6 +127,8 @@ export default function Header() {
           id="mobile-navigation"
           className="mobile-nav site-shell"
           aria-label="Mobile navigation">
+          <ViewSwitch onNavigate={closeMenu} />
+
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} onClick={closeMenu}>
               {item.label}
