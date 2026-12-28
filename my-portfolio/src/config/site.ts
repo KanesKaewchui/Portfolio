@@ -38,10 +38,13 @@ export const siteConfig = {
      DOCUMENTS
   ======================================================= */
 
+  /* One CV in both views for now. The two role versions stay in
+     public/documents: CV-Kanes-Kaewchui-UX-UI-Designer.pdf and
+     CV-Kanes-Kaewchui-Frontend-Developer.pdf. */
   resumes: {
-    design: "/documents/CV-Kanes-Kaewchui-UX-UI-Designer.pdf",
+    design: "/documents/CV%20-%20Kanes%20Kaewchui.pdf",
 
-    frontend: "/documents/CV-Kanes-Kaewchui-Frontend-Developer.pdf",
+    frontend: "/documents/CV%20-%20Kanes%20Kaewchui.pdf",
   },
 
   /* =======================================================
