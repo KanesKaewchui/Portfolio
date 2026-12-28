@@ -285,25 +285,8 @@ const all: Track = {
    MORE WORK
 ========================================================= */
 
+/* Newest first, in every view */
 const moreWork: readonly MoreWorkProject[] = [
-  {
-    slug: "portfolio",
-    title: "This Portfolio",
-    type: "Designed and built in Next.js, with a pixel house drawn in code",
-    image: "/images/work/portfolio/cover-signature.webp",
-    href: "https://github.com/KanesKaewchui/Portfolio",
-    disciplines: ["design", "frontend"],
-    tone: "indigo",
-  },
-  {
-    slug: "prompt-design",
-    title: "PROMPT DESIGN",
-    type: "Website for a packaging and branding design studio",
-    image: "/images/work/more/promptdesign.svg",
-    href: "https://prompt-design.code-play.net/en",
-    disciplines: ["frontend"],
-    tone: "indigo",
-  },
   {
     slug: "solarpole-plus",
     title: "SolarPole+",
@@ -323,11 +306,28 @@ const moreWork: readonly MoreWorkProject[] = [
     tone: "green",
   },
   {
-    title: "Farm Mae Jard",
-    type: "Responsive website, designed and prototyped in Figma",
-    image: "/images/work/more/FARMMAEJARD.svg",
-    href: "https://www.figma.com/proto/lMXPjSmSPGafZ7c9dxaGSQ/Mae-Jard-Farm?node-id=7-58&p=f&t=ZZDOyn1uKh8lRXkL-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=7%3A58&show-proto-sidebar=1",
-    disciplines: ["design"],
+    title: "TSPlus Thailand",
+    type: "Corporate website",
+    image: "/images/work/more/tsplus-thailand.svg",
+    href: "https://www.thaitsplus.com/",
+    disciplines: ["frontend"],
+    tone: "indigo",
+  },
+  {
+    slug: "prompt-design",
+    title: "PROMPT DESIGN",
+    type: "Website for a packaging and branding design studio",
+    image: "/images/work/more/promptdesign.svg",
+    href: "https://prompt-design.code-play.net/en",
+    disciplines: ["frontend"],
+    tone: "indigo",
+  },
+  {
+    title: "Siripen School",
+    type: "Education website",
+    image: "/images/work/more/siripenschool.svg",
+    href: "https://zhilerpattana.ac.th/",
+    disciplines: ["frontend"],
     tone: "mango",
   },
   {
@@ -347,19 +347,11 @@ const moreWork: readonly MoreWorkProject[] = [
     tone: "green",
   },
   {
-    title: "TSPlus Thailand",
-    type: "Corporate website",
-    image: "/images/work/more/tsplus-thailand.svg",
-    href: "https://www.thaitsplus.com/",
-    disciplines: ["frontend"],
-    tone: "indigo",
-  },
-  {
-    title: "Siripen School",
-    type: "Education website",
-    image: "/images/work/more/siripenschool.svg",
-    href: "https://zhilerpattana.ac.th/",
-    disciplines: ["frontend"],
+    title: "Farm Mae Jard",
+    type: "Responsive website, designed and prototyped in Figma",
+    image: "/images/work/more/FARMMAEJARD.svg",
+    href: "https://www.figma.com/proto/lMXPjSmSPGafZ7c9dxaGSQ/Mae-Jard-Farm?node-id=7-58&p=f&t=ZZDOyn1uKh8lRXkL-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=7%3A58&show-proto-sidebar=1",
+    disciplines: ["design"],
     tone: "mango",
   },
 ];
@@ -390,18 +382,9 @@ export function getViewProjects(view: ViewId): TrackWorkProject[] {
   });
 }
 
-/* Every project a view does not feature, with its own discipline first.
-   Choosing a view changes the order and never hides work */
+/* Leaves out what the view already features */
 export function getMoreWork(view: ViewId): readonly MoreWorkProject[] {
   const featured = new Set(tracks[view].projects.map(({ slug }) => slug));
-  const rest = moreWork.filter(({ slug }) => !(slug && featured.has(slug)));
 
-  if (view === "all") {
-    return rest;
-  }
-
-  return [
-    ...rest.filter(({ disciplines }) => disciplines.includes(view)),
-    ...rest.filter(({ disciplines }) => !disciplines.includes(view)),
-  ];
+  return moreWork.filter(({ slug }) => !(slug && featured.has(slug)));
 }

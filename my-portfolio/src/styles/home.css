@@ -864,9 +864,12 @@
   min-width: 0;
 }
 
-/* Seven cards fill two rows: 3 + 4 */
-.more-work-cell:nth-child(n + 4) {
-  grid-column: span 3;
+/* Six cards make two rows of three. Seven make 3 + 4 */
+@media (min-width: 1025px) {
+  .more-work-cell:first-child:nth-last-child(7)
+    ~ .more-work-cell:nth-child(n + 4) {
+    grid-column: span 3;
+  }
 }
 
 .more-work-item {
@@ -1056,12 +1059,12 @@
     gap: 48px 24px;
   }
 
-  .more-work-cell:nth-child(n) {
+  .more-work-cell {
     grid-column: auto;
   }
 
-  /* The odd card out goes first, across both columns */
-  .more-work-cell:first-child {
+  /* With an odd count, the first card spans both columns */
+  .more-work-cell:first-child:nth-last-child(odd) {
     grid-column: 1 / -1;
   }
 
