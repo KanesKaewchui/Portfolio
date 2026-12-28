@@ -80,10 +80,6 @@ export default function SelectedWorkSection({ view }: SelectedWorkSectionProps) 
               </li>
             ))}
           </ul>
-
-          <Link href="/#work" className="button button--ghost">
-            {t.showAll}
-          </Link>
         </aside>
       )}
     </section>

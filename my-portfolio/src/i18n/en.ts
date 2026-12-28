@@ -29,8 +29,6 @@ export const en = {
       frontend: "Frontend work",
     },
 
-    showAll: "Show all work",
-
     exploreProject: "View case study",
   },
 

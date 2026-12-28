@@ -80,13 +80,18 @@
   opacity: 0;
 }
 
-.studio-floor:hover,
+/* The floor on show has nothing more to offer */
+.studio-floor[aria-current] {
+  cursor: default;
+}
+
+.studio-floor:not([aria-current]):hover,
 .studio-floor:focus-visible {
   outline: 3px solid #ffd84d;
   outline-offset: 0;
 }
 
-.studio-floor:hover span,
+.studio-floor:not([aria-current]):hover span,
 .studio-floor:focus-visible span {
   opacity: 1;
 }

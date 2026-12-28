@@ -29,7 +29,7 @@ import { messages } from "@/i18n";
    and the theme switches it between day and night.
 ========================================================= */
 
-/* Picking a floor shows only its work, picking it again shows everything */
+/* Picking a floor shows only its work */
 const FLOORS: readonly TrackId[] = ["design", "frontend"];
 
 type StudioSceneProps = {
@@ -98,10 +98,11 @@ export default function StudioScene({ view }: StudioSceneProps) {
         {FLOORS.map((floor) => (
           <Link
             key={floor}
-            href={floor === view ? "/" : `/${floor}`}
+            href={`/${floor}`}
             scroll={false}
+            aria-current={floor === view ? "page" : undefined}
             className={`studio-floor studio-floor--${floor}`}>
-            <span>{floor === view ? work.showAll : work.titles[floor]}</span>
+            <span>{work.titles[floor]}</span>
           </Link>
         ))}
       </div>
