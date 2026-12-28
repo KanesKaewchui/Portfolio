@@ -1,5 +1,4 @@
 import AboutSection from "@/components/home/AboutSection";
-import CertificationsSection from "@/components/home/CertificationsSection";
 import ContactSection from "@/components/home/ContactSection";
 import ExperienceSection from "@/components/home/ExperienceSection";
 import HandoffSection from "@/components/home/HandoffSection";
@@ -32,7 +31,6 @@ export default function PortfolioSections({ view }: PortfolioSectionsProps) {
       <HandoffSection view={view} cardSource={getHeroCardSource()} />
       <AboutSection view={view} />
       <ExperienceSection />
-      <CertificationsSection />
       <ContactSection view={view} />
     </>
   );

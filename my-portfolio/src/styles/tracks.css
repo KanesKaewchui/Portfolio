@@ -76,7 +76,7 @@ html[data-theme="dark"] .track {
 .track .section-heading h2,
 .track .handoff-copy h2,
 .track .project-copy h3,
-.track .about-text,
+.track .about-statement,
 .track .contact-title,
 .track .more-work-info h3,
 .track .also-work h3,
@@ -209,6 +209,10 @@ html[data-theme="dark"] .track {
 
 .track .section-heading {
   margin-bottom: 40px;
+}
+
+.track .section-heading > h2 {
+  margin-top: 0;
 }
 
 .track .featured-project {

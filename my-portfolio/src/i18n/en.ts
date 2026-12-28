@@ -60,22 +60,10 @@ export const en = {
   ======================================================= */
 
   experience: {
-    eyebrow: "EXPERIENCE",
-
     title: "Experience",
 
-  },
+    certifications: "Certifications",
 
-  /* =======================================================
-     05 — CERTIFICATIONS
-  ======================================================= */
-
-  certifications: {
-    eyebrow: "CERTIFICATIONS",
-
-    title: "Certifications",
-
-    viewCredential: "View credential",
   },
 
   /* =======================================================
@@ -83,8 +71,6 @@ export const en = {
   ======================================================= */
 
   moreWork: {
-    eyebrow: "MORE WORK",
-
     title: "More Work",
 
   },

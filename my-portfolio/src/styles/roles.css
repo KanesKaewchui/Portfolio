@@ -2,15 +2,6 @@
    SHARED PAGE SECTIONS
 ========================================================= */
 
-.about-text {
-  max-width: 760px;
-  margin: 0;
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.015em;
-}
-
 .contact-note {
   margin-top: 34px;
   color: #ffffff;

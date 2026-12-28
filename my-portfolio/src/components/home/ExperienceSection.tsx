@@ -1,10 +1,11 @@
-"use client";
+import PixelIcon from "@/components/pixel/PixelIcon";
 
-import { experiences } from "@/data/home";
+import { certifications, experiences } from "@/data/home";
 import { messages } from "@/i18n";
 
 /* =========================================================
    EXPERIENCE SECTION
+   Jobs first, then the certifications as a smaller list
 ========================================================= */
 
 export default function ExperienceSection() {
@@ -12,63 +13,55 @@ export default function ExperienceSection() {
 
   return (
     <section id="experience" className="section site-shell">
-      {/* =====================================================
-          SECTION HEADING
-      ===================================================== */}
-
       <div className="section-heading">
-        <div>
-          <p className="eyebrow">{t.eyebrow}</p>
-
-          <h2>{t.title}</h2>
-        </div>
-
+        <h2>{t.title}</h2>
       </div>
 
       {/* =====================================================
-          EXPERIENCE LIST
+          JOBS
       ===================================================== */}
 
-      <div className="experience-list">
-        {experiences.map((experience) => (
-          <ExperienceItem
-            key={`${experience.company}-${experience.period}`}
-            experience={experience}
-          />
+      <ul className="experience-list">
+        {experiences.map(({ period, company, role, summary, type }) => (
+          <li key={company} className="experience-row">
+            <span className="experience-period">{period}</span>
+
+            <div>
+              <h3 className="experience-company">{company}</h3>
+
+              <p className="experience-role">{role}</p>
+            </div>
+
+            <p className="experience-summary">{summary}</p>
+
+            <span className="experience-type">{type}</span>
+          </li>
         ))}
+      </ul>
+
+      {/* =====================================================
+          CERTIFICATIONS
+      ===================================================== */}
+
+      <div className="certifications">
+        <h3>{t.certifications}</h3>
+
+        <ul>
+          {certifications.map(({ year, provider, program, credentialUrl }) => (
+            <li key={program}>
+              <a href={credentialUrl} target="_blank" rel="noreferrer">
+                <span className="certification-program">{program}</span>
+
+                <span className="certification-meta">
+                  {provider} · {year}
+                </span>
+
+                <PixelIcon name="arrow-up-right" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
-  );
-}
-
-/* =========================================================
-   TYPES
-========================================================= */
-
-type Experience = (typeof experiences)[number];
-
-type ExperienceItemProps = {
-  experience: Experience;
-};
-
-/* =========================================================
-   EXPERIENCE ITEM
-========================================================= */
-
-function ExperienceItem({ experience }: ExperienceItemProps) {
-  const { period, company, role, type } = experience;
-
-  return (
-    <div>
-      <article className="experience-row">
-        <span className="experience-period">{period}</span>
-
-        <h3 className="experience-company">{company}</h3>
-
-        <p className="experience-role">{role}</p>
-
-        <span className="experience-type">{type.en}</span>
-      </article>
-    </div>
   );
 }

@@ -711,595 +711,175 @@
 
 .about-layout {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 90px;
-  margin-top: 72px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px 80px;
+  align-items: start;
+  margin-top: 32px;
 }
 
 .about-statement {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   margin: 0;
-  font-size: clamp(48px, 4.6vw, 68px);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.16;
+  text-wrap: balance;
 }
 
-.strength-list {
-  padding-top: 12px;
-}
-
-.strength-row {
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  gap: 16px;
-  padding: 30px 0;
-  border-top: 1px solid var(--border);
-}
-
-.strength-row > span,
-.strength-row b {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-}
-
-.strength-row p {
-  margin: 20px 0 0;
+.about-body {
+  max-width: 56ch;
+  margin: 6px 0 0;
   color: var(--body-copy);
-  line-height: 1.65;
-}
-
-/* =========================================================
-   BACKGROUND PATH — CAREER EVOLUTION GRID
-========================================================= */
-
-.background-path {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 94px;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 28px;
-}
-
-/* ---------------------------------------------------------
-   CAREER ITEM
---------------------------------------------------------- */
-
-.path-step {
-  --step-accent: #1850bf;
-
-  position: relative;
-  min-height: 300px;
-  padding: 32px 34px 30px;
-
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-
-  overflow: hidden;
-  background: transparent;
-  border-right: 1px solid var(--border);
-
-}
-
-.path-step:last-child {
-  border-right: 0;
-}
-
-.path-step > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* =========================================================
-   ACCENT LINE
-========================================================= */
-
-.path-step::after {
-  content: "";
-  position: absolute;
-  left: 34px;
-  right: 34px;
-  bottom: 0;
-  height: 3px;
-  border-radius: 999px 999px 0 0;
-  background: var(--step-accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.path-step.is-current::after {
-  transform: scaleX(1);
-}
-
-/* =========================================================
-   YEAR
-========================================================= */
-
-.path-year {
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  transition: color 220ms ease;
-}
-
-/* =========================================================
-   TITLE
-========================================================= */
-
-.path-title {
-  align-self: start;
-  margin-top: 18px;
-  max-width: 260px;
-  color: var(--foreground);
-  font-size: clamp(27px, 2vw, 36px);
-  font-weight: 650;
-  line-height: 1.5;
-  letter-spacing: -0.045em;
-  transition:
-    color 220ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
-   DESCRIPTION
-========================================================= */
-
-.path-description {
-  align-self: end;
-  margin: 26px 0 0;
-  max-width: 255px;
-  color: var(--body-copy);
-  font-size: 14px;
-  line-height: 1.65;
-  opacity: 1;
-  transform: none;
-}
-
-.path-step.is-current {
-  background: transparent;
-}
-
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media (max-width: 1024px) {
-  .background-path {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .path-step {
-    min-height: 280px;
-  }
-
-  .path-step:nth-child(2) {
-    border-right: 0;
-  }
-
-  .path-step:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .path-description {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 767px) {
-  .background-path {
-    grid-template-columns: 1fr;
-    border-radius: 24px;
-  }
-
-  .path-step {
-    min-height: auto;
-    padding: 28px 24px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .path-step:last-child {
-    border-bottom: 0;
-  }
-
-  .path-step::after {
-    left: 24px;
-    right: 24px;
-  }
-
-  .path-year {
-    margin-top: 24px;
-  }
-
-  .path-title {
-    max-width: none;
-    font-size: 30px;
-  }
-
-  .path-description {
-    max-width: 520px;
-    margin-top: 22px;
-    opacity: 1;
-    transform: none;
-  }
+  font-size: 18px;
+  line-height: 1.7;
 }
 
 /* =========================================================
    04. EXPERIENCE
 ========================================================= */
 
-/* ---------------------------------------------------------
-   EXPERIENCE LIST
---------------------------------------------------------- */
-
 .experience-list {
-  margin-top: 72px;
+  margin: 0;
+  padding: 0;
   border-top: 1px solid var(--border);
+  list-style: none;
 }
-
-/* ---------------------------------------------------------
-   EXPERIENCE ROW
-   Informational row only — not clickable
---------------------------------------------------------- */
 
 .experience-row {
-  position: relative;
-
-  min-height: 118px;
-
   display: grid;
-  grid-template-columns:
-    190px
-    1.05fr
-    1.05fr
-    180px;
-
-  gap: 28px;
-  align-items: center;
-
-  padding: 0 24px 0 0;
-
-  overflow: hidden;
-
+  grid-template-columns: 130px minmax(0, 0.8fr) minmax(0, 1.2fr) 80px;
+  gap: 8px 32px;
+  align-items: baseline;
+  padding-block: 26px;
   border-bottom: 1px solid var(--border);
-
-  transition:
-    padding-left 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
 }
 
-/* ---------------------------------------------------------
-   BACKGROUND WASH
---------------------------------------------------------- */
-
-.experience-row::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  z-index: 0;
-
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--interactive) 7%, transparent) 0%,
-    color-mix(in srgb, var(--interactive) 2%, transparent) 55%,
-    transparent 100%
-  );
-
-  opacity: 0;
-
-  transform: translateX(-14px);
-
-  transition:
-    opacity 260ms ease,
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------------------------------------------------------
-   LEFT ACCENT
---------------------------------------------------------- */
-
-.experience-row::after {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  top: 50%;
-
-  width: 3px;
-  height: 0;
-
-  border-radius: 999px;
-
-  background: var(--interactive);
-
-  transform: translateY(-50%);
-
-  transition: height 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------------------------------------------------------
-   CONTENT LAYER
---------------------------------------------------------- */
-
-.experience-row > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* ---------------------------------------------------------
-   PERIOD
---------------------------------------------------------- */
-
-.experience-period {
+.experience-period,
+.experience-type {
   color: var(--muted);
-
   font-size: 14px;
-  font-weight: 650;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-
-  transition:
-    color 220ms ease,
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  font-weight: 600;
 }
 
-/* ---------------------------------------------------------
-   COMPANY
---------------------------------------------------------- */
+.experience-type {
+  text-align: right;
+}
 
 .experience-company {
   margin: 0;
-
-  color: var(--foreground);
-
-  font-size: clamp(19px, 1.5vw, 22px);
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.025em;
-
-  transition:
-    color 220ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: -0.02em;
 }
-
-/* ---------------------------------------------------------
-   ROLE
---------------------------------------------------------- */
 
 .experience-role {
-  margin: 0;
-
-  color: var(--body-copy);
-
-  font-size: 16px;
-  line-height: 1.5;
-
-  transition:
-    color 220ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------------------------------------------------------
-   EMPLOYMENT TYPE
---------------------------------------------------------- */
-
-.experience-type {
-  justify-self: start;
-
+  margin: 6px 0 0;
   color: var(--muted);
-
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.4;
-
-  transition:
-    color 220ms ease,
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-/* ---------------------------------------------------------
-   EXPERIENCE HOVER
---------------------------------------------------------- */
-
-.experience-row:hover {
-  padding-left: 14px;
-
-  border-color: color-mix(in srgb, var(--interactive) 24%, var(--border));
-}
-
-.experience-row:hover::before {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.experience-row:hover::after {
-  height: 44%;
-}
-
-.experience-row:hover .experience-period {
-  color: var(--interactive);
-  transform: translateX(2px);
-}
-
-.experience-row:hover .experience-company {
-  color: var(--primary);
-  transform: translateX(5px);
-}
-
-.experience-row:hover .experience-role {
-  color: var(--foreground);
-  transform: translateX(3px);
-}
-
-.experience-row:hover .experience-type {
-  color: var(--interactive);
-  transform: translateX(2px);
-}
-
-/* ---------------------------------------------------------
-   EXPERIENCE NOTE
-   Kept for compatibility if the component still renders it
---------------------------------------------------------- */
-
-.experience-note {
-  margin-top: 52px;
-
-  padding: 34px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 40px;
-
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-  border-radius: 22px;
-}
-
-.experience-note p {
-  max-width: 800px;
-
+.experience-summary {
   margin: 0;
-
   color: var(--body-copy);
-
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 /* =========================================================
-   EXPERIENCE — TABLET
+   05. CERTIFICATIONS
 ========================================================= */
 
-@media (max-width: 1024px) {
-  .experience-list {
-    margin-top: 60px;
+.certifications {
+  margin-top: 56px;
+}
+
+.certifications h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.certifications ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certifications a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  height: 100%;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.certifications a:hover {
+  color: var(--primary);
+}
+
+.certifications a:focus-visible {
+  outline: 2px solid var(--interactive);
+  outline-offset: 4px;
+}
+
+.certifications .pixel-icon {
+  grid-area: 1 / 2 / span 2;
+}
+
+.certification-program {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.certification-meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 1023px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .experience-row {
-    min-height: 112px;
-
-    grid-template-columns:
-      140px
-      1fr
-      1.15fr
-      120px;
-
-    gap: 20px;
+    grid-template-columns: 110px minmax(0, 1fr) auto;
   }
 
-  .experience-company {
-    font-size: 19px;
-  }
-
-  .experience-role {
-    font-size: 15px;
+  .experience-summary {
+    grid-area: 2 / 2 / auto / span 2;
   }
 }
-
-/* =========================================================
-   EXPERIENCE — MOBILE
-========================================================= */
 
 @media (max-width: 767px) {
-  .experience-list {
-    margin-top: 48px;
+  .about-body {
+    font-size: 16px;
   }
 
   .experience-row {
-    min-height: auto;
-
-    grid-template-columns: 1fr;
-
-    gap: 8px;
-
-    padding: 26px 0;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .experience-period {
-    margin-bottom: 7px;
-
-    font-size: 12px;
-    letter-spacing: 0.02em;
-  }
-
-  .experience-company {
-    font-size: 21px;
-  }
-
-  .experience-role {
-    margin-top: 3px;
-
-    font-size: 15px;
+  .experience-row > div,
+  .experience-summary {
+    grid-area: auto / 1 / auto / span 2;
   }
 
   .experience-type {
-    margin-top: 7px;
-
-    font-size: 12px;
+    grid-area: 1 / 2;
   }
 
-  /* Touch layout stays visually static */
-  .experience-row:hover {
-    padding-left: 0;
-
-    border-color: var(--border);
-  }
-
-  .experience-row:hover::before {
-    opacity: 0;
-
-    transform: translateX(-14px);
-  }
-
-  .experience-row:hover::after {
-    height: 0;
-  }
-
-  .experience-row:hover .experience-period,
-  .experience-row:hover .experience-company,
-  .experience-row:hover .experience-role,
-  .experience-row:hover .experience-type {
-    transform: none;
-  }
-
-  .experience-row:hover .experience-company {
-    color: var(--foreground);
-  }
-
-  .experience-row:hover .experience-role {
-    color: var(--body-copy);
-  }
-
-  .experience-row:hover .experience-period,
-  .experience-row:hover .experience-type {
-    color: var(--muted);
-  }
-
-  .experience-note {
-    margin-top: 36px;
-
-    padding: 24px;
-
-    flex-direction: column;
-    align-items: flex-start;
-
-    gap: 20px;
+  .certifications ul {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2111,439 +1691,4 @@
     border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
 
-}
-
-/* =========================================================
-   05. CERTIFICATIONS
-========================================================= */
-
-/* ---------------------------------------------------------
-   CERTIFICATION LIST
---------------------------------------------------------- */
-
-.certification-list {
-  margin-top: 72px;
-
-  border-top: 1px solid var(--border);
-}
-
-/* ---------------------------------------------------------
-   CERTIFICATION ROW
---------------------------------------------------------- */
-
-.certification-row {
-  position: relative;
-
-  min-height: 132px;
-
-  display: grid;
-
-  grid-template-columns:
-    160px
-    minmax(220px, 0.9fr)
-    minmax(320px, 1.35fr)
-    auto;
-
-  gap: 36px;
-
-  align-items: center;
-
-  padding: 0 24px 0 0;
-
-  overflow: hidden;
-
-  border-bottom: 1px solid var(--border);
-
-  transition:
-    padding-left 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
-}
-
-/* =========================================================
-   BACKGROUND WASH
-========================================================= */
-
-.certification-row::before {
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  z-index: 0;
-
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--interactive) 6%, transparent) 0%,
-
-    color-mix(in srgb, var(--interactive) 2%, transparent) 60%,
-
-    transparent 100%
-  );
-
-  opacity: 0;
-
-  transform: translateX(-14px);
-
-  transition:
-    opacity 260ms ease,
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
-   LEFT ACCENT
-========================================================= */
-
-.certification-row::after {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  top: 50%;
-
-  width: 3px;
-  height: 0;
-
-  border-radius: 999px;
-
-  background: var(--interactive);
-
-  transform: translateY(-50%);
-
-  transition: height 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
-   CONTENT LAYER
-========================================================= */
-
-.certification-row > * {
-  position: relative;
-
-  z-index: 1;
-}
-
-/* =========================================================
-   YEAR
-========================================================= */
-
-.certification-year {
-  color: var(--muted);
-
-  font-size: 14px;
-
-  font-weight: 650;
-
-  line-height: 1.4;
-
-  transition:
-    color 220ms ease,
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
-   PROVIDER
-========================================================= */
-
-.certification-provider {
-  margin: 0;
-
-  color: var(--foreground);
-
-  font-size: clamp(20px, 1.5vw, 23px);
-
-  font-weight: 650;
-
-  line-height: 1.25;
-
-  letter-spacing: -0.025em;
-
-  transition:
-    color 220ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
-   PROGRAM
-========================================================= */
-
-.certification-program {
-  margin: 0;
-
-  color: var(--body-copy);
-
-  font-size: 16px;
-
-  line-height: 1.55;
-
-  transition:
-    color 220ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
-   CREDENTIAL LINK
-========================================================= */
-
-.certification-link {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-self: end;
-
-  gap: 12px;
-
-  width: fit-content;
-
-  color: var(--muted);
-
-  font-size: 14px;
-
-  font-weight: 650;
-
-  line-height: 1;
-
-  text-decoration: none;
-}
-
-/* ---------------------------------------------------------
-   LINK LABEL
---------------------------------------------------------- */
-
-.certification-link-label {
-  position: relative;
-}
-
-/* Underline */
-
-.certification-link-label::after {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-
-  bottom: -6px;
-
-  width: 100%;
-
-  height: 1px;
-
-  background: currentColor;
-
-  transform: scaleX(0);
-
-  transform-origin: left;
-
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ---------------------------------------------------------
-   LINK ICON
---------------------------------------------------------- */
-
-.certification-link-icon {
-  width: 34px;
-
-  height: 34px;
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  flex: 0 0 34px;
-
-  border: 1px solid var(--border);
-
-  border-radius: 50%;
-
-  color: var(--foreground);
-
-  font-size: 14px;
-
-  transition:
-    color 220ms ease,
-    background-color 220ms ease,
-    border-color 220ms ease,
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* =========================================================
-   ROW HOVER
-========================================================= */
-
-.certification-row:hover {
-  padding-left: 14px;
-
-  border-color: color-mix(in srgb, var(--interactive) 24%, var(--border));
-}
-
-.certification-row:hover::before {
-  opacity: 1;
-
-  transform: translateX(0);
-}
-
-.certification-row:hover::after {
-  height: 44%;
-}
-
-.certification-row:hover .certification-year {
-  color: var(--interactive);
-
-  transform: translateX(2px);
-}
-
-.certification-row:hover .certification-provider {
-  color: var(--primary);
-
-  transform: translateX(4px);
-}
-
-.certification-row:hover .certification-program {
-  color: var(--foreground);
-
-  transform: translateX(2px);
-}
-
-/* =========================================================
-   LINK HOVER / FOCUS
-========================================================= */
-
-.certification-link:hover,
-.certification-link:focus-visible {
-  color: var(--primary);
-}
-
-.certification-link:hover .certification-link-label::after,
-.certification-link:focus-visible .certification-link-label::after {
-  transform: scaleX(1);
-}
-
-.certification-link:hover .certification-link-icon,
-.certification-link:focus-visible .certification-link-icon {
-  color: #ffffff;
-
-  background: var(--primary);
-
-  border-color: var(--primary);
-
-  transform: translate(2px, -2px);
-}
-
-.certification-link:focus-visible {
-  outline: 2px solid var(--interactive);
-
-  outline-offset: 8px;
-
-  border-radius: 4px;
-}
-
-/* =========================================================
-   CERTIFICATIONS — TABLET
-========================================================= */
-
-@media (max-width: 1024px) {
-  .certification-list {
-    margin-top: 60px;
-  }
-
-  .certification-row {
-    grid-template-columns:
-      110px
-      minmax(180px, 0.9fr)
-      minmax(240px, 1.2fr)
-      auto;
-
-    gap: 24px;
-  }
-
-  .certification-provider {
-    font-size: 19px;
-  }
-
-  .certification-program {
-    font-size: 15px;
-  }
-}
-
-/* =========================================================
-   CERTIFICATIONS — MOBILE
-========================================================= */
-
-@media (max-width: 767px) {
-  .certification-list {
-    margin-top: 48px;
-  }
-
-  .certification-row {
-    min-height: auto;
-
-    grid-template-columns: 1fr;
-
-    gap: 9px;
-
-    padding: 26px 0;
-  }
-
-  .certification-year {
-    margin-bottom: 8px;
-
-    font-size: 12px;
-  }
-
-  .certification-provider {
-    font-size: 21px;
-  }
-
-  .certification-program {
-    margin-top: 2px;
-
-    font-size: 15px;
-  }
-
-  .certification-link {
-    justify-self: start;
-
-    margin-top: 15px;
-  }
-
-  /* Keep the informational row static on touch layouts */
-  .certification-row:hover {
-    padding-left: 0;
-
-    border-color: var(--border);
-  }
-
-  .certification-row:hover::before {
-    opacity: 0;
-
-    transform: translateX(-14px);
-  }
-
-  .certification-row:hover::after {
-    height: 0;
-  }
-
-  .certification-row:hover .certification-year,
-  .certification-row:hover .certification-provider,
-  .certification-row:hover .certification-program {
-    transform: none;
-  }
-
-  .certification-row:hover .certification-year {
-    color: var(--muted);
-  }
-
-  .certification-row:hover .certification-provider {
-    color: var(--foreground);
-  }
-
-  .certification-row:hover .certification-program {
-    color: var(--body-copy);
-  }
 }

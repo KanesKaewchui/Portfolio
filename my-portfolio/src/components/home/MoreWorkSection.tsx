@@ -31,12 +31,7 @@ export default function MoreWorkSection({ view }: MoreWorkSectionProps) {
       ===================================================== */}
 
       <div className="section-heading">
-        <div>
-          <p className="eyebrow">{t.eyebrow}</p>
-
-          <h2>{t.title}</h2>
-        </div>
-
+        <h2>{t.title}</h2>
       </div>
 
       {/* =====================================================

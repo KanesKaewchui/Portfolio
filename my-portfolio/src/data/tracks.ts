@@ -67,8 +67,9 @@ export type Track = {
   also?: { title: string; body: string };
 
   about: {
-    text: string;
-    strengths: readonly { number: string; title: string; body: string }[];
+    /* One sentence, set large */
+    statement: string;
+    body: string;
   };
 
   contact: {
@@ -176,24 +177,9 @@ const design: Track = {
   },
 
   about: {
-    text: "I started as a graphic designer, working on layout, typography, and product visuals. Then I became a full-stack developer and learned why some designs are hard to build. Now I design with both in mind.",
-    strengths: [
-      {
-        number: "01",
-        title: "STRUCTURE FIRST",
-        body: "I map the information and the main flow before I draw screens.",
-      },
-      {
-        number: "02",
-        title: "EVERY STATE",
-        body: "I design interface states alongside the ideal screen, so developers know what each one should do.",
-      },
-      {
-        number: "03",
-        title: "READY TO BUILD",
-        body: "I hand over specs that account for responsive layouts and reusable components.",
-      },
-    ],
+    statement:
+      "I started as a graphic designer, became a full-stack developer, and now design with both in mind.",
+    body: "I map the information and the main flow before I draw screens. I design every state alongside the ideal screen, and hand over specs that account for responsive layouts and reusable components. Having built interfaces myself, I know why some designs are hard to build.",
   },
 
   contact: {
@@ -259,24 +245,9 @@ const frontend: Track = {
   },
 
   about: {
-    text: "I started in graphic design and moved into software development in 2024. I've built responsive interfaces, connected APIs, and worked on admin and CMS tools. Since then I've also worked as a UX/UI designer, so I can talk to designers in their own language.",
-    strengths: [
-      {
-        number: "01",
-        title: "REUSABLE PARTS",
-        body: "I turn repeated patterns into components, so pages stay consistent and easier to maintain.",
-      },
-      {
-        number: "02",
-        title: "EVERY SCREEN SIZE",
-        body: "I plan responsive behavior with the layout, not after it.",
-      },
-      {
-        number: "03",
-        title: "DESIGN INTO CODE",
-        body: "I keep typography, spacing, and states close to the design, and raise problems early.",
-      },
-    ],
+    statement:
+      "I started in graphic design, moved into software development, and now build interfaces that stay close to the design.",
+    body: "I've built responsive interfaces, connected APIs, and worked on admin and CMS tools. I turn repeated patterns into components, and plan responsive behavior with the layout, not after it. I've also worked as a UX/UI designer, so I can talk to designers in their own language.",
   },
 
   contact: {
@@ -328,24 +299,9 @@ const all: Track = {
   ],
 
   about: {
-    text: "I started in design, grew into full-stack development, and now design and build web interfaces that are clear and practical.",
-    strengths: [
-      {
-        number: "01",
-        title: "UX/UI DESIGN",
-        body: "I map the information and the main flow before I draw screens.",
-      },
-      {
-        number: "02",
-        title: "FRONTEND DEVELOPMENT",
-        body: "I build responsive interfaces from reusable components.",
-      },
-      {
-        number: "03",
-        title: "NO LOST HANDOFF",
-        body: "I carry spacing, states, and responsive behavior from the design into the code.",
-      },
-    ],
+    statement:
+      "I started in design, grew into full-stack development, and now design and build web interfaces that are clear and practical.",
+    body: "Doing both means less gets lost between design and code. I map the main flow before I draw screens, and design with reusable components in mind. When I build, I carry the spacing, states, and responsive behavior over from the design.",
   },
 
   contact: {

@@ -49,76 +49,6 @@ export const certifications = [
 ] as const;
 
 /* =========================================================
-   BACKGROUND PATH
-========================================================= */
-
-export const backgroundPath = [
-  {
-    year: "2021",
-
-    title: {
-      en: "GRAPHIC DESIGN",
-    },
-
-    description: {
-      en: "Built a foundation in layout, branding, visual communication, and content presentation.",
-    },
-
-    accent: "#F28A00",
-
-    current: false,
-  },
-
-  {
-    year: "2024",
-
-    title: {
-      en: "FULL-STACK",
-    },
-
-    description: {
-      en: "Expanded into development, learning how interfaces, systems, and implementation work together.",
-    },
-
-    accent: "#1850BF",
-
-    current: false,
-  },
-
-  {
-    year: "2024",
-
-    title: {
-      en: "UX/UI DESIGN",
-    },
-
-    description: {
-      en: "Shifted toward user flows, interface structure, usability, and digital product experiences.",
-    },
-
-    accent: "#2F76FF",
-
-    current: false,
-  },
-
-  {
-    year: "2026",
-
-    title: {
-      en: "FRONTEND DEVELOPMENT",
-    },
-
-    description: {
-      en: "Building responsive web interfaces with a foundation in design and full-stack development.",
-    },
-
-    accent: "#F25555",
-
-    current: true,
-  },
-] as const;
-
-/* =========================================================
    EXPERIENCES
 ========================================================= */
 
@@ -130,9 +60,10 @@ export const experiences = [
 
     role: "UX/UI Designer & Front-end Developer",
 
-    type: {
-      en: "Contract",
-    },
+    summary:
+      "Designed interfaces for data-heavy enterprise systems, and rebuilt the company website in Next.js with shared components and a design system.",
+
+    type: "Contract",
   },
 
   {
@@ -142,9 +73,10 @@ export const experiences = [
 
     role: "UX/UI Designer",
 
-    type: {
-      en: "Contract",
-    },
+    summary:
+      "Turned requirements into user flows, use cases, high-fidelity wireframes, and mockups that developers could build from.",
+
+    type: "Contract",
   },
 
   {
@@ -154,9 +86,10 @@ export const experiences = [
 
     role: "Full-Stack Developer",
 
-    type: {
-      en: "Full-time",
-    },
+    summary:
+      "Built responsive interfaces for CRM and data platforms with Next.js and Tailwind CSS, connected them to APIs, and did some back-end work in PHP and Node.js.",
+
+    type: "Full-time",
   },
 
   {
@@ -166,9 +99,10 @@ export const experiences = [
 
     role: "Full-Stack Developer Intern",
 
-    type: {
-      en: "Full-time",
-    },
+    summary:
+      "Built APIs and a tool for switching each API's data on and off, and designed databases for team projects.",
+
+    type: "Full-time",
   },
 
   {
@@ -178,8 +112,9 @@ export const experiences = [
 
     role: "Graphic Designer",
 
-    type: {
-      en: "Full-time",
-    },
+    summary:
+      "Designed social media, marketing, print, and product graphics, and retouched product photos in Illustrator and Photoshop.",
+
+    type: "Full-time",
   },
 ] as const;
