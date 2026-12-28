@@ -308,7 +308,7 @@ const moreWork: readonly MoreWorkProject[] = [
   {
     title: "TSPlus Thailand",
     type: "Corporate website",
-    image: "/images/work/more/tsplus-thailand.svg",
+    image: "/images/work/more/tsplus-thailand-screen.webp",
     href: "https://www.thaitsplus.com/",
     disciplines: ["frontend"],
     tone: "indigo",
@@ -317,7 +317,7 @@ const moreWork: readonly MoreWorkProject[] = [
     slug: "prompt-design",
     title: "PROMPT DESIGN",
     type: "Website for a packaging and branding design studio",
-    image: "/images/work/more/promptdesign.svg",
+    image: "/images/work/more/prompt-design-screen.webp",
     href: "https://prompt-design.code-play.net/en",
     disciplines: ["frontend"],
     tone: "indigo",
@@ -325,7 +325,7 @@ const moreWork: readonly MoreWorkProject[] = [
   {
     title: "Siripen School",
     type: "Education website",
-    image: "/images/work/more/siripenschool.svg",
+    image: "/images/work/more/siripen-school-screen.webp",
     href: "https://zhilerpattana.ac.th/",
     disciplines: ["frontend"],
     tone: "mango",

@@ -506,7 +506,7 @@ const hardwareHouseLineCrmProject = {
 const tsplusThailandProject = {
   slug: "tsplus-thailand",
   tone: "indigo",
-  cover: "/images/work/more/tsplus-thailand.svg",
+  cover: "/images/work/more/tsplus-thailand-screen.webp",
   links: [
     {
       label: "Visit live site",
@@ -529,7 +529,7 @@ const tsplusThailandProject = {
 const promptDesignProject = {
   slug: "prompt-design",
   tone: "blue",
-  cover: "/images/work/more/promptdesign.svg",
+  cover: "/images/work/more/prompt-design-screen.webp",
   links: [
     {
       label: "Visit live site",
