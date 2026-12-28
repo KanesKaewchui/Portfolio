@@ -23,10 +23,12 @@ export const en = {
   work: {
     eyebrow: "FEATURED PROJECTS",
 
-    titles: {
-      all: "Work",
-      design: "UX/UI work",
-      frontend: "Frontend work",
+    title: "Work",
+
+    /* On the floors of the house: they reorder the work, never hide it */
+    floors: {
+      design: "UX/UI first",
+      frontend: "Frontend first",
     },
 
     exploreProject: "View case study",

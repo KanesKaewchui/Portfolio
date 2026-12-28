@@ -305,6 +305,24 @@ const moreWork: readonly MoreWorkProject[] = [
     tone: "indigo",
   },
   {
+    slug: "solarpole-plus",
+    title: "SolarPole+",
+    type: "Back office for CCTV on solar-powered safety poles",
+    image: "/images/work/solarpole-plus/case-cover.jpg",
+    href: "/work/solarpole-plus",
+    disciplines: ["design"],
+    tone: "mango",
+  },
+  {
+    slug: "anti-human-trafficking-risk-platform",
+    title: "Anti-Human Trafficking Division Platform",
+    type: "Risk monitoring and investigation support",
+    image: "/images/work/anti-human/dashboard-cover.webp",
+    href: "/work/anti-human-trafficking-risk-platform",
+    disciplines: ["design"],
+    tone: "green",
+  },
+  {
     title: "Farm Mae Jard",
     type: "Responsive website, designed and prototyped in Figma",
     image: "/images/work/more/FARMMAEJARD.svg",
@@ -372,13 +390,18 @@ export function getViewProjects(view: ViewId): TrackWorkProject[] {
   });
 }
 
-/* Everything a view does not feature, so no project shows twice */
+/* Every project a view does not feature, with its own discipline first.
+   Choosing a view changes the order and never hides work */
 export function getMoreWork(view: ViewId): readonly MoreWorkProject[] {
   const featured = new Set(tracks[view].projects.map(({ slug }) => slug));
+  const rest = moreWork.filter(({ slug }) => !(slug && featured.has(slug)));
 
-  return moreWork.filter(
-    ({ slug, disciplines }) =>
-      !(slug && featured.has(slug)) &&
-      (view === "all" || disciplines.includes(view)),
-  );
+  if (view === "all") {
+    return rest;
+  }
+
+  return [
+    ...rest.filter(({ disciplines }) => disciplines.includes(view)),
+    ...rest.filter(({ disciplines }) => !disciplines.includes(view)),
+  ];
 }

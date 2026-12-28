@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import PixelIcon from "@/components/pixel/PixelIcon";
 
@@ -38,7 +39,7 @@ export default function MoreWorkSection({ view }: MoreWorkSectionProps) {
           PROJECT GRID
       ===================================================== */}
 
-      <div className={`more-work-grid more-work-grid--${moreWork.length}`}>
+      <div className="more-work-grid">
         {moreWork.map((project) => (
           <div key={project.title} className="more-work-cell">
             <div>
@@ -107,12 +108,24 @@ function MoreWorkItem({ project }: MoreWorkItemProps) {
     </>
   );
 
+  /* Case studies open here, live sites in a new tab */
+  if (project.href.startsWith("/")) {
+    return (
+      <Link
+        href={project.href}
+        className={className}
+        aria-label={`View ${project.title}`}>
+        {content}
+      </Link>
+    );
+  }
+
   if (project.href) {
     return (
       <a
         href={project.href}
-        target={project.href.startsWith("/") ? undefined : "_blank"}
-        rel={project.href.startsWith("/") ? undefined : "noreferrer"}
+        target="_blank"
+        rel="noreferrer"
         className={className}
         aria-label={`View ${project.title}`}>
         {content}

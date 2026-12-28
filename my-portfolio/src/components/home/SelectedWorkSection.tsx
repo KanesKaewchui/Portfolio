@@ -28,14 +28,13 @@ export default function SelectedWorkSection({ view }: SelectedWorkSectionProps) 
     <section id="work" className="section site-shell">
       {/* =====================================================
           SECTION HEADING
-          Names the discipline when only part of the work shows
       ===================================================== */}
 
       <div className="section-heading">
         <div>
           <p className="eyebrow">{t.eyebrow}</p>
 
-          <h2>{t.titles[view]}</h2>
+          <h2>{t.title}</h2>
         </div>
       </div>
 

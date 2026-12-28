@@ -903,14 +903,9 @@
   min-width: 0;
 }
 
-/* Every count a view can show fills its rows: 3 + 4, 4, or 2 */
-.more-work-grid--7 .more-work-cell:nth-child(n + 4),
-.more-work-grid--4 .more-work-cell {
+/* Seven cards fill two rows: 3 + 4 */
+.more-work-cell:nth-child(n + 4) {
   grid-column: span 3;
-}
-
-.more-work-grid--2 .more-work-cell {
-  grid-column: span 6;
 }
 
 .more-work-item {
@@ -928,11 +923,6 @@
   overflow: hidden;
   border-radius: 24px;
   background: var(--surface);
-}
-
-/* Two logos at half width would outweigh the featured work */
-.more-work-grid--2 .more-work-visual {
-  aspect-ratio: 2 / 1;
 }
 
 /* Keeps light screenshots from melting into the page */
@@ -1105,12 +1095,12 @@
     gap: 48px 24px;
   }
 
-  .more-work-grid .more-work-cell:nth-child(n) {
+  .more-work-cell:nth-child(n) {
     grid-column: auto;
   }
 
-  /* An odd count starts with one wide card */
-  .more-work-grid--7 .more-work-cell:first-child {
+  /* The odd card out goes first, across both columns */
+  .more-work-cell:first-child {
     grid-column: 1 / -1;
   }
 

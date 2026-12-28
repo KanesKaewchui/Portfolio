@@ -102,7 +102,7 @@ export default function StudioScene({ view }: StudioSceneProps) {
             scroll={false}
             aria-current={floor === view ? "page" : undefined}
             className={`studio-floor studio-floor--${floor}`}>
-            <span>{work.titles[floor]}</span>
+            <span>{work.floors[floor]}</span>
           </Link>
         ))}
       </div>
