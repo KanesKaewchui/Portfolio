@@ -63,17 +63,22 @@ function HeroCopy({ view, active }: HeroCopyProps) {
 
       <div className="hero-actions">
         {hero.actions.map((action, index) => {
-          const isAnchor = action.href.startsWith("#");
+          const className = `button ${index === 0 ? "button--primary" : "button--ghost"}`;
 
-          return (
-            <Link
-              key={action.label}
-              href={action.href}
-              className={`button ${index === 0 ? "button--primary" : "button--ghost"}`}
-              target={isAnchor ? undefined : "_blank"}
-              rel={isAnchor ? undefined : "noreferrer"}>
+          /* CVs and other sites are not pages of this app, so a plain link */
+          return action.href.startsWith("#") ? (
+            <Link key={action.label} href={action.href} className={className}>
               {action.label}
             </Link>
+          ) : (
+            <a
+              key={action.label}
+              href={action.href}
+              className={className}
+              target="_blank"
+              rel="noreferrer">
+              {action.label}
+            </a>
           );
         })}
       </div>
