@@ -724,6 +724,10 @@
   text-wrap: balance;
 }
 
+.about-statement span {
+  white-space: nowrap;
+}
+
 .about-body {
   max-width: 56ch;
   margin: 6px 0 0;
