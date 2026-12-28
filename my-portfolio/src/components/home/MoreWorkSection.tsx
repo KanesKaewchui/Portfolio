@@ -9,7 +9,7 @@ import {
   disciplineLabels,
   getMoreWork,
   type MoreWorkProject,
-  type ViewId,
+  type TrackId,
 } from "@/data/tracks";
 import { messages } from "@/i18n";
 
@@ -18,7 +18,7 @@ import { messages } from "@/i18n";
 ========================================================= */
 
 type MoreWorkSectionProps = {
-  view: ViewId;
+  view: TrackId;
 };
 
 export default function MoreWorkSection({ view }: MoreWorkSectionProps) {

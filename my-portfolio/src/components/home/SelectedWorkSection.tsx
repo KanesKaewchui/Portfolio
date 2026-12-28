@@ -8,7 +8,7 @@ import {
   disciplineLabels,
   getViewProjects,
   type TrackWorkProject,
-  type ViewId,
+  type TrackId,
 } from "@/data/tracks";
 import { messages } from "@/i18n";
 
@@ -17,7 +17,7 @@ import { messages } from "@/i18n";
 ========================================================= */
 
 type SelectedWorkSectionProps = {
-  view: ViewId;
+  view: TrackId;
 };
 
 export default function SelectedWorkSection({ view }: SelectedWorkSectionProps) {
@@ -64,7 +64,7 @@ export default function SelectedWorkSection({ view }: SelectedWorkSectionProps) 
 type FeaturedProjectProps = {
   project: TrackWorkProject;
   index: number;
-  view: ViewId;
+  view: TrackId;
   exploreLabel: string;
 };
 

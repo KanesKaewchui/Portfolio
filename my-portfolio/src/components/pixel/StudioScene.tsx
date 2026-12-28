@@ -20,20 +20,20 @@ import {
 } from "@/lib/pixel/studio";
 import { usePortfolio } from "@/providers/PortfolioProvider";
 
-import type { TrackId, ViewId } from "@/data/tracks";
+import { trackPaths, type TrackId } from "@/data/tracks";
 import { messages } from "@/i18n";
 
 /* =========================================================
    STUDIO SCENE
-   Hero illustration. Each floor links to the work done there,
+   Hero illustration. Each floor leads with the work done there,
    and the theme switches it between day and night.
 ========================================================= */
 
-/* Picking a floor shows only its work */
+/* Picking a floor puts its work first */
 const FLOORS: readonly TrackId[] = ["design", "frontend"];
 
 type StudioSceneProps = {
-  view: ViewId;
+  view: TrackId;
 };
 
 export default function StudioScene({ view }: StudioSceneProps) {
@@ -98,7 +98,7 @@ export default function StudioScene({ view }: StudioSceneProps) {
         {FLOORS.map((floor) => (
           <Link
             key={floor}
-            href={`/${floor}`}
+            href={trackPaths[floor]}
             scroll={false}
             aria-current={floor === view ? "page" : undefined}
             className={`studio-floor studio-floor--${floor}`}>

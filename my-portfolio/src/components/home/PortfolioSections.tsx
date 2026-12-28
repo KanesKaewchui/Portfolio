@@ -4,16 +4,16 @@ import ExperienceSection from "@/components/home/ExperienceSection";
 import MoreWorkSection from "@/components/home/MoreWorkSection";
 import SelectedWorkSection from "@/components/home/SelectedWorkSection";
 
-import type { ViewId } from "@/data/tracks";
+import type { TrackId } from "@/data/tracks";
 
 /* =========================================================
    PORTFOLIO SECTIONS
-   Everything below the hero on "/", /design, and /frontend.
+   Everything below the hero on "/" and /frontend.
    The view sets the work shown first and the CV on offer.
 ========================================================= */
 
 type PortfolioSectionsProps = {
-  view: ViewId;
+  view: TrackId;
 };
 
 export default function PortfolioSections({ view }: PortfolioSectionsProps) {

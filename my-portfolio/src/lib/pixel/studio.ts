@@ -1,4 +1,4 @@
-import type { ViewId } from "@/data/tracks";
+import type { TrackId } from "@/data/tracks";
 
 import { CAT_STAND, CAT_TAIL, getCatColors } from "./cat";
 import { createPen, type Pen } from "./pen";
@@ -150,12 +150,11 @@ const CLIMB = [
    at normal walking speed.
 ========================================================= */
 
-const WORK = 9;
 const WALK = 2.5;
 const CLIMB_TIME = 3;
 const ROUTE = WALK * 2 + CLIMB_TIME;
 
-/* How much faster they move when the visitor picks a floor */
+/* How much faster than a walk they go when the visitor picks a floor */
 const HURRY = 4;
 
 /* Seconds for the lights of a room to fade */
@@ -166,8 +165,6 @@ export type StudioState = {
   /* 0 is the desk upstairs, ROUTE is the desk downstairs */
   place: number;
   goingDown: boolean;
-  /* Seconds spent at the current desk */
-  rested: number;
   /* Brightness of each room, 0 to 1 */
   lights: { up: number; down: number };
   /* True while the scene catches up with the view the visitor picked */
@@ -175,14 +172,14 @@ export type StudioState = {
 };
 
 /* A room is lit in the views it belongs to, and while someone is in it */
-function getLights(view: ViewId, place: number) {
+function getLights(view: TrackId, place: number) {
   return {
     up: view !== "frontend" || place < WALK ? 1 : 0,
     down: view !== "design" || place > WALK + CLIMB_TIME ? 1 : 0,
   };
 }
 
-export function createStudioState(view: ViewId, time: number): StudioState {
+export function createStudioState(view: TrackId, time: number): StudioState {
   const goingDown = view === "frontend";
   const place = goingDown ? ROUTE : 0;
 
@@ -190,7 +187,6 @@ export function createStudioState(view: ViewId, time: number): StudioState {
     time,
     place,
     goingDown,
-    rested: 0,
     lights: getLights(view, place),
     responding: false,
   };
@@ -204,26 +200,13 @@ function approach(value: number, target: number, step: number) {
 
 export function advanceStudio(
   previous: StudioState,
-  view: ViewId,
+  view: TrackId,
   time: number,
 ): StudioState {
   const elapsed = time - previous.time;
-  let { goingDown, rested } = previous;
-
-  const end = goingDown ? ROUTE : 0;
-
-  rested = previous.place === end ? rested + elapsed : 0;
-
-  if (view !== "all") {
-    goingDown = view === "frontend";
-  } else if (rested >= WORK) {
-    goingDown = !goingDown;
-    rested = 0;
-  }
-
+  const goingDown = view === "frontend";
   const target = goingDown ? ROUTE : 0;
-  const speed = view === "all" ? 1 : HURRY;
-  const place = approach(previous.place, target, elapsed * speed);
+  const place = approach(previous.place, target, elapsed * HURRY);
 
   const goal = getLights(view, place);
   const lights = {
@@ -235,10 +218,9 @@ export function advanceStudio(
     time,
     place,
     goingDown,
-    rested,
     lights,
     responding:
-      (view !== "all" && place !== target) ||
+      place !== target ||
       lights.up !== goal.up ||
       lights.down !== goal.down,
   };

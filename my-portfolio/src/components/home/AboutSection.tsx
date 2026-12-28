@@ -1,6 +1,6 @@
 import DesignCodeSplit from "@/components/about/DesignCodeSplit";
 
-import { tracks, type ViewId } from "@/data/tracks";
+import { tracks, type TrackId } from "@/data/tracks";
 import { messages } from "@/i18n";
 import { getAboutCardSource } from "@/lib/aboutCardSource";
 
@@ -9,7 +9,7 @@ import { getAboutCardSource } from "@/lib/aboutCardSource";
 ========================================================= */
 
 type AboutSectionProps = {
-  view: ViewId;
+  view: TrackId;
 };
 
 export default function AboutSection({ view }: AboutSectionProps) {

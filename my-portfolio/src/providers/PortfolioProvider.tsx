@@ -12,7 +12,7 @@ import {
 
 import { usePathname } from "next/navigation";
 
-import { isTrackId, type TrackId } from "@/data/tracks";
+import { isTrackId, trackPaths, type TrackId } from "@/data/tracks";
 
 /* =========================================================
    TYPES
@@ -25,8 +25,8 @@ type PortfolioContextValue = {
 
   setTheme: (theme: Theme) => void;
 
-  /* Role page the visitor is on, or came from when reading a case study */
-  track: TrackId | null;
+  /* View the visitor is on, or came from when reading a case study */
+  track: TrackId;
 };
 
 type PortfolioProviderProps = {
@@ -42,6 +42,10 @@ const THEME_STORAGE_KEY = "portfolio-theme";
 const TRACK_STORAGE_KEY = "portfolio-track";
 
 const DEFAULT_THEME: Theme = "light";
+
+const DEFAULT_TRACK: TrackId = "design";
+
+const TRACK_IDS: readonly TrackId[] = ["design", "frontend"];
 
 /* =========================================================
    HELPERS
@@ -66,39 +70,30 @@ export function PortfolioProvider({ children }: PortfolioProviderProps) {
 
   const pathname = usePathname();
 
-  const pageTrack = pathname.slice(1);
+  /* Null on pages that belong to no view, such as case studies */
+  const pageTrack =
+    TRACK_IDS.find((id) => trackPaths[id] === pathname) ?? null;
 
-  const [lastTrack, setLastTrack] = useState<TrackId | null>(null);
+  const [lastTrack, setLastTrack] = useState<TrackId>(DEFAULT_TRACK);
 
-  const track = isTrackId(pageTrack)
-    ? pageTrack
-    : pathname.startsWith("/work/")
-      ? lastTrack
-      : null;
+  const track = pageTrack ?? lastTrack;
 
   /* =======================================================
-     REMEMBER ROLE PAGE
+     REMEMBER VIEW
   ======================================================= */
 
   useEffect(() => {
-    if (isTrackId(pageTrack)) {
+    if (pageTrack) {
       sessionStorage.setItem(TRACK_STORAGE_KEY, pageTrack);
       setLastTrack(pageTrack);
 
       return;
     }
 
-    if (pathname === "/") {
-      sessionStorage.removeItem(TRACK_STORAGE_KEY);
-      setLastTrack(null);
-
-      return;
-    }
-
     const savedTrack = sessionStorage.getItem(TRACK_STORAGE_KEY);
 
-    setLastTrack(isTrackId(savedTrack) ? savedTrack : null);
-  }, [pathname, pageTrack]);
+    setLastTrack(isTrackId(savedTrack) ? savedTrack : DEFAULT_TRACK);
+  }, [pageTrack]);
 
   /* =======================================================
      INITIAL SETTINGS

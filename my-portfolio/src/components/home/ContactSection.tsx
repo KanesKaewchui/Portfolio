@@ -6,7 +6,7 @@ import PixelIcon from "@/components/pixel/PixelIcon";
 import SkylineScene from "@/components/pixel/SkylineScene";
 
 import { siteConfig } from "@/config/site";
-import { disciplineLabels, tracks, type TrackId, type ViewId } from "@/data/tracks";
+import { tracks, type TrackId } from "@/data/tracks";
 import { messages } from "@/i18n";
 
 /* =========================================================
@@ -14,16 +14,12 @@ import { messages } from "@/i18n";
 ========================================================= */
 
 type ContactSectionProps = {
-  view: ViewId;
+  view: TrackId;
 };
 
 export default function ContactSection({ view }: ContactSectionProps) {
   const t = messages.en.contact;
   const { contact } = tracks[view];
-
-  /* The home page offers both CVs, the focused views only their own */
-  const resumes: readonly TrackId[] =
-    view === "all" ? ["design", "frontend"] : [view];
 
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
     "idle",
@@ -87,19 +83,14 @@ export default function ContactSection({ view }: ContactSectionProps) {
             )}
 
             <div className="contact-cvs">
-              {resumes.map((resume) => (
-                <a
-                  key={resume}
-                  className="contact-cv"
-                  href={siteConfig.resumes[resume]}
-                  target="_blank"
-                  rel="noreferrer">
-                  {view === "all"
-                    ? `${disciplineLabels[resume]} CV`
-                    : "Download CV"}
-                  <PixelIcon name="download" />
-                </a>
-              ))}
+              <a
+                className="contact-cv"
+                href={siteConfig.resumes[view]}
+                target="_blank"
+                rel="noreferrer">
+                Download CV
+                <PixelIcon name="download" />
+              </a>
             </div>
           </div>
 

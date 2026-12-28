@@ -5,13 +5,16 @@ import type { LocalizedWorkProject } from "@/types/work";
 
 /* =========================================================
    TRACKS
-   One page, three ways in. "/" shows both disciplines, and
-   /design and /frontend lead with the one a visitor came for.
+   One page, two ways in. "/" leads with UX/UI and /frontend
+   with frontend work. Both show every project.
 ========================================================= */
 
 export type TrackId = "design" | "frontend";
 
-export type ViewId = "all" | TrackId;
+export const trackPaths: Record<TrackId, string> = {
+  design: "/",
+  frontend: "/frontend",
+};
 
 export const disciplineLabels: Record<TrackId, string> = {
   design: "UX/UI",
@@ -92,7 +95,7 @@ const projectDisciplines: Record<string, readonly TrackId[]> = {
 /* Copied from getViewProjects at the end of this file */
 const portfolioSnippet = {
   file: "src/data/tracks.ts",
-  code: `export function getViewProjects(view: ViewId): TrackWorkProject[] {
+  code: `export function getViewProjects(view: TrackId): TrackWorkProject[] {
   return tracks[view].projects.map((viewProject) => {
     const project = getWorkProjectContent(viewProject.slug);
 
@@ -232,56 +235,6 @@ const frontend: Track = {
 };
 
 /* =========================================================
-   ALL
-   The home page, for visitors who want both
-========================================================= */
-
-const all: Track = {
-  metadata: {
-    title: "Kanes Kaewchui: UX/UI Designer & Frontend Developer",
-    description:
-      "UX/UI designer and frontend developer in Bangkok. One page of design case studies and frontend projects.",
-  },
-
-  hero: {
-    eyebrow: "UX/UI DESIGNER & FRONTEND DEVELOPER",
-    headline: ["I design", "interfaces, then", "build them."],
-    description:
-      "I'm Kanes. I started in graphic design, moved into full-stack development, and now work on both sides of the handoff.",
-    actions: [
-      { label: "View work", href: "#work" },
-      { label: "Design CV", href: siteConfig.resumes.design },
-      { label: "Frontend CV", href: siteConfig.resumes.frontend },
-    ],
-  },
-
-  /* Work that covers both disciplines comes first */
-  projects: [
-    {
-      slug: "kachen-corporate-website",
-      cover: "/images/work/kachen/case-cover.png",
-      subtitle: "Enterprise software and AI company",
-      summary:
-        "I reorganized Kachen's site into seven clear sections, designed shared layout patterns for its pages, then built it in Next.js with components that new pages can reuse.",
-      highlights: ["Content Structure", "Visual System", "Next.js"],
-    },
-    design.projects[1],
-    design.projects[2],
-  ],
-
-  about: {
-    statement:
-      "I started in design, grew into full-stack development, and now design and build web interfaces that are clear and practical.",
-    body: "Doing both means less gets lost between design and code. I map the main flow before I draw screens, and design with reusable components in mind. When I build, I carry the spacing, states, and responsive behavior over from the design.",
-  },
-
-  contact: {
-    title: ["Need someone", "who can design it", "and build it?"],
-    note: "I'm open to UX/UI, frontend, and combined roles.",
-  },
-};
-
-/* =========================================================
    MORE WORK
 ========================================================= */
 
@@ -360,13 +313,13 @@ const moreWork: readonly MoreWorkProject[] = [
    SELECTORS
 ========================================================= */
 
-export const tracks: Record<ViewId, Track> = { all, design, frontend };
+export const tracks: Record<TrackId, Track> = { design, frontend };
 
 export function isTrackId(value: string | null): value is TrackId {
   return value === "design" || value === "frontend";
 }
 
-export function getViewProjects(view: ViewId): TrackWorkProject[] {
+export function getViewProjects(view: TrackId): TrackWorkProject[] {
   return tracks[view].projects.map((viewProject) => {
     const project = getWorkProjectContent(viewProject.slug);
 
@@ -383,7 +336,7 @@ export function getViewProjects(view: ViewId): TrackWorkProject[] {
 }
 
 /* Leaves out what the view already features */
-export function getMoreWork(view: ViewId): readonly MoreWorkProject[] {
+export function getMoreWork(view: TrackId): readonly MoreWorkProject[] {
   const featured = new Set(tracks[view].projects.map(({ slug }) => slug));
 
   return moreWork.filter(({ slug }) => !(slug && featured.has(slug)));

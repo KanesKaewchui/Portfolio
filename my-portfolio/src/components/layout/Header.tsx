@@ -3,11 +3,11 @@
 import { useRef, useState } from "react";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import MenuCat from "@/components/layout/MenuCat";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
+import { trackPaths } from "@/data/tracks";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { messages } from "@/i18n";
 import { usePortfolio } from "@/providers/PortfolioProvider";
@@ -23,19 +23,11 @@ export default function Header() {
 
   const t = messages.en;
 
-  const pathname = usePathname();
-
   const { track } = usePortfolio();
 
   const navRef = useRef<HTMLElement | null>(null);
 
   const activeSection = useActiveSection(SECTIONS);
-
-  /* /design and /frontend keep their focus while the visitor moves around */
-  const home = track ? `/${track}` : "/";
-
-  /* On those two pages the wordmark is the way back to all the work */
-  const brandHref = pathname.startsWith("/work/") ? home : "/";
 
   /* =======================================================
      NAVIGATION DATA
@@ -44,7 +36,7 @@ export default function Header() {
   const navItems = SECTIONS.map((id) => ({
     id,
     label: t.nav[id],
-    href: `${home}#${id}`,
+    href: `${trackPaths[track]}#${id}`,
   }));
 
   /* =======================================================
@@ -70,7 +62,7 @@ export default function Header() {
             BRAND
         ================================================= */}
 
-        <Link href={brandHref} className="brand" aria-label="Kanes home">
+        <Link href="/" className="brand" aria-label="Kanes home">
           Kanes.
         </Link>
 

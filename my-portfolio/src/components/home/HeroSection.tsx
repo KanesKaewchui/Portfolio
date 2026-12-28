@@ -5,20 +5,20 @@ import { useSelectedLayoutSegment } from "next/navigation";
 
 import StudioScene from "@/components/pixel/StudioScene";
 
-import { isTrackId, tracks, type ViewId } from "@/data/tracks";
+import { isTrackId, tracks, type TrackId } from "@/data/tracks";
 
 /* =========================================================
    HERO SECTION
-   The copy of all three views is stacked in the same spot and
+   The copy of both views is stacked in the same spot and
    only the current one is visible. That keeps the height equal,
    so the scene never moves, and lets the copy cross-fade.
 ========================================================= */
 
-const VIEWS: readonly ViewId[] = ["all", "design", "frontend"];
+const VIEWS: readonly TrackId[] = ["design", "frontend"];
 
 export default function HeroSection() {
   const segment = useSelectedLayoutSegment();
-  const view: ViewId = isTrackId(segment) ? segment : "all";
+  const view = isTrackId(segment) ? segment : "design";
 
   return (
     <section className="hero-section hero-section--studio site-shell">
@@ -38,7 +38,7 @@ export default function HeroSection() {
 ========================================================= */
 
 type HeroCopyProps = {
-  view: ViewId;
+  view: TrackId;
   active: boolean;
 };
 

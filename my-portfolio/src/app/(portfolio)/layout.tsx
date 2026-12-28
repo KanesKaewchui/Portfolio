@@ -6,7 +6,7 @@ import Header from "@/components/layout/Header";
 
 /* =========================================================
    PORTFOLIO LAYOUT
-   Wraps "/", /design, and /frontend. The hero lives here and
+   Wraps "/" and /frontend. The hero lives here and
    not in the pages, so it stays on screen when the visitor
    moves between them and the scene carries on.
 ========================================================= */
