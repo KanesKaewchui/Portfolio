@@ -97,7 +97,7 @@ export const experiences = [
 
     company: "WinWin Interactive",
 
-    role: "Full-Stack Developer Intern",
+    role: "Full-Stack Developer",
 
     summary:
       "Built APIs and a tool for switching each API's data on and off, and designed databases for team projects.",
