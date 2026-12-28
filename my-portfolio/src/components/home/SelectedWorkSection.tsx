@@ -6,9 +6,7 @@ import PixelIcon from "@/components/pixel/PixelIcon";
 
 import {
   disciplineLabels,
-  getOtherProjects,
   getViewProjects,
-  tracks,
   type TrackWorkProject,
   type ViewId,
 } from "@/data/tracks";
@@ -25,8 +23,6 @@ type SelectedWorkSectionProps = {
 export default function SelectedWorkSection({ view }: SelectedWorkSectionProps) {
   const t = messages.en.work;
   const featuredWorks = getViewProjects(view);
-  const otherWorks = getOtherProjects(view);
-  const { also } = tracks[view];
 
   return (
     <section id="work" className="section site-shell">
@@ -58,30 +54,6 @@ export default function SelectedWorkSection({ view }: SelectedWorkSectionProps) 
           />
         ))}
       </div>
-
-      {/* =====================================================
-          THE OTHER DISCIPLINE
-          Kept short so a focused view stays focused
-      ===================================================== */}
-
-      {also && otherWorks.length > 0 && (
-        <aside className="also-work">
-          <div>
-            <h3>{also.title}</h3>
-
-            <p>{also.body}</p>
-          </div>
-
-          <ul>
-            {otherWorks.map((project) => (
-              <li key={project.slug}>
-                <span>{project.title}</span>
-                <span>{project.subtitle}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )}
     </section>
   );
 }

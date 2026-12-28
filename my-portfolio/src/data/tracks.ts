@@ -35,6 +35,8 @@ export type TrackWorkProject = LocalizedWorkProject &
   };
 
 export type MoreWorkProject = {
+  /* Set when a view can also feature the project */
+  slug?: string;
   title: string;
   type: string;
   image: string;
@@ -58,13 +60,7 @@ export type Track = {
     actions: readonly TrackAction[];
   };
 
-  /* Where the design/code divider starts: 100 is all design, 0 is all code */
-  split: number;
-
   projects: readonly TrackProject[];
-
-  /* Points to the work this view leaves out */
-  also?: { title: string; body: string };
 
   about: {
     /* One sentence, set large */
@@ -135,9 +131,15 @@ const design: Track = {
     ],
   },
 
-  split: 70,
-
   projects: [
+    {
+      slug: "kachen-corporate-website",
+      cover: "/images/work/kachen/case-cover.png",
+      subtitle: "Enterprise software and AI company",
+      summary:
+        "Kachen offers several software and AI products of different complexity. I reorganized the site into seven clear sections and gave its pages shared layout patterns. I also built it in Next.js.",
+      highlights: ["Content Structure", "Visual System", "Responsive Design"],
+    },
     {
       slug: "solarpole-plus",
       cover: "/images/work/solarpole-plus/case-cover.jpg",
@@ -154,27 +156,7 @@ const design: Track = {
         "Risk data was spread across many records and locations. I designed a dashboard that shows priority areas first, then leads from province to district to investigation record.",
       highlights: ["Dashboard", "Risk Map", "Data-heavy UI"],
     },
-    {
-      slug: "kachen-corporate-website",
-      cover: "/images/work/kachen/case-cover.png",
-      subtitle: "Enterprise software and AI company",
-      summary:
-        "Kachen offers several software and AI products of different complexity. I reorganized the site into seven clear sections and gave its pages shared layout patterns. I also built it in Next.js.",
-      highlights: ["Content Structure", "Visual System", "Responsive Design"],
-    },
-    {
-      slug: "portfolio",
-      subtitle: "The site you are looking at",
-      summary:
-        "Recruiters for design and frontend roles look for different things. I designed one page that leads with the work each of them came for and keeps the rest one click away, then built it in Next.js.",
-      highlights: ["Content Structure", "Interaction Design", "Light and Dark Themes"],
-    },
   ],
-
-  also: {
-    title: "I also build what I design",
-    body: "Frontend work in React and Next.js, for when a design needs to become a working page.",
-  },
 
   about: {
     statement:
@@ -211,8 +193,6 @@ const frontend: Track = {
     ],
   },
 
-  split: 30,
-
   projects: [
     {
       slug: "kachen-corporate-website",
@@ -223,13 +203,6 @@ const frontend: Track = {
       highlights: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     },
     {
-      slug: "prompt-design",
-      subtitle: "Packaging and branding design studio",
-      summary:
-        "A website for a packaging and branding design studio, with sections for work, services, awards, and news, and a language switcher.",
-      highlights: ["Responsive UI", "Language Switcher"],
-    },
-    {
       slug: "portfolio",
       subtitle: "The site you are looking at",
       summary:
@@ -237,12 +210,14 @@ const frontend: Track = {
       highlights: ["Next.js 15", "React 19", "TypeScript"],
       snippet: portfolioSnippet,
     },
+    {
+      slug: "prompt-design",
+      subtitle: "Packaging and branding design studio",
+      summary:
+        "A website for a packaging and branding design studio, with sections for work, services, awards, and news, and a language switcher.",
+      highlights: ["Responsive UI", "Language Switcher"],
+    },
   ],
-
-  also: {
-    title: "I also design",
-    body: "UX/UI work on data-heavy systems, which is why I ask about states and flows before I write code.",
-  },
 
   about: {
     statement:
@@ -280,8 +255,6 @@ const all: Track = {
     ],
   },
 
-  split: 50,
-
   /* Work that covers both disciplines comes first */
   projects: [
     {
@@ -292,10 +265,8 @@ const all: Track = {
         "I reorganized Kachen's site into seven clear sections, designed shared layout patterns for its pages, then built it in Next.js with components that new pages can reuse.",
       highlights: ["Content Structure", "Visual System", "Next.js"],
     },
-    design.projects[0],
     design.projects[1],
-    frontend.projects[2],
-    frontend.projects[1],
+    design.projects[2],
   ],
 
   about: {
@@ -315,6 +286,24 @@ const all: Track = {
 ========================================================= */
 
 const moreWork: readonly MoreWorkProject[] = [
+  {
+    slug: "portfolio",
+    title: "This Portfolio",
+    type: "Designed and built in Next.js, with a pixel house drawn in code",
+    image: "/images/work/portfolio/cover-signature.webp",
+    href: "https://github.com/KanesKaewchui/Portfolio",
+    disciplines: ["design", "frontend"],
+    tone: "indigo",
+  },
+  {
+    slug: "prompt-design",
+    title: "PROMPT DESIGN",
+    type: "Website for a packaging and branding design studio",
+    image: "/images/work/more/promptdesign.svg",
+    href: "https://prompt-design.code-play.net/en",
+    disciplines: ["frontend"],
+    tone: "indigo",
+  },
   {
     title: "Farm Mae Jard",
     type: "Responsive website, designed and prototyped in Figma",
@@ -383,15 +372,13 @@ export function getViewProjects(view: ViewId): TrackWorkProject[] {
   });
 }
 
-/* Featured projects that a view leaves out */
-export function getOtherProjects(view: ViewId): TrackWorkProject[] {
-  const shown = new Set(tracks[view].projects.map((project) => project.slug));
-
-  return getViewProjects("all").filter((project) => !shown.has(project.slug));
-}
-
+/* Everything a view does not feature, so no project shows twice */
 export function getMoreWork(view: ViewId): readonly MoreWorkProject[] {
-  return view === "all"
-    ? moreWork
-    : moreWork.filter((project) => project.disciplines.includes(view));
+  const featured = new Set(tracks[view].projects.map(({ slug }) => slug));
+
+  return moreWork.filter(
+    ({ slug, disciplines }) =>
+      !(slug && featured.has(slug)) &&
+      (view === "all" || disciplines.includes(view)),
+  );
 }

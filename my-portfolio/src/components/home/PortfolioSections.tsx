@@ -1,11 +1,8 @@
 import AboutSection from "@/components/home/AboutSection";
 import ContactSection from "@/components/home/ContactSection";
 import ExperienceSection from "@/components/home/ExperienceSection";
-import HandoffSection from "@/components/home/HandoffSection";
 import MoreWorkSection from "@/components/home/MoreWorkSection";
 import SelectedWorkSection from "@/components/home/SelectedWorkSection";
-
-import { getHeroCardSource } from "@/lib/heroCardSource";
 
 import type { ViewId } from "@/data/tracks";
 
@@ -28,7 +25,6 @@ export default function PortfolioSections({ view }: PortfolioSectionsProps) {
 
       <SelectedWorkSection view={view} />
       <MoreWorkSection view={view} />
-      <HandoffSection view={view} cardSource={getHeroCardSource()} />
       <AboutSection view={view} />
       <ExperienceSection />
       <ContactSection view={view} />

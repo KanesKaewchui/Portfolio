@@ -39,12 +39,10 @@ export default function MoreWorkSection({ view }: MoreWorkSectionProps) {
       ===================================================== */}
 
       <div className={`more-work-grid more-work-grid--${moreWork.length}`}>
-        {moreWork.map((project, index) => (
-          <div
-            key={project.title}
-            className={`more-work-cell more-work-cell--${index + 1}`}>
+        {moreWork.map((project) => (
+          <div key={project.title} className="more-work-cell">
             <div>
-              <MoreWorkItem project={project} index={index} />
+              <MoreWorkItem project={project} />
             </div>
           </div>
         ))}
@@ -59,14 +57,13 @@ export default function MoreWorkSection({ view }: MoreWorkSectionProps) {
 
 type MoreWorkItemProps = {
   project: MoreWorkProject;
-  index: number;
 };
 
 /* =========================================================
    MORE WORK ITEM
 ========================================================= */
 
-function MoreWorkItem({ project, index }: MoreWorkItemProps) {
+function MoreWorkItem({ project }: MoreWorkItemProps) {
   const className = [
     "more-work-item",
     `tone-${project.tone}`,
@@ -88,8 +85,6 @@ function MoreWorkItem({ project, index }: MoreWorkItemProps) {
           "
           className="more-work-image"
         />
-
-        <span className="more-work-number">{String(index + 1).padStart(2, "0")}</span>
 
         {project.href && (
           <span className="more-work-arrow" aria-hidden="true">

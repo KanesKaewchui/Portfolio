@@ -271,34 +271,6 @@
   }
 
   /* =======================================================
-     MORE WORK
-  ======================================================= */
-
-  .more-work-grid {
-    display: grid;
-
-    grid-template-columns: 1fr;
-
-    row-gap: 48px;
-  }
-
-  .more-work-cell,
-  .more-work-cell--1,
-  .more-work-cell--2,
-  .more-work-cell--3,
-  .more-work-cell--4,
-  .more-work-cell--5,
-  .more-work-cell--6 {
-    grid-column: 1;
-
-    margin-top: 0;
-  }
-
-  .more-work-item {
-    width: 100%;
-  }
-
-  /* =======================================================
      CONTACT
   ======================================================= */
 
